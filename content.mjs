@@ -12,7 +12,7 @@ export const beers = [
     name: 'Golden Pale Ale',
     tagline: 'Made to Share',
     theme: 'gold',
-    image: '/images/golden-pale-ale.webp',
+    image: '/images/golden-pale-ale-can.webp',
     imageAlt: {
       bg: 'Кен BraveHops Golden Pale Ale с жълто-оранжев етикет',
       en: 'Yellow and orange BraveHops Golden Pale Ale can',
@@ -33,7 +33,7 @@ export const beers = [
     name: 'Session Ale',
     tagline: 'Easy Breezy',
     theme: 'lime',
-    image: '/images/session-ale.webp',
+    image: '/images/session-ale-can.webp',
     imageAlt: {
       bg: 'Кен BraveHops Session Ale с яркозелен етикет',
       en: 'Bright green BraveHops Session Ale can',
