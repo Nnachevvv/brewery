@@ -22,7 +22,7 @@ request -> server.mjs (headers, routing)
 ## Key Directories
 - `/` (root): all server modules (`*.mjs`), `README.md`, `package.json`.
 - `public/`: static assets served as-is: `site.css`, `brewing.css`, `fonts.css`, `site.js`.
-- `public/images/`: product images, `hop-guide/` (square line-art `X.webp` used by the hop cards), `brewing/`.
+- `public/images/`: transparent can renders `*-can.webp` (hero and beer section), `bravehops-rust.png` (hero logo, recoloured from the official lime logo), `hero-sunlit-1200.webp` (social preview image only), `hop-guide/` (square line-art `X.webp` used by the hop cards), `brewing/`.
 - `public/fonts/`: self-hosted Manrope and Oswald `.woff2` (cyrillic / latin-ext / latin subsets) and OFL licenses.
 
 ## Development Commands
@@ -41,16 +41,18 @@ Environment variables: `PORT` (3000), `HOST` (0.0.0.0, undocumented in README), 
 - Imports: only `node:` built-ins and relative `./x.mjs`. Use global `fetch` / `AbortSignal.timeout`. Do not add dependencies without asking.
 - Errors: a top-level `try/catch` in the request handler logs `error.code || error.name` (never bodies or secrets) and returns 500 if headers are unsent; ENOENT on static reads becomes 404.
 - State: module-level only (`hits` Map with an unref'd cleanup `setInterval`, `formSecret`, `deliveryReady` computed at import). No database, no sessions.
-- Cache busting is manual: bump `?v=` on `site.css` (currently 22), `brewing.css` (currently 4) and `site.js` (currently 6) in `page.mjs` when editing them. `fonts.css` is unversioned. Static caching in `server.mjs`: `.woff2` 1 year immutable, images 7 days, everything else 1 hour, so rename an image file when replacing it with a different one. Text responses are gzipped on request (not POST re-renders).
+- Cache busting is manual: bump `?v=` on `site.css` (currently 26), `brewing.css` (currently 4) and `site.js` (currently 7) in `page.mjs` when editing them. `fonts.css` is unversioned. Static caching in `server.mjs`: `.woff2` 1 year immutable, images 7 days, everything else 1 hour, so rename an image file when replacing it with a different one. Text responses are gzipped on request (not POST re-renders).
 - Adding a beer: add an entry in `content.mjs` `beers` with `id`, `name`, `image` (`/images/x.webp`), `description`, and optionally `style`, `abv`, `notes`, `ingredients` (a detail row with no value is hidden); put the image in `public/images/`.
 - Adding a language-dependent string: add to `copy` in `content.mjs` as `{bg, en}`; always provide both.
 
 ### Frontend (`public/`)
 - `site.js` is a classic deferred script (no imports; top-level `const`s share global scope, so avoid names like `status`, `form`, `labels`, `send`). Adds `js` class to `<html>`; CSS gates JS-only styling on `.js`.
-- Behavior is bound via `data-*` hooks emitted by `page.mjs` (`data-carousel*`, `data-brew-journey`, `data-topic`, `data-language`, `data-labels`). New JS hooks must match markup in `page.mjs`.
+- Behavior is bound via `data-*` hooks emitted by `page.mjs` (`data-carousel*`, `data-brew-journey`, `data-topic`, `data-language`, `data-labels`) and the header classes `.nav-menu`, `.menu-toggle`, `.site-nav`. New JS hooks must match markup in `page.mjs`.
 - Contact form is progressively enhanced: works as a plain POST, `site.js` upgrades it to `fetch` with `Accept: application/json`.
 - CSS: tokens in `:root` of `site.css` (`--ink`, `--cream`, `--amber`, `--lime`, `--display`, `--body`, ...); `brewing.css` scopes `--brew-*` vars to `.brewing-section`. Hyphenated BEM-lite class names (`.beer-card`, `.brew-choice`); state via `is-*` classes, ARIA attributes (`aria-current`, `aria-disabled`) or `data-*`. Max-width breakpoints: 1000/900/800/700/640/350. Honor `prefers-reduced-motion`.
 - Asset URLs are root-absolute (`/images/...`, `/fonts/...`). No inline scripts/styles (CSP).
+- Header menu: the beer-can button (`.menu-toggle`) opens `.site-nav` as a dropdown. A mouse opens it on hover and a click pins it; touch and keyboard toggle it; Escape, an outside tap and a link click close it. Without JS the links render inline. Section links come from `sectionIds` plus the `nav` labels in `content.mjs` (keep both the same length and order as the page).
+- Hero: logo (`identity.heroLogo`), slogan (`identity.slogan`, English on both pages) and the first two `beers` as cans linking to their cards. There is no ordering button. Hero entrance and float animations live in the `prefers-reduced-motion: no-preference` block at the end of `site.css`.
 
 ## Important Files
 - `server.mjs`: entry, routing, headers/CSP.

@@ -4,6 +4,8 @@ export const identity = {
   instagram: 'https://www.instagram.com/bravehops.brewing/',
   handle: '@bravehops.brewing',
   logo: '/images/bravehops-lime.png',
+  heroLogo: '/images/bravehops-rust.png',
+  slogan: ['Taste the', 'Moment'],
 };
 
 export const beers = [
@@ -140,11 +142,8 @@ export const copy = {
     language: 'Switch to English',
     title: 'BraveHops Brewing — Крафт бира с характер',
     description: 'BraveHops Brewing. Крафт бира за моменти без компромиси. Открий бирите и се свържи с нас за наличности, събития и партньорства.',
-    nav: ['Нашите бири', 'За хмела', 'Къде да ни намериш', 'Контакт'],
+    nav: ['Нашите бири', 'За хмела', 'Как се прави', 'Къде да ни намериш', 'Контакт'],
     heroLabel: 'Крафт бира с характер',
-    heroTitle: ['За моменти', 'без компромиси.'],
-    heroText: 'BraveHops Brewing. Вкус, създаден с внимание към детайла.',
-    heroImage: 'Златиста бира в стъклена чаша до свеж хмел на слънце',
     heroAction: 'Разгледай бирите',
     beersLabel: 'Каталог',
     beersTitle: 'Нашите бири',
@@ -209,11 +208,8 @@ export const copy = {
     language: 'Превключи на български',
     title: 'BraveHops Brewing — Craft Beer with Character',
     description: 'BraveHops Brewing. Craft beer for moments without compromise. Discover our beers and get in touch about availability, events and partnerships.',
-    nav: ['Our Beers', 'About Hops', 'Where to Find Us', 'Contact'],
+    nav: ['Our Beers', 'About Hops', 'How It’s Brewed', 'Where to Find Us', 'Contact'],
     heroLabel: 'Craft beer with character',
-    heroTitle: ['For moments', 'without compromise.'],
-    heroText: 'BraveHops Brewing. Flavour crafted with attention to detail.',
-    heroImage: 'Golden beer in a pint glass beside fresh hops in sunlight',
     heroAction: 'Explore the beers',
     beersLabel: 'Beer catalogue',
     beersTitle: 'Our beers',
@@ -273,5 +269,5 @@ export const copy = {
   },
 };
 
-export const sectionIds = ['beers', 'story', 'find-us', 'contact'];
+export const sectionIds = ['beers', 'story', 'brewing', 'find-us', 'contact'];
 export const subjectKeys = ['general', 'beer', 'venues', 'shops', 'partnership', 'events'];

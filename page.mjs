@@ -14,10 +14,20 @@ const logo = (home) => `
     <span><strong>BRAVEHOPS</strong><small>BREWING</small></span>
   </a>`;
 const splitHeading = ([first, second]) => `<span>${first}</span><em>${second}</em>`;
+const localize = (value, lang) => (typeof value === 'object' && value !== null ? value[lang] : value);
+// Stylised beer can: the three slits are painted in the button colour (--can-bg) so the can reads as a menu icon.
+const canIcon = '<svg class="can-icon" viewBox="0 0 24 36" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 1h10a1.75 1.75 0 0 1 .4 3.45L20 9v22.5L17.5 34.2A1.8 1.8 0 0 1 17 35H7a1.8 1.8 0 0 1-.5-.8L4 31.5V9l2.6-4.55A1.75 1.75 0 0 1 7 1z"/><path class="can-slit" d="M7 6.2h10v1.2H7zM7.5 14h9v1.8h-9zm0 5h9v1.8h-9zm0 5h9v1.8h-9z"/></svg>';
+
+function heroCans(lang) {
+  return beers.slice(0, 2).map((beer) => `
+          <a class="hero-can" href="#beer-${escapeHtml(beer.id)}">
+            <img src="${escapeHtml(beer.image)}" width="672" height="1300" alt="${escapeHtml(localize(beer.imageAlt, lang) || localize(beer.name, lang) || '')}" decoding="async">
+          </a>`).join('');
+}
 
 function catalogue(lang, t) {
   function translated(value) {
-    return typeof value === 'object' && value !== null ? value[lang] : value;
+    return localize(value, lang);
   }
 
   return (beers.length ? beers : [null]).map((beer) => {
@@ -169,38 +179,36 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/site.css?v=22">
+  <link rel="stylesheet" href="/site.css?v=26">
   <link rel="stylesheet" href="/brewing.css?v=4">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=6" defer></script>
+  <script src="/site.js?v=7" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>
   <header class="site-header">
     <div class="container header-inner">
-      ${logo(home)}
-      <nav class="site-nav" id="site-nav" aria-label="${t.navigation}">${links}</nav>
+      <div class="nav-menu">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${t.menu}" hidden>${canIcon}</button>
+        <nav class="site-nav" id="site-nav" aria-label="${t.navigation}">${links}</nav>
+      </div>
+      <a class="brand-text" href="${home}" aria-label="${identity.name}"><strong>BRAVEHOPS</strong><small>BREWING</small></a>
       <div class="header-actions">
         <a class="language" href="${alternate}" data-language aria-label="${t.language}" hreflang="${lang === 'bg' ? 'en' : 'bg'}"><span aria-hidden="true" class="globe"></span>${lang === 'bg' ? 'EN' : 'BG'}</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${t.menu}" hidden><span></span><span></span></button>
       </div>
     </div>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <figure class="hero-media">
-        <picture>
-          <source media="(max-width: 700px)" srcset="/images/hero-sunlit-mobile.webp">
-          <img src="/images/hero-sunlit-1200.webp" srcset="/images/hero-sunlit-1200.webp 1200w, /images/hero-sunlit-1536.webp 1536w" sizes="(max-width: 1000px) 100vw, min(82vw, 1560px)" width="1536" height="1024" alt="${t.heroImage}" fetchpriority="high">
-        </picture>
-      </figure>
-      <div class="container hero-content">
-        ${eyebrow(t.heroLabel)}
-        <h1 id="hero-title">${splitHeading(t.heroTitle)}</h1>
-        <p class="hero-intro">${t.heroText}</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#beers">${t.heroAction} ${arrow('right')}</a>
-          <a class="text-link" href="#story">${t.nav[1]} ${arrow()}</a>
+      <div class="container hero-grid">
+        <div class="hero-brand">
+          <h1 class="hero-logo" id="hero-title"><img src="${identity.heroLogo}" width="550" height="1300" alt="${identity.name}" fetchpriority="high"></h1>
+          <p class="hero-slogan" lang="en">${splitHeading(identity.slogan)}</p>
+          <p class="hero-sub">${t.heroLabel}</p>
+          <a class="text-link hero-link" href="#beers">${t.heroAction} ${arrow('down')}</a>
+        </div>
+        <div class="hero-cans">
+          <span class="hero-glow" aria-hidden="true"></span>${heroCans(lang)}
         </div>
       </div>
     </section>

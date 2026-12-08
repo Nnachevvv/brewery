@@ -1,21 +1,51 @@
 document.documentElement.classList.add('js');
 
-const menu = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('.site-nav');
+const navMenu = document.querySelector('.nav-menu');
+const menu = navMenu.querySelector('.menu-toggle');
+const navigation = navMenu.querySelector('.site-nav');
 const language = document.querySelector('[data-language]');
 
-function setMenu(open) {
+let menuOpen = false;
+let menuPinned = false;
+let closeTimer = 0;
+let lastInput = 'pointer';
+
+function setMenu(open, pinned = false) {
+  clearTimeout(closeTimer);
+  menuOpen = open;
+  menuPinned = open && pinned;
   menu.setAttribute('aria-expanded', String(open));
-  navigation.classList.toggle('is-open', open);
+  navMenu.classList.toggle('is-open', open);
 }
 
 menu.hidden = false;
-menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
+// A mouse opens the menu on hover and a click pins it open; touch and keyboard simply toggle it.
+navMenu.addEventListener('pointerenter', (event) => {
+  if (event.pointerType !== 'mouse') return;
+  clearTimeout(closeTimer);
+  if (!menuOpen) setMenu(true);
+});
+navMenu.addEventListener('pointerleave', (event) => {
+  if (event.pointerType !== 'mouse' || menuPinned) return;
+  closeTimer = setTimeout(() => setMenu(false), 180);
+});
+menu.addEventListener('click', () => {
+  if (menuOpen && !menuPinned && lastInput === 'mouse') setMenu(true, true);
+  else setMenu(!menuOpen, true);
+});
 navigation.addEventListener('click', (event) => {
   if (event.target.closest('a')) setMenu(false);
 });
+navMenu.addEventListener('focusout', (event) => {
+  if (menuOpen && lastInput === 'keyboard' && !navMenu.contains(event.relatedTarget)) setMenu(false);
+});
+document.addEventListener('pointerdown', (event) => {
+  lastInput = event.pointerType;
+  if (menuOpen && !navMenu.contains(event.target)) setMenu(false);
+});
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+  lastInput = 'keyboard';
+  if (event.key === 'Escape' && menuOpen) {
     setMenu(false);
     menu.focus();
   }
