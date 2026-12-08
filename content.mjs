@@ -7,7 +7,7 @@ export const identity = {
   untappd: 'https://untappd.com/w/brave-hops/580264',
   logo: '/images/favicon.png',
   heroLogo: '/images/bravehops-black.webp',
-  slogan: ['Taste the', 'Moment'],
+  slogan: ['Bulgarian', 'Craft Beer'],
 };
 
 export const beers = [
