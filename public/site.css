@@ -179,27 +179,28 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
 .js .beer-panel.is-active .beer-copy > :nth-child(3) { transition-delay: .12s; }
 .js .beer-panel.is-active .beer-copy > :nth-child(4) { transition-delay: .18s; }
 
-.hop-guide { --hop-panel: #fff8e6; --hop-border: #b7ad76; --hop-green: #16a34a; padding-block-start: clamp(42px, 5.2vw, 72px); background: #f4eabc; }
+.hop-guide { --hop-ink: #111; --hop-line: #d8cfba; padding-block-start: clamp(42px, 5.2vw, 72px); background: var(--paper); color: var(--hop-ink); }
 .hop-guide > .container { max-width: 1120px; }
 .hop-guide .section-heading { justify-items: center; text-align: center; }
-.hop-guide .section-heading h2 { margin-top: 0; font-size: clamp(2.5rem, 4.65vw, 4.4rem); }
-.hop-guide .section-heading h2 i { color: var(--olive); }
-.hop-tabs { display: flex; gap: 8px; margin-bottom: 18px; padding: 2px; overflow-x: auto; scrollbar-width: none; }
-.hop-tabs button { flex: 0 0 auto; min-height: 44px; padding: 8px clamp(14px, 1.8vw, 22px); border: 1px solid var(--olive); border-radius: 999px; background: transparent; color: var(--olive); font-weight: 800; font-size: clamp(.8rem, 1.1vw, .93rem); white-space: nowrap; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.hop-guide .section-heading h2 { margin-top: 0; font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.01em; text-transform: uppercase; }
+.hop-guide .section-heading h2 i { color: var(--hop-ink); }
+.hop-tabs { display: flex; gap: 8px; margin-bottom: clamp(22px, 3vw, 34px); padding: 2px; overflow-x: auto; scrollbar-width: none; }
+.hop-tabs button { flex: 0 0 auto; min-height: 44px; padding: 8px clamp(14px, 1.8vw, 22px); border: 1px solid var(--hop-ink); border-radius: 0; background: transparent; color: var(--hop-ink); font-weight: 800; font-size: clamp(.72rem, 1vw, .8rem); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .hop-tabs button:first-child { margin-inline-start: auto; }
 .hop-tabs button:last-child { margin-inline-end: auto; }
-.hop-tabs button:hover { background: #e9e2a8; }
-.hop-tabs button[aria-current="true"] { background: var(--olive); color: var(--paper); }
-.hop-tabs button:focus-visible { outline-offset: 2px; }
-.hop-stage { position: relative; padding: clamp(22px, 3.8vw, 48px) clamp(60px, 8vw, 96px) 64px; background: var(--hop-panel); border: 1px solid var(--hop-border); border-radius: 22px; }
+.hop-tabs button:hover { background: #eee5cf; }
+.hop-tabs button[aria-current="true"] { background: var(--hop-ink); color: #fff; }
+.hop-tabs button:focus-visible { outline: 2px solid var(--hop-ink); outline-offset: 2px; }
+.hop-stage { position: relative; padding: clamp(28px, 4vw, 52px) clamp(60px, 8vw, 96px) 64px; border-block: 1px solid var(--hop-ink); }
 .hop-guide .hop-track { min-width: 0; gap: 24px; }
 .hop-card { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(22px, 4.5vw, 56px); align-items: center; scroll-snap-align: start; }
-.hop-art { overflow: hidden; aspect-ratio: 1; border-radius: 26px; background: #f8f4c8; box-shadow: 0 16px 30px -20px #21130f99; }
+.hop-art { overflow: hidden; aspect-ratio: 1; border: 1px solid var(--hop-ink); background: #f8f4c8; }
 .hop-art img { width: 100%; height: 100%; object-fit: cover; }
-.hop-count { display: flex; align-items: center; gap: 12px; color: var(--olive); font-size: .8rem; font-weight: 800; letter-spacing: .16em; }
-.hop-count::after { content: ''; width: 44px; height: 2px; background: var(--hop-green); }
-.hop-copy h3 { margin-top: 12px; color: var(--olive); font: 700 clamp(2rem, 3.8vw, 3.4rem)/1.04 var(--display); text-transform: uppercase; }
-.hop-copy p:last-child { max-width: 46ch; margin-top: 16px; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.7; }
+.hop-count { display: flex; align-items: center; gap: 12px; color: var(--hop-ink); font-size: .8rem; font-weight: 800; letter-spacing: .16em; }
+.hop-count::after { content: ''; width: 44px; height: 2px; background: var(--hop-ink); }
+.hop-copy h3 { margin-top: 12px; color: var(--hop-ink); font: 700 clamp(2rem, 3.8vw, 3.4rem)/1.04 var(--display); text-transform: uppercase; }
+.hop-copy h3::after { display: block; width: 44px; height: 4px; margin-top: 14px; border-radius: 2px; background: var(--lime); content: ''; }
+.hop-copy p:last-child { max-width: 46ch; margin-top: 18px; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.7; }
 
 .carousel-track {
   display: flex;
@@ -221,12 +222,12 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
 .carousel-buttons button[aria-disabled="true"] .arrow { transform: none; }
 
 .hop-guide .carousel-controls { position: absolute; inset: 0; margin: 0; pointer-events: none; }
-.hop-guide .carousel-status { position: absolute; inset: auto 0 17px; color: var(--olive); text-align: center; }
+.hop-guide .carousel-status { position: absolute; inset: auto 0 17px; color: var(--hop-ink); text-align: center; }
 .hop-guide .carousel-buttons { position: absolute; inset: 50% 0 auto; justify-content: space-between; padding-inline: clamp(10px, 3vw, 36px); transform: translateY(-50%); }
-.hop-guide .carousel-buttons button { min-width: 44px; min-height: 44px; border-color: var(--hop-border); border-radius: 50%; background: var(--hop-panel); color: var(--olive); pointer-events: auto; }
-.hop-guide .carousel-buttons button[value="1"][aria-disabled="false"] { border-color: var(--olive); background: var(--olive); color: var(--paper); }
-.hop-guide .carousel-buttons button:hover { border-color: var(--olive); background: var(--olive); color: var(--paper); }
-.hop-guide .carousel-buttons button[aria-disabled="true"] { border-color: #d3cba4; background: transparent; color: #777346; }
+.hop-guide .carousel-buttons button { min-width: 44px; min-height: 44px; border-color: var(--hop-ink); border-radius: 0; background: var(--paper); color: var(--hop-ink); pointer-events: auto; }
+.hop-guide .carousel-buttons button[value="1"][aria-disabled="false"] { background: var(--hop-ink); color: #fff; }
+.hop-guide .carousel-buttons button:hover { background: var(--hop-ink); color: #fff; }
+.hop-guide .carousel-buttons button[aria-disabled="true"] { border-color: var(--hop-line); background: transparent; color: #b3aa95; }
 
 .find-section { background: #f8e8c9; }
 .find-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(16px, 2.5vw, 28px); }
