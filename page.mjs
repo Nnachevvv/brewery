@@ -1,5 +1,6 @@
 import { beers, brewingSteps, copy, hopGuide, identity, sectionIds, subjectKeys } from './content.mjs';
 import { brewingDrawing } from './brewing-drawings.mjs';
+import { socialIcon } from './social-icons.mjs';
 
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -182,7 +183,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/site.css?v=33">
+  <link rel="stylesheet" href="/site.css?v=34">
   <link rel="stylesheet" href="/brewing.css?v=4">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=8" defer></script>
@@ -196,6 +197,9 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
         <nav class="site-nav" id="site-nav" aria-label="${t.navigation}">${links}</nav>
       </div>
       <div class="header-actions">
+        <ul class="social-links" aria-label="${t.social}">${['instagram', 'facebook', 'untappd'].map((name) => `
+          <li><a href="${identity[name]}" ${instagramLink} aria-label="${t.socialNames[name]}" title="${t.socialNames[name]}">${socialIcon(name)}</a></li>`).join('')}
+        </ul>
         <a class="language" href="${alternate}" data-language aria-label="${t.language}" hreflang="${lang === 'bg' ? 'en' : 'bg'}"><span aria-hidden="true" class="globe"></span>${lang === 'bg' ? 'EN' : 'BG'}</a>
       </div>
     </div>

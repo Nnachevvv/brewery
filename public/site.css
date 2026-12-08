@@ -47,6 +47,12 @@ html:not(.js) .header-inner { flex-wrap: wrap; row-gap: 6px; }
 html:not(.js) .nav-menu { order: 3; flex-basis: 100%; padding-bottom: 8px; }
 .language { font-size: .84rem; font-weight: 800; }
 .header-actions { display: flex; flex: none; align-items: center; gap: 12px; margin-left: auto; }
+/* Social links sit left of the language switch. Each is a 44px touch target with a white glyph that lifts and turns amber on hover. */
+.social-links { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.social-links a { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; transition: color .2s ease, transform .25s cubic-bezier(.2, .8, .2, 1); }
+.social-links svg { width: 22px; height: 22px; }
+.social-links a:hover, .social-links a:focus-visible { color: var(--amber); transform: translateY(-2px); }
+.social-links a:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; border-radius: 6px; }
 .language { display: inline-flex; align-items: center; gap: 9px; border: 1px solid #5c5c5c; padding: 8px 13px; transition: color .18s, border-color .18s; }
 .language:hover { border-color: #fff; color: #fff; }
 .globe { position: relative; width: 15px; height: 15px; border: 1px solid; border-radius: 50%; }
