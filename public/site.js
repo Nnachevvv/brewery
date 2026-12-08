@@ -160,6 +160,7 @@ form.addEventListener('submit', async (event) => {
   if (send.disabled) return;
   const data = new URLSearchParams(new FormData(form));
   send.disabled = true;
+  send.setAttribute('aria-busy', 'true');
   showStatus('sending');
 
   try {
@@ -179,6 +180,7 @@ form.addEventListener('submit', async (event) => {
     showStatus('error');
   } finally {
     send.disabled = false;
+    send.removeAttribute('aria-busy');
     status.focus({ preventScroll: true });
   }
 });

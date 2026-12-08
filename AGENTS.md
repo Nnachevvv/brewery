@@ -22,7 +22,7 @@ request -> server.mjs (headers, routing)
 ## Key Directories
 - `/` (root): all server modules (`*.mjs`), `README.md`, `package.json`.
 - `public/`: static assets served as-is: `site.css`, `brewing.css`, `fonts.css`, `site.js`.
-- `public/images/`: product images, `hop-guide/` (square line-art `X.webp` used by the hop cards), `brewing/`, `hop-posters/` (old baked-text posters, no longer referenced).
+- `public/images/`: product images, `hop-guide/` (square line-art `X.webp` used by the hop cards), `brewing/`.
 - `public/fonts/`: self-hosted Manrope and Oswald `.woff2` (cyrillic / latin-ext / latin subsets) and OFL licenses.
 
 ## Development Commands
@@ -41,8 +41,8 @@ Environment variables: `PORT` (3000), `HOST` (0.0.0.0, undocumented in README), 
 - Imports: only `node:` built-ins and relative `./x.mjs`. Use global `fetch` / `AbortSignal.timeout`. Do not add dependencies without asking.
 - Errors: a top-level `try/catch` in the request handler logs `error.code || error.name` (never bodies or secrets) and returns 500 if headers are unsent; ENOENT on static reads becomes 404.
 - State: module-level only (`hits` Map with an unref'd cleanup `setInterval`, `formSecret`, `deliveryReady` computed at import). No database, no sessions.
-- Cache busting is manual: bump `?v=` on `site.css` (currently 12), `brewing.css` (currently 4) and `site.js` (currently 5) in `page.mjs` when editing them. `fonts.css` is unversioned.
-- Adding a beer: add an entry in `content.mjs` `beers` with `id`, `name`, `image` (`/images/x.webp`), `style`, `abv`, `notes`, `ingredients`, `description`; put the image in `public/images/`.
+- Cache busting is manual: bump `?v=` on `site.css` (currently 18), `brewing.css` (currently 4) and `site.js` (currently 6) in `page.mjs` when editing them. `fonts.css` is unversioned. Static caching in `server.mjs`: `.woff2` 1 year immutable, images 7 days, everything else 1 hour, so rename an image file when replacing it with a different one. Text responses are gzipped on request (not POST re-renders).
+- Adding a beer: add an entry in `content.mjs` `beers` with `id`, `name`, `image` (`/images/x.webp`), `description`, and optionally `style`, `abv`, `notes`, `ingredients` (a detail row with no value is hidden); put the image in `public/images/`.
 - Adding a language-dependent string: add to `copy` in `content.mjs` as `{bg, en}`; always provide both.
 
 ### Frontend (`public/`)

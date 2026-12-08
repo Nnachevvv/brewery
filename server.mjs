@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { escapeHtml, renderPage } from './page.mjs';
 import { deliveryReady, formToken, receiveContact } from './contact.mjs';
@@ -18,9 +19,26 @@ const mime = {
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
 };
+const imageCache = 'public, max-age=604800';
+const cacheControl = {
+  '.woff2': 'public, max-age=31536000, immutable',
+  '.webp': imageCache,
+  '.jpg': imageCache,
+  '.png': imageCache,
+};
+const compressible = /^(text\/|application\/xml)/;
 
 function reply(res, status, type, content, extra = {}) {
-  res.writeHead(status, { 'Content-Type': type, ...extra });
+  const headers = { 'Content-Type': type, ...extra };
+  if (compressible.test(type) && res.req.method !== 'POST') {
+    headers.Vary = 'Accept-Encoding';
+    // Skip POST re-renders: they reflect visitor input next to a form token, so keep their size independent of it.
+    if (content.length > 1024 && /\bgzip\b/.test(res.req.headers['accept-encoding'] || '')) {
+      content = gzipSync(content);
+      headers['Content-Encoding'] = 'gzip';
+    }
+  }
+  res.writeHead(status, headers);
   res.end(content);
 }
 
@@ -84,7 +102,7 @@ const server = createServer(async (req, res) => {
       const content = await readFile(asset).catch((error) => {
         if (error.code !== 'ENOENT') throw error;
       });
-      if (content) return reply(res, 200, type, content, { 'Cache-Control': 'public, max-age=3600' });
+      if (content) return reply(res, 200, type, content, { 'Cache-Control': cacheControl[extname(asset)] || 'public, max-age=3600' });
     }
     return reply(res, 404, 'text/plain; charset=utf-8', 'Страницата не е намерена. / Page not found.');
   } catch (error) {

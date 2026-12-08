@@ -27,6 +27,7 @@ function catalogue(lang, t) {
     const description = beer ? escapeHtml(translated(beer.description) || t.pending) : t.beerPendingText;
     const details = ['style', 'abv', 'notes', 'ingredients'].map((key, index) => {
       const value = translated(beer?.[key]);
+      if (beer && !value) return '';
       return `<div><dt>${t.beerFields[index]}</dt><dd${value ? '' : ' class="pending"'}>${escapeHtml(value || t.pending)}</dd></div>`;
     }).join('');
 
@@ -41,7 +42,7 @@ function catalogue(lang, t) {
           <h3>${title}</h3>
           <p class="beer-description">${description}</p>
           <dl class="beer-details">${details}</dl>
-          <a class="text-link" href="#contact" data-topic="beer">${t.askBeer} ${arrow()}</a>
+          <a class="button button-outline" href="#contact" data-topic="beer">${t.askBeer} ${arrow()}</a>
         </div>
       </article>`;
   }).join('');
@@ -136,7 +137,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   const base = escapeHtml(origin);
   const title = escapeHtml(t.title);
   const description = escapeHtml(t.description);
-  const links = sectionIds.map((id, index) => `<a href="#${id}">${t.nav[index]}</a>`).join('');
+  const links = sectionIds.map((id, index) => `<a href="#${id}"${id === 'contact' ? ' class="nav-cta"' : ''}>${t.nav[index]}</a>`).join('');
   const schema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -168,10 +169,10 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/site.css?v=12">
+  <link rel="stylesheet" href="/site.css?v=18">
   <link rel="stylesheet" href="/brewing.css?v=4">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=5" defer></script>
+  <script src="/site.js?v=6" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>
@@ -244,21 +245,26 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
           <div>${eyebrow(t.findLabel)}<h2 id="find-title">${t.findTitle}<i>.</i></h2></div>
           <p>${t.findText}</p>
         </div>
-        <div class="places-grid">
-          ${t.places.map(([title, detail, action], index) => `
-            <article class="place">
-              <span class="place-icon ${['pin', 'bag', 'calendar'][index]}" aria-hidden="true"></span>
-              <h3>${title}</h3>
-              <p>${detail}</p>
-              <a class="text-link" ${index === 2 ? `href="${identity.instagram}" ${instagramLink}` : `href="#contact" data-topic="${index === 0 ? 'venues' : 'shops'}"`}>${action} ${arrow()}</a>
-            </article>`).join('')}
+        <div class="find-grid">
+          <aside class="social-card" aria-labelledby="social-title">
+            <p class="soon-badge">${t.findSoon}</p>
+            <h3 id="social-title">${t.socialTitle}</h3>
+            <p>${t.socialText}</p>
+            <div class="social-foot">
+              <a class="button button-dark" href="${identity.instagram}" ${instagramLink}>${t.socialAction} ${arrow()}</a>
+              <p class="social-handle"><span class="instagram-icon" aria-hidden="true"></span>${identity.handle}</p>
+            </div>
+          </aside>
+          <div class="places-grid">
+            ${t.places.map(([title, detail, action], index) => `
+              <article class="place">
+                <span class="place-icon ${['pin', 'bag'][index]}" aria-hidden="true"></span>
+                <h3>${title}</h3>
+                <p>${detail}</p>
+                <a class="text-link" href="#contact" data-topic="${index === 0 ? 'venues' : 'shops'}">${action} ${arrow()}</a>
+              </article>`).join('')}
+          </div>
         </div>
-        <aside class="social-card" aria-labelledby="social-title">
-          <div class="social-mark"><img src="${identity.logo}" alt="" width="220" height="520" loading="lazy"></div>
-          <div><p class="social-handle"><span class="instagram-icon" aria-hidden="true"></span>${identity.handle}</p>
-          <h3 id="social-title">${t.socialTitle}</h3><p>${t.socialText}</p></div>
-          <a class="button button-dark" href="${identity.instagram}" ${instagramLink}>${t.socialAction} ${arrow()}</a>
-        </aside>
       </div>
     </section>
     <section id="contact" class="section contact-section" aria-labelledby="contact-title">

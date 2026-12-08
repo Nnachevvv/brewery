@@ -23,10 +23,6 @@ export const beers = [
       bg: 'Златист цвят, плодов аромат, приятна горчивина и чист финал.',
       en: 'Golden colour, fruity aroma, pleasant bitterness and a clean finish.',
     },
-    ingredients: {
-      bg: 'Малц и хмел. Пълният състав предстои.',
-      en: 'Malt and hops. Full ingredient list pending.',
-    },
     description: {
       bg: 'Добре балансиран Pale Ale, в който мекотата на малца среща свежестта на хмела.',
       en: 'A well-balanced Pale Ale where mellow malt meets fresh hops.',
@@ -47,10 +43,6 @@ export const beers = [
     notes: {
       bg: 'Нежни плодови и цитрусови аромати, мек малцов характер и фина хмелова горчивина.',
       en: 'Delicate fruit and citrus aromas, mellow malt and subtle hop bitterness.',
-    },
-    ingredients: {
-      bg: 'Малц и хмел. Пълният състав предстои.',
-      en: 'Malt and hops. Full ingredient list pending.',
     },
     description: {
       bg: 'Балансирана и освежаваща бира с леко и чисто усещане до последната глътка.',
@@ -182,10 +174,10 @@ export const copy = {
     places: [
       ['Барове и ресторанти', 'Попитай къде можеш да опиташ BraveHops.', 'Попитай за заведения'],
       ['Магазини', 'Провери къде можеш да намериш бира за вкъщи.', 'Попитай за магазини'],
-      ['Събития', 'Следи Instagram за участия и дегустации.', 'Виж публикациите'],
     ],
     socialLabel: 'Instagram',
-    socialTitle: 'Наздраве и в Instagram.',
+    findSoon: 'Първите дати скоро',
+    socialTitle: 'Първите дати ще обявим в Instagram.',
     socialText: 'Последвай BraveHops за новини, бири и срещи на живо.',
     socialAction: 'Последвай ни',
     contactLabel: 'Контакт',
@@ -251,10 +243,10 @@ export const copy = {
     places: [
       ['Bars and restaurants', 'Ask where you can try BraveHops.', 'Ask about venues'],
       ['Bottle shops', 'Find out where to pick up a beer to take home.', 'Ask about shops'],
-      ['Events', 'Follow Instagram for appearances and tastings.', 'See our posts'],
     ],
     socialLabel: 'Instagram',
-    socialTitle: 'Cheers, Instagram.',
+    findSoon: 'First dates coming soon',
+    socialTitle: 'First dates will land on Instagram.',
     socialText: 'Follow BraveHops for beer news and chances to meet up in person.',
     socialAction: 'Follow us',
     contactLabel: 'Contact',
