@@ -1,5 +1,6 @@
 import { beers, brewingSteps, copy, hopGuide, identity, sectionIds, subjectKeys } from './content.mjs';
 import { brewingDrawing } from './brewing-drawings.mjs';
+import { hopDrawing } from './hop-drawing.mjs';
 import { socialIcon } from './social-icons.mjs';
 
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -183,10 +184,10 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=40">
+  <link rel="stylesheet" href="/site.css?v=42">
   <link rel="stylesheet" href="/brewing.css?v=4">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=8" defer></script>
+  <script src="/site.js?v=9" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>
@@ -222,28 +223,37 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
         <h2 id="beers-title" class="beers-title">${t.beersTitle}</h2>${beerSection(lang, t)}
       </div>
     </section>
-    <section id="story" class="section hop-guide" aria-labelledby="hop-guide-title" data-carousel>
+    <section id="story" class="section hop-guide" aria-labelledby="hop-guide-title" data-hops>
       <div class="container">
-        <div class="section-heading hop-heading">
+        <div class="hop-head">
           <h2 id="hop-guide-title">${t.hopGuideTitle}<i>.</i></h2>
+          <p class="hop-subtitle">${t.hopSubtitle}</p>
         </div>
-        <div class="hop-tabs" data-carousel-choices role="group" aria-label="${t.hopSlides.choices}" hidden>
-          ${hopGuide.map(({ [lang]: [title] }, index) => `
-            <button type="button" aria-controls="hop-slides" data-carousel-index="${index}">${escapeHtml(title)}</button>`).join('')}
-        </div>
-        <div class="hop-stage">
-          <ol class="carousel-track hop-track" id="hop-slides" tabindex="0" role="list" aria-labelledby="hop-guide-title" data-carousel-track>
-            ${hopGuide.map(({ image, [lang]: [title, description] }, index) => `
-              <li class="hop-card">
-                <span class="hop-art"><img src="/images/hop-guide/${image}.webp" width="508" height="508" loading="lazy" decoding="async" alt=""></span>
-                <div class="hop-copy">
-                  <p class="hop-count" aria-hidden="true">${String(index + 1).padStart(2, '0')} / ${String(hopGuide.length).padStart(2, '0')}</p>
-                  <h3>${escapeHtml(title)}</h3>
-                  <p>${escapeHtml(description)}</p>
-                </div>
-              </li>`).join('')}
-          </ol>
-          ${carouselControls('hop-slides', t.hopSlides)}
+        <div class="hop-explorer">
+          <figure class="hop-figure">
+            ${hopDrawing(t.hopExplorer.figure)}
+            <figcaption lang="la">Humulus lupulus L.</figcaption>
+          </figure>
+          <div class="hop-detail">
+            <div class="hop-notes">
+              ${hopGuide.map(({ [lang]: [title, description] }, index) => `
+              <article class="hop-note" id="hop-note-${index + 1}" data-hop-note>
+                <p class="hop-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}<small>/ ${String(hopGuide.length).padStart(2, '0')}</small></p>
+                <h3>${escapeHtml(title)}</h3>
+                <p class="hop-description">${escapeHtml(description)}</p>
+              </article>`).join('')}
+            </div>
+            <div class="hop-nav" data-hop-nav hidden>
+              <div class="hop-numbers" data-hop-numbers aria-label="${t.hopExplorer.choices}">
+                ${hopGuide.map(({ [lang]: [title] }, index) => `
+                <button type="button" class="hop-tab" data-hop-tab aria-label="${index + 1}. ${escapeHtml(title)}">${String(index + 1).padStart(2, '0')}</button>`).join('')}
+              </div>
+              <div class="hop-steps">
+                <button type="button" data-hop-step="-1" aria-label="${t.hopExplorer.previous}" aria-disabled="true">${arrow('left')}</button>
+                <button type="button" data-hop-step="1" aria-label="${t.hopExplorer.next}">${arrow('right')}</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

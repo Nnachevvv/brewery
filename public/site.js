@@ -206,6 +206,78 @@ function setupBeers(section) {
 
 for (const section of document.querySelectorAll('[data-beers]')) setupBeers(section);
 
+// "A closer look at hops": the numbered hotspots on the plate, the numbered row and the arrows all pick one part.
+// Nothing advances by itself. Without JS every note simply stays visible under the plate.
+function setupHops(section) {
+  const nav = section.querySelector('[data-hop-nav]');
+  if (!nav) return;
+  const row = nav.querySelector('[data-hop-numbers]');
+  const tabs = [...nav.querySelectorAll('[data-hop-tab]')];
+  const steps = [...nav.querySelectorAll('[data-hop-step]')];
+  const notes = [...section.querySelectorAll('[data-hop-note]')];
+  const parts = [...section.querySelectorAll('[data-part]')];
+  const spots = [...section.querySelectorAll('[data-hop-spot]')];
+  const plate = section.querySelector('.hop-plate');
+  let current = 0;
+
+  function select(index, focus = false) {
+    current = Math.min(tabs.length - 1, Math.max(0, index));
+    const id = String(current + 1);
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === current));
+      tab.tabIndex = i === current ? 0 : -1;
+    });
+    if (focus) tabs[current].focus();
+    if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tabs[current].offsetLeft - (row.clientWidth - tabs[current].offsetWidth) / 2, behavior: 'smooth' });
+    for (const part of parts) part.classList.toggle('is-active', part.dataset.part === id);
+    for (const spot of spots) spot.classList.toggle('is-active', spot.dataset.hopSpot === id);
+    notes.forEach((note, i) => note.classList.toggle('is-active', i === current));
+    for (const step of steps) step.setAttribute('aria-disabled', String(current + Number(step.dataset.hopStep) < 0 || current + Number(step.dataset.hopStep) >= tabs.length));
+  }
+
+  row.setAttribute('role', 'tablist');
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('role', 'tab');
+    tab.id = `hop-tab-${i + 1}`;
+    tab.setAttribute('aria-controls', `hop-note-${i + 1}`);
+    tab.addEventListener('click', () => select(i));
+  });
+  notes.forEach((note, i) => {
+    note.setAttribute('role', 'tabpanel');
+    note.setAttribute('aria-labelledby', `hop-tab-${i + 1}`);
+  });
+  row.addEventListener('keydown', (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1, Home: -tabs.length, End: tabs.length }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    select(current + step, true);
+  });
+  for (const step of steps) step.addEventListener('click', () => select(current + Number(step.dataset.hopStep)));
+  for (const spot of spots) spot.addEventListener('click', () => select(Number(spot.dataset.hopSpot) - 1));
+
+  // A horizontal swipe over the plate or the text moves to the neighbouring part.
+  let start = null;
+  for (const area of [section.querySelector('.hop-figure'), section.querySelector('.hop-notes')]) {
+    area.addEventListener('pointerdown', (event) => {
+      start = event.pointerType === 'touch' ? { x: event.clientX, y: event.clientY } : null;
+    });
+    area.addEventListener('pointerup', (event) => {
+      if (!start) return;
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) select(current + (dx < 0 ? 1 : -1));
+    });
+    area.addEventListener('pointercancel', () => { start = null; });
+  }
+
+  plate.classList.add('has-active');
+  select(0);
+  nav.hidden = false;
+}
+
+for (const section of document.querySelectorAll('[data-hops]')) setupHops(section);
+
 if ('IntersectionObserver' in window) {
   const brewingObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {

@@ -57,32 +57,26 @@ export const beers = [
 
 export const hopGuide = [
   {
-    image: 'bine',
     bg: ['Bine', 'Категория увивни растения, растящи в спирала около опора. Тази категория растения, не се катерят и не се захващат за плоски повърхности. Те се увиват около опорна конструкция, по посока на часовниковата стрелка, като се държат с малки власинки, с които е покрито увиващото се стъбло.'],
     en: ['Bine', 'A type of climbing plant that grows in a spiral around a support. These plants wind clockwise around a support structure and grip it with the fine hairs covering their stems.'],
   },
   {
-    image: 'vine',
     bg: ['Увивно растение (лоза)', 'Лозите разчитат на пипала, за да се хващат за заобикалящата ги среда, за да пълзят и да се увиват през и около повърхността(ите), докато растат.'],
     en: ['Vine', 'Vines use tendrils to grip nearby supports and weave through and around surfaces as they grow.'],
   },
   {
-    image: 'stem',
     bg: ['Стъбло', 'С него хмела е прикрепен към растението. Тук се намират повечето от танините на хмела.'],
     en: ['Stem', 'The stem attaches the hop cone to the plant. The card identifies it as the main location of the hop’s tannins.'],
   },
   {
-    image: 'bract',
     bg: ['Прицветник', 'Листата на хмела, които изграждат външната му структура са разположени в каскаден стил. Размерът и заостреността на листата се променят при различните сортове.'],
     en: ['Bract', 'The leaflike scales that form the outside of the hop cone overlap in layers. Their size and pointedness vary by hop variety.'],
   },
   {
-    image: 'bracteoles',
     bg: ['Брактеоли', 'Вътрешната структура на хмела (Слоеве от вътрешни листа, изпълващи вътрешността на шишарката на хмела. Наслояването също така създава кухини, в които се намират лупулиновите жлези). Той поддържа формата на цветето. Лупулинът, макар и главно в жлезите, се намира и в шишарката на хмела, добавяйки към аромата и горчивите стойности.'],
     en: ['Bracteoles', 'These inner leaflike layers fill and support the shape of the hop cone. They form pockets that hold the lupulin glands. Lupulin contributes to the hop’s aroma and bitterness.'],
   },
   {
-    image: 'lupulin',
     bg: ['Лупулинови жлези', 'Тези жлези съдържат по-голямата част от смолите и етеричните масла и са разположени в прицветника. Жлезите имат прахообразен, жълт вид, много подобен на цветен прашец.'],
     en: ['Lupulin glands', 'These glands hold most of the hop’s resins and essential oils. They sit within the scales of the cone and look like yellow pollen.'],
   },
@@ -155,7 +149,8 @@ export const copy = {
     beerFields: ['Алкохол (ABV)', 'Дегустационни нотки', 'Съставки'],
     askBeer: 'Попитай за наличности',
     hopGuideTitle: 'Хмелът отблизо',
-    hopSlides: { choices: 'Избери карта за хмела', previous: 'Предишна карта', next: 'Следваща карта', single: 'Карта {range} от {total}' },
+    hopSubtitle: 'Малко растение. Огромен характер.',
+    hopExplorer: { figure: 'Ботаническа илюстрация на хмелово растение и шишарка', choices: 'Избери част от растението', previous: 'Предишна част', next: 'Следваща част' },
     brewing: {
       label: 'От зрънцето до чашата.',
       title: 'Как се прави BraveHops',
@@ -218,7 +213,8 @@ export const copy = {
     beerFields: ['Alcohol (ABV)', 'Tasting notes', 'Ingredients'],
     askBeer: 'Ask about availability',
     hopGuideTitle: 'A closer look at hops',
-    hopSlides: { choices: 'Choose a hop card', previous: 'Previous card', next: 'Next card', single: 'Card {range} of {total}' },
+    hopSubtitle: 'A small plant. Enormous character.',
+    hopExplorer: { figure: 'Botanical illustration of a hop plant and cone', choices: 'Choose a part of the plant', previous: 'Previous part', next: 'Next part' },
     brewing: {
       label: 'From grain to glass.',
       title: 'How is BraveHops brewed',

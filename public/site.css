@@ -179,28 +179,71 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
 .js .beer-panel.is-active .beer-copy > :nth-child(3) { transition-delay: .12s; }
 .js .beer-panel.is-active .beer-copy > :nth-child(4) { transition-delay: .18s; }
 
-.hop-guide { --hop-ink: #111; --hop-line: #d8cfba; padding-block-start: clamp(42px, 5.2vw, 72px); background: var(--paper); color: var(--hop-ink); }
-.hop-guide > .container { max-width: 1120px; }
-.hop-guide .section-heading { justify-items: center; text-align: center; }
-.hop-guide .section-heading h2 { margin-top: 0; font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.01em; text-transform: uppercase; }
-.hop-guide .section-heading h2 i { color: var(--hop-ink); }
-.hop-tabs { display: flex; gap: 8px; margin-bottom: clamp(22px, 3vw, 34px); padding: 2px; overflow-x: auto; scrollbar-width: none; }
-.hop-tabs button { flex: 0 0 auto; min-height: 44px; padding: 8px clamp(14px, 1.8vw, 22px); border: 1px solid var(--hop-ink); border-radius: 0; background: transparent; color: var(--hop-ink); font-weight: 800; font-size: clamp(.72rem, 1vw, .8rem); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background .2s ease, color .2s ease; }
-.hop-tabs button:first-child { margin-inline-start: auto; }
-.hop-tabs button:last-child { margin-inline-end: auto; }
-.hop-tabs button:hover { background: #eee5cf; }
-.hop-tabs button[aria-current="true"] { background: var(--hop-ink); color: #fff; }
-.hop-tabs button:focus-visible { outline: 2px solid var(--hop-ink); outline-offset: 2px; }
-.hop-stage { position: relative; padding: clamp(28px, 4vw, 52px) clamp(60px, 8vw, 96px) 64px; border-block: 1px solid var(--hop-ink); }
-.hop-guide .hop-track { min-width: 0; gap: 24px; }
-.hop-card { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(22px, 4.5vw, 56px); align-items: center; scroll-snap-align: start; }
-.hop-art { overflow: hidden; aspect-ratio: 1; border: 1px solid var(--hop-ink); background: #f8f4c8; }
-.hop-art img { width: 100%; height: 100%; object-fit: cover; }
-.hop-count { display: flex; align-items: center; gap: 12px; color: var(--hop-ink); font-size: .8rem; font-weight: 800; letter-spacing: .16em; }
-.hop-count::after { content: ''; width: 44px; height: 2px; background: var(--hop-ink); }
-.hop-copy h3 { margin-top: 12px; color: var(--hop-ink); font: 700 clamp(2rem, 3.8vw, 3.4rem)/1.04 var(--display); text-transform: uppercase; }
-.hop-copy h3::after { display: block; width: 44px; height: 4px; margin-top: 14px; border-radius: 2px; background: var(--lime); content: ''; }
-.hop-copy p:last-child { max-width: 46ch; margin-top: 18px; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.7; }
+.hop-guide { --hop-ink: #141414; --hop-olive: #55642a; --hop-green: #c3cd8d; --hop-tint: #f2f2dc; --hop-gold: #d9a521; --hop-gold-soft: #f2dc92; --hop-line: #d8cfba; --hop-faint: #a39e8b; padding-block-start: clamp(42px, 5.2vw, 72px); background: var(--paper); color: var(--hop-ink); }
+.hop-guide > .container { max-width: 1160px; }
+.hop-head { display: grid; justify-items: start; gap: 14px; margin-bottom: clamp(26px, 3.6vw, 48px); }
+.hop-head h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.01em; }
+.hop-head h2 i { color: var(--hop-ink); }
+.hop-subtitle { max-width: 36ch; padding-left: 16px; border-left: 3px solid var(--hop-gold); color: var(--muted); font-size: clamp(1.02rem, 1.45vw, 1.25rem); font-weight: 600; line-height: 1.45; }
+.hop-explorer { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 84px); align-items: center; }
+.hop-figure, .hop-notes { touch-action: pan-y; }
+.hop-figure { margin: 0; }
+.hop-figure figcaption { display: flex; align-items: center; gap: 14px; margin-top: 6px; color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; }
+.hop-figure figcaption::before, .hop-figure figcaption::after { flex: 1; height: 1px; background: var(--hop-line); content: ''; }
+/* The plate: classes carry every colour. Parts light up through --fill; the rest soften their lines through --line. */
+.hop-plate { --line: var(--hop-ink); display: block; width: 100%; height: auto; overflow: visible; }
+.hop-plate :is(.hp-edge, .hp-fine, .hp-vein, .hp-wire, .hp-leader, .hp-stalk) { fill: none; stroke: var(--line); stroke-linecap: round; stroke-linejoin: round; }
+.hop-plate .hp-core { fill: none; stroke: var(--fill, var(--hop-tint)); stroke-linecap: round; }
+.hop-plate .hp-fine, .hop-plate .hp-leader { stroke-width: .9; }
+.hop-plate .hp-wire { stroke-width: 1.4; }
+.hop-plate .hp-leader { stroke-dasharray: 2 5; }
+.hop-plate .hp-vein { stroke-width: .75; }
+.hop-plate .hp-stalk { stroke-width: 2.4; }
+.hop-plate :is(.hp-leaf, .hp-bract, .hp-bracteole, .hp-cap) { fill: var(--fill, var(--hop-tint)); stroke: var(--line); stroke-width: 1.3; stroke-linejoin: round; }
+.hop-plate .hp-bracteole { stroke-width: 1.1; }
+.hop-plate .hp-gland { fill: var(--hop-gold); stroke: var(--line); stroke-width: .9; transform-box: fill-box; transform-origin: center; }
+.hop-plate .hp-gland-large { stroke-width: 1.3; }
+.hop-plate .hp-shine { fill: var(--hop-gold-soft); }
+.hop-plate .hp-halo { fill: var(--hop-gold); opacity: 0; }
+.hop-plate .hop-part.is-active { --fill: var(--hop-green); }
+.hop-plate .hop-part[data-part="6"].is-active .hp-halo { opacity: .38; }
+.hop-plate .hop-part[data-part="6"].is-active .hp-gland { transform: scale(1.25); }
+.hop-plate.has-active :is(.hop-part:not(.is-active), .hop-context) { --line: var(--hop-faint); }
+.hop-plate :is(.hp-edge, .hp-core, .hp-fine, .hp-vein, .hp-wire, .hp-stalk, .hp-leaf, .hp-bract, .hp-bracteole, .hp-cap, .hp-gland, .hp-halo) { transition: fill .45s ease, stroke .45s ease, opacity .45s ease, transform .45s cubic-bezier(.2, .8, .2, 1); }
+.hop-plate .hop-spot { display: none; cursor: pointer; }
+.js .hop-plate .hop-spot { display: inline; }
+.hop-plate .hs-hit { fill: transparent; }
+.hop-plate .hs-dot { fill: var(--hop-ink); stroke: var(--paper); stroke-width: 3; transition: fill .25s ease; }
+.hop-plate .hs-num { fill: #fff; font: 800 21px/1 var(--body); text-anchor: middle; pointer-events: none; transition: fill .25s ease; }
+.hop-plate .hs-ring { fill: none; stroke: var(--hop-gold); stroke-width: 2.5; opacity: 0; transform: scale(.7); transform-box: fill-box; transform-origin: center; transition: opacity .3s ease, transform .4s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.hop-plate .hop-spot:hover .hs-dot { fill: var(--hop-olive); }
+.hop-plate .hop-spot.is-active .hs-dot { fill: var(--hop-gold); }
+.hop-plate .hop-spot.is-active .hs-num { fill: var(--hop-ink); }
+.hop-plate .hop-spot.is-active .hs-ring { opacity: 1; transform: none; }
+.hop-detail { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(26px, 3.6vw, 44px); }
+/* Without JS the notes stack one under another; with JS they share one grid cell, so switching never moves the page. */
+.hop-notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.js .hop-notes { gap: 0; }
+.hop-note { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: start; }
+.hop-number { display: flex; align-items: baseline; gap: 12px; color: var(--hop-olive); font: 700 clamp(3.4rem, 7vw, 6rem)/.9 var(--display); letter-spacing: -.02em; }
+.hop-number small { color: var(--muted); font: 800 .78rem/1 var(--body); letter-spacing: .18em; }
+.hop-note h3 { margin-top: 14px; color: var(--hop-ink); font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1.04; text-transform: uppercase; }
+.hop-note h3::after { display: block; width: 48px; height: 4px; margin-top: 16px; background: var(--hop-gold); content: ''; }
+.hop-description { max-width: 46ch; margin-top: 18px; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.12rem); line-height: 1.7; }
+.js .hop-note { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity .35s ease, transform .5s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .35s; }
+.js .hop-note.is-active { visibility: visible; opacity: 1; transform: none; transition: opacity .45s ease .08s, transform .55s cubic-bezier(.2, .8, .2, 1) .08s, visibility 0s; }
+.hop-nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid var(--hop-ink); }
+.hop-numbers { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.hop-tab { position: relative; flex: none; min-width: 46px; min-height: 46px; padding: 0 8px; border: 0; background: none; color: var(--muted); font: 700 1rem/1 var(--display); letter-spacing: .06em; cursor: pointer; transition: color .2s ease; }
+.hop-tab::after { position: absolute; left: 20%; right: 20%; bottom: 7px; height: 3px; background: var(--hop-gold); content: ''; transform: scaleX(0); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.hop-tab:hover, .hop-tab[aria-selected="true"] { color: var(--hop-ink); }
+.hop-tab[aria-selected="true"]::after { transform: scaleX(1); }
+.hop-tab:focus-visible, .hop-steps button:focus-visible { outline: 2px solid var(--hop-ink); outline-offset: -2px; }
+.hop-steps { display: flex; flex: none; border: 1px solid var(--hop-ink); }
+.hop-steps button { display: grid; place-items: center; width: 46px; min-height: 44px; border: 0; background: none; color: var(--hop-ink); cursor: pointer; transition: background .18s ease, color .18s ease; }
+.hop-steps button + button { border-left: 1px solid var(--hop-ink); }
+.hop-steps button:hover { background: var(--hop-ink); color: #fff; }
+.hop-steps button[aria-disabled="true"] { background: none; color: var(--hop-faint); cursor: default; }
 
 .carousel-track {
   display: flex;
@@ -220,14 +263,6 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
 .carousel-buttons button:hover { background: #ffd479; }
 .carousel-buttons button[aria-disabled="true"] { border-color: #9c7d67; background: transparent; color: #dfc5ae; cursor: default; }
 .carousel-buttons button[aria-disabled="true"] .arrow { transform: none; }
-
-.hop-guide .carousel-controls { position: absolute; inset: 0; margin: 0; pointer-events: none; }
-.hop-guide .carousel-status { position: absolute; inset: auto 0 17px; color: var(--hop-ink); text-align: center; }
-.hop-guide .carousel-buttons { position: absolute; inset: 50% 0 auto; justify-content: space-between; padding-inline: clamp(10px, 3vw, 36px); transform: translateY(-50%); }
-.hop-guide .carousel-buttons button { min-width: 44px; min-height: 44px; border-color: var(--hop-ink); border-radius: 0; background: var(--paper); color: var(--hop-ink); pointer-events: auto; }
-.hop-guide .carousel-buttons button[value="1"][aria-disabled="false"] { background: var(--hop-ink); color: #fff; }
-.hop-guide .carousel-buttons button:hover { background: var(--hop-ink); color: #fff; }
-.hop-guide .carousel-buttons button[aria-disabled="true"] { border-color: var(--hop-line); background: transparent; color: #b3aa95; }
 
 .find-section { background: #f8e8c9; }
 .find-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(16px, 2.5vw, 28px); }
@@ -317,11 +352,12 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
 }
 
 @media (max-width: 700px) {
-  .hop-stage { padding: 20px 20px 76px; }
-  .hop-card { grid-template-columns: 1fr; gap: 22px; }
-  .hop-art { width: min(100%, 300px); margin-inline: auto; }
-  .hop-guide .carousel-buttons { inset: auto 0 14px; transform: none; }
-  .hop-guide .carousel-status { bottom: 25px; }
+  .hop-explorer { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .hop-head { gap: 12px; }
+  .hop-number { font-size: 3.4rem; }
+  .hop-plate .hs-dot { r: 26px; }
+  .hop-plate .hs-ring { r: 38px; }
+  .hop-plate .hs-num { font-size: 27px; }
 }
 
 @media (max-width: 350px) {
