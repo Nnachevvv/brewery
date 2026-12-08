@@ -14,16 +14,7 @@
   padding-block: clamp(4px, 1vw, 16px) clamp(40px, 5vw, 64px);
 }
 
-.brew-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
-  align-items: end;
-  gap: 20px;
-  margin-bottom: clamp(24px, 3vw, 40px);
-}
-
 .brew-heading h2 { margin-top: 12px; font-size: clamp(2.55rem, 5.25vw, 5rem); line-height: .99; letter-spacing: -.03em; }
-.brew-heading > p { max-width: 20rem; color: var(--muted); }
 .brew-heading h2 i { color: var(--rust); }
 
 /* The timeline is one beer line: the native <progress> (value set by site.js) is the pipe and the beer in it. */
@@ -142,7 +133,7 @@
 .brew-story .carousel-buttons button[aria-disabled="true"] { border-color: #d3cba4; background: transparent; color: #777346; }
 
 @media (max-width: 700px) {
-  .brew-heading { grid-template-columns: 1fr; gap: 11px; }
+  .brew-heading { gap: 14px; }
   .brew-timeline { margin-bottom: 14px; }
   .brew-story { border-radius: 18px; }
   .brewing-step { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 0; }

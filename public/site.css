@@ -93,12 +93,11 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
 
 .section { padding-block: clamp(70px, 8vw, 116px); }
 .beers-section { border-top: 5px solid var(--amber); }
-.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
+.section-heading, .brew-heading { display: grid; justify-items: start; gap: 18px; margin-bottom: clamp(26px, 3.2vw, 40px); }
 .section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(3rem, 5.35vw, 5.35rem); line-height: .99; letter-spacing: -.029em; }
 .section-heading h2 i, .contact-copy h2 em { color: var(--rust); }
-.section-heading > p { max-width: 350px; margin-bottom: 2px; color: var(--muted); line-height: 1.7; }
-.beers-heading { display: grid; justify-content: start; gap: 12px; }
-.beers-section .beers-heading > p { max-width: 70ch; margin-bottom: 0; }
+/* Lead text sits directly under the title, tied to it by a short amber rule, instead of floating in a side column. */
+.section-heading > p, .brew-heading > p { max-width: 60ch; padding-left: 18px; border-left: 3px solid var(--amber); color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
 .beer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.5vw, 36px); }
 .beer-card { --beer-accent: var(--rust); display: grid; grid-template-rows: auto 1fr; min-width: 0; border: 1px solid var(--line); background: var(--paper); }
 .beer-card[data-theme="gold"] { --beer-accent: #9c351e; }
@@ -126,7 +125,7 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
 
 .hop-guide { --hop-panel: #fff8e6; --hop-border: #b7ad76; --hop-green: #16a34a; padding-block-start: clamp(42px, 5.2vw, 72px); background: #f4eabc; }
 .hop-guide > .container { max-width: 1120px; }
-.hop-guide .section-heading { justify-content: center; align-items: center; text-align: center; }
+.hop-guide .section-heading { justify-items: center; text-align: center; }
 .hop-guide .section-heading h2 { margin-top: 0; font-size: clamp(2.5rem, 4.65vw, 4.4rem); }
 .hop-guide .section-heading h2 i { color: var(--olive); }
 .hop-tabs { display: flex; gap: 8px; margin-bottom: 18px; padding: 2px; overflow-x: auto; scrollbar-width: none; }
@@ -255,8 +254,6 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
 }
 
 @media (max-width: 800px) {
-  .section-heading { align-items: start; flex-direction: column; gap: 13px; }
-  .section-heading > p { max-width: 510px; }
   .contact-grid { gap: 27px; }
 }
 
@@ -273,7 +270,7 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
   .button { min-height: 47px; padding: 9px 13px; gap: 10px; font-size: .79rem; }
   .text-link { font-size: .79rem; }
   .section { padding-block: 58px; }
-  .section-heading { margin-bottom: 23px; }
+  .section-heading { margin-bottom: 23px; gap: 14px; }
   .beer-grid, .beer-card.is-placeholder, .contact-grid { grid-template-columns: 1fr; }
   .places-grid { grid-template-columns: 1fr; }
   .place + .place { border-left: 0; border-top: 1px solid var(--line); }

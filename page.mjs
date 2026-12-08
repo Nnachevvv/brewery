@@ -168,8 +168,8 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/site.css?v=11">
-  <link rel="stylesheet" href="/brewing.css?v=3">
+  <link rel="stylesheet" href="/site.css?v=12">
+  <link rel="stylesheet" href="/brewing.css?v=4">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=5" defer></script>
 </head>
