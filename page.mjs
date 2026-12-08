@@ -182,7 +182,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/site.css?v=32">
+  <link rel="stylesheet" href="/site.css?v=33">
   <link rel="stylesheet" href="/brewing.css?v=4">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=8" defer></script>
@@ -195,7 +195,6 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${t.menu}" hidden>${canIcon}</button>
         <nav class="site-nav" id="site-nav" aria-label="${t.navigation}">${links}</nav>
       </div>
-      <a class="brand-text" href="${home}" aria-label="${identity.name}"><strong>BRAVEHOPS</strong><small>BREWING</small></a>
       <div class="header-actions">
         <a class="language" href="${alternate}" data-language aria-label="${t.language}" hreflang="${lang === 'bg' ? 'en' : 'bg'}"><span aria-hidden="true" class="globe"></span>${lang === 'bg' ? 'EN' : 'BG'}</a>
       </div>
@@ -207,7 +206,6 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
         <div class="hero-brand">
           <h1 class="hero-logo" id="hero-title"><img src="${identity.heroLogo}" width="503" height="1010" alt="${identity.name}" fetchpriority="high"></h1>
           <p class="hero-slogan" lang="en">${splitHeading(identity.slogan)}</p>
-          <p class="hero-sub">${t.heroLabel}</p>
           <a class="text-link hero-link" href="#beers">${t.heroAction} ${arrow('down')}</a>
         </div>
         <div class="hero-cans">
