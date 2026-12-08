@@ -16,7 +16,7 @@ const logo = (home) => `
 const splitHeading = ([first, second]) => `<span>${first}</span><em>${second}</em>`;
 const localize = (value, lang) => (typeof value === 'object' && value !== null ? value[lang] : value);
 // Stylised beer can: the three slits are painted in the button colour (--can-bg) so the can reads as a menu icon.
-const canIcon = '<svg class="can-icon" viewBox="0 0 24 36" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 1h10a1.75 1.75 0 0 1 .4 3.45L20 9v22.5L17.5 34.2A1.8 1.8 0 0 1 17 35H7a1.8 1.8 0 0 1-.5-.8L4 31.5V9l2.6-4.55A1.75 1.75 0 0 1 7 1z"/><path class="can-slit" d="M7 6.2h10v1.2H7zM7.5 14h9v1.8h-9zm0 5h9v1.8h-9zm0 5h9v1.8h-9z"/></svg>';
+const canIcon = '<svg class="can-icon" viewBox="0 0 26 30" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="5" y=".5" width="16" height="5" rx="2"/><rect x="5" y="24.5" width="16" height="5" rx="2"/><rect x="1.5" y="3" width="23" height="24" rx="3.5"/></g><path class="can-slit" d="M1.5 9h23v1.6h-23zm0 5.2h23v1.6h-23zm0 5.2h23V21h-23z"/></svg>';
 
 function heroCans(lang) {
   return beers.slice(0, 2).map((beer) => `
@@ -25,37 +25,39 @@ function heroCans(lang) {
           </a>`).join('');
 }
 
-function catalogue(lang, t) {
-  function translated(value) {
-    return localize(value, lang);
-  }
+function beerSection(lang, t) {
+  if (!beers.length) return `<div class="beer-empty"><h3>${t.beerPendingTitle}</h3><p>${t.beerPendingText}</p></div>`;
 
-  return (beers.length ? beers : [null]).map((beer) => {
-    const title = beer ? escapeHtml(translated(beer.name) || t.pending) : t.beerPendingTitle;
-    const image = beer?.image ? escapeHtml(beer.image) : '/images/pour.webp';
-    const alt = beer?.image ? escapeHtml(translated(beer.imageAlt) || translated(beer.name) || '') : t.beerImage;
-    const description = beer ? escapeHtml(translated(beer.description) || t.pending) : t.beerPendingText;
-    const details = ['style', 'abv', 'notes', 'ingredients'].map((key, index) => {
-      const value = translated(beer?.[key]);
-      if (beer && !value) return '';
-      return `<div><dt>${t.beerFields[index]}</dt><dd${value ? '' : ' class="pending"'}>${escapeHtml(value || t.pending)}</dd></div>`;
+  const tabs = beers.map((beer) => `
+          <button type="button" class="beer-tab" data-beer-tab="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}" lang="en" aria-label="${escapeHtml(beer.tagline)}">
+            <img src="${escapeHtml(beer.label)}" width="560" height="105" alt="" decoding="async">
+          </button>`).join('');
+
+  const panels = beers.map((beer, index) => {
+    const details = ['abv', 'notes', 'ingredients'].map((key, field) => {
+      const value = localize(beer[key], lang);
+      return value ? `<div><dt>${t.beerFields[field]}</dt><dd>${escapeHtml(value)}</dd></div>` : '';
     }).join('');
 
     return `
-      <article class="beer-card${beer ? '' : ' is-placeholder'}"${beer?.id ? ` id="beer-${escapeHtml(beer.id)}"` : ''}${beer?.theme ? ` data-theme="${escapeHtml(beer.theme)}"` : ''}>
-        <figure class="beer-photo">
-          <img src="${image}" alt="${alt}" loading="lazy" decoding="async">
-        </figure>
-        <div class="beer-info">
-          ${beer?.tagline ? `<p class="beer-tagline" lang="en">${escapeHtml(beer.tagline)}</p>` : ''}
-          ${beer ? '' : `<p class="beer-tagline">${t.beerPending}</p>`}
-          <h3>${title}</h3>
-          <p class="beer-description">${description}</p>
-          <dl class="beer-details">${details}</dl>
-          <a class="button button-outline" href="#contact" data-topic="beer">${t.askBeer} ${arrow()}</a>
-        </div>
-      </article>`;
+          <article class="beer-panel${index ? '' : ' is-active'}" id="beer-${escapeHtml(beer.id)}" data-beer-panel="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}">
+            <div class="beer-can">
+              <img src="${escapeHtml(beer.image)}" width="672" height="1300" alt="${escapeHtml(localize(beer.imageAlt, lang) || localize(beer.name, lang))}" loading="lazy" decoding="async">
+            </div>
+            <div class="beer-copy">
+              <h3>${escapeHtml(localize(beer.name, lang))}</h3>
+              <p class="beer-description">${escapeHtml(localize(beer.description, lang))}</p>
+              <dl class="beer-details">${details}</dl>
+              <a class="button button-light" href="#contact" data-topic="beer">${t.askBeer} ${arrow()}</a>
+            </div>
+          </article>`;
   }).join('');
+
+  return `
+        <div class="beer-tabs" data-beer-tabs aria-label="${t.beersTabs}" hidden>${tabs}
+        </div>
+        <div class="beer-stage">${panels}
+        </div>`;
 }
 
 function carouselControls(trackId, labels) {
@@ -179,10 +181,10 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/site.css?v=26">
+  <link rel="stylesheet" href="/site.css?v=29">
   <link rel="stylesheet" href="/brewing.css?v=4">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=7" defer></script>
+  <script src="/site.js?v=8" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>
@@ -202,7 +204,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-brand">
-          <h1 class="hero-logo" id="hero-title"><img src="${identity.heroLogo}" width="550" height="1300" alt="${identity.name}" fetchpriority="high"></h1>
+          <h1 class="hero-logo" id="hero-title"><img src="${identity.heroLogo}" width="503" height="1010" alt="${identity.name}" fetchpriority="high"></h1>
           <p class="hero-slogan" lang="en">${splitHeading(identity.slogan)}</p>
           <p class="hero-sub">${t.heroLabel}</p>
           <a class="text-link hero-link" href="#beers">${t.heroAction} ${arrow('down')}</a>
@@ -212,13 +214,9 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
         </div>
       </div>
     </section>
-    <section id="beers" class="section beers-section" aria-labelledby="beers-title">
+    <section id="beers" class="section beers-section" aria-labelledby="beers-title" data-beers>
       <div class="container">
-        <div class="section-heading beers-heading">
-          <div>${eyebrow(t.beersLabel)}<h2 id="beers-title">${t.beersTitle}<i>.</i></h2></div>
-          <p>${t.beersIntro}</p>
-        </div>
-        <div class="beer-grid">${catalogue(lang, t)}</div>
+        <h2 id="beers-title" class="beers-title">${t.beersTitle}</h2>${beerSection(lang, t)}
       </div>
     </section>
     <section id="story" class="section hop-guide" aria-labelledby="hop-guide-title" data-carousel>

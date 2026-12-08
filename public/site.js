@@ -153,6 +153,59 @@ function setupCarousel(carousel) {
 
 for (const carousel of document.querySelectorAll('[data-carousel]')) setupCarousel(carousel);
 
+// "Our Craft Beer": two tabs swap the can, title and details together; without JS both panels simply stack.
+function setupBeers(section) {
+  const tabList = section.querySelector('[data-beer-tabs]');
+  if (!tabList) return;
+  const tabs = [...tabList.querySelectorAll('[data-beer-tab]')];
+  const panels = [...section.querySelectorAll('[data-beer-panel]')];
+
+  function select(id, focus = false) {
+    for (const tab of tabs) {
+      const on = tab.dataset.beerTab === id;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focus) tab.focus();
+    }
+    for (const panel of panels) panel.classList.toggle('is-active', panel.dataset.beerPanel === id);
+  }
+
+  tabList.setAttribute('role', 'tablist');
+  for (const tab of tabs) {
+    tab.setAttribute('role', 'tab');
+    tab.id = `beer-tab-${tab.dataset.beerTab}`;
+    tab.setAttribute('aria-controls', `beer-${tab.dataset.beerTab}`);
+    tab.addEventListener('click', () => select(tab.dataset.beerTab));
+  }
+  for (const panel of panels) {
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', `beer-tab-${panel.dataset.beerPanel}`);
+  }
+  tabList.addEventListener('keydown', (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1, Home: -tabs.length, End: tabs.length }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const current = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+    select(tabs[Math.min(tabs.length - 1, Math.max(0, current + step))].dataset.beerTab, true);
+  });
+
+  // The hero cans and shared links such as /#beer-session-ale choose the beer too.
+  function fromHash() {
+    const id = location.hash.startsWith('#beer-') ? location.hash.slice(6) : '';
+    if (tabs.some((tab) => tab.dataset.beerTab === id)) select(id);
+  }
+  for (const link of document.querySelectorAll('a[href^="#beer-"]')) {
+    link.addEventListener('click', () => select(link.getAttribute('href').slice(6)));
+  }
+  window.addEventListener('hashchange', fromHash);
+  select(tabs[0].dataset.beerTab);
+  fromHash();
+  tabList.hidden = false;
+  section.classList.add('is-tabbed');
+}
+
+for (const section of document.querySelectorAll('[data-beers]')) setupBeers(section);
+
 if ('IntersectionObserver' in window) {
   const brewingObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {

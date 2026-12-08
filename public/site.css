@@ -61,7 +61,7 @@ html:not(.js) .nav-menu { order: 3; flex-basis: 100%; padding-bottom: 8px; }
 .js .menu-toggle { --can-bg: var(--ink); display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--can-bg); color: var(--amber); cursor: pointer; box-shadow: 0 6px 14px -8px #21130f99; transition: background .28s ease, color .28s ease, box-shadow .28s ease; }
 .menu-toggle:hover { box-shadow: 0 9px 18px -8px #21130fb3; }
 .menu-toggle[aria-expanded="true"] { --can-bg: var(--amber); color: var(--ink); }
-.can-icon { width: 22px; height: 33px; transition: transform .4s cubic-bezier(.3, 1.5, .5, 1); }
+.can-icon { width: 26px; height: 30px; transition: transform .4s cubic-bezier(.3, 1.5, .5, 1); }
 .can-slit { fill: var(--can-bg); transition: fill .28s ease; }
 .menu-toggle:hover .can-icon { transform: rotate(-8deg) translateY(-1px); }
 .menu-toggle[aria-expanded="true"] .can-icon { transform: rotate(-16deg) translateY(-1px); }
@@ -88,7 +88,7 @@ html:not(.js) .nav-menu { order: 3; flex-basis: 100%; padding-bottom: 8px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(20px, 5vw, 80px); padding-block: clamp(40px, 5.5vw, 84px); }
 .hero-brand { display: grid; justify-items: center; text-align: center; }
 .hero-logo { margin: 0; }
-.hero-logo img { width: auto; height: clamp(190px, 22vw, 320px); }
+.hero-logo img { width: auto; height: clamp(200px, 24vw, 340px); }
 .hero-slogan { margin-top: clamp(20px, 2.4vw, 34px); font: 700 clamp(2.5rem, 5.1vw, 4.8rem)/.98 var(--display); letter-spacing: -.02em; text-transform: uppercase; }
 .hero-slogan span { display: block; }
 .hero-slogan em { position: relative; display: inline-block; color: var(--rust); font-style: normal; }
@@ -96,7 +96,7 @@ html:not(.js) .nav-menu { order: 3; flex-basis: 100%; padding-bottom: 8px; }
 .hero-sub { margin-top: 18px; color: var(--olive); font-size: .76rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
 .hero-link { margin-top: 24px; }
 .hero-cans { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(14px, 2.6vw, 38px); padding-bottom: 14px; }
-.hero-glow { position: absolute; z-index: -1; inset: -8% -10% -4%; background: radial-gradient(ellipse 34% 48% at 31% 58%, #ffbc2666, transparent 72%), radial-gradient(ellipse 34% 48% at 69% 58%, #c9f03a5c, transparent 72%); pointer-events: none; }
+.hero-glow { position: absolute; z-index: -1; inset: -8% -10% -4%; background: radial-gradient(ellipse 34% 48% at 31% 58%, #c9f03a5c, transparent 72%), radial-gradient(ellipse 34% 48% at 69% 58%, #ffbc2666, transparent 72%); pointer-events: none; }
 .hero-can { position: relative; display: block; }
 .hero-can:first-of-type { margin-bottom: 20px; }
 .hero-can img { width: auto; height: clamp(250px, 29vw, 400px); rotate: -3deg; transform-origin: 50% 100%; filter: drop-shadow(0 16px 14px #2a140838); transition: transform .5s cubic-bezier(.2, .8, .2, 1), rotate .5s ease; }
@@ -114,8 +114,8 @@ h2 em, h2 i { color: var(--amber); font-style: normal; }
 .button-primary:hover { background: #c9dc71; box-shadow: 0 4px 18px #666f192b; }
 .button-dark { background: var(--ink); color: var(--cream); }
 .button-dark:hover { background: #5b2b1d; }
-.button-outline { background: transparent; color: var(--beer-accent); border-color: var(--beer-accent); }
-.button-outline:hover { background: var(--beer-accent); color: var(--paper); }
+.button-light { background: transparent; color: #fff; border-color: #fff; }
+.button-light:hover { background: #fff; color: #131313; }
 .button:disabled { opacity: .7; cursor: wait; }
 .button[aria-busy="true"] .arrow { display: none; }
 .button[aria-busy="true"]::after { content: ''; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; }
@@ -135,39 +135,50 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
 .text-link::before { position: absolute; content: ''; inset: -10px -4px; }
 
 .section { padding-block: clamp(70px, 8vw, 116px); }
-/* Two soft colour washes (gold left, lime right) fade into the hop guide colour below, so the section has no hard edges. */
-.beers-section { border-top: 5px solid var(--amber); background: radial-gradient(ellipse 46% 34% at 24% 52%, #ffc23a38, transparent 72%), radial-gradient(ellipse 46% 34% at 76% 52%, #c6ef3a30, transparent 72%), linear-gradient(180deg, var(--cream) 62%, #f4eabc 100%); }
+/* "Our Craft Beer": a black-and-white stage. The cans and the two tab labels carry all the colour. */
+.beers-section { background: radial-gradient(ellipse 60% 55% at 50% 64%, #272727, transparent 72%), #131313; color: #fff; }
+.beers-title { text-align: center; font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.01em; }
 .section-heading, .brew-heading { display: grid; justify-items: start; gap: 18px; margin-bottom: clamp(26px, 3.2vw, 40px); }
 .section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(3rem, 5.35vw, 5.35rem); line-height: .99; letter-spacing: -.029em; }
 .section-heading h2 i, .contact-copy h2 em { color: var(--rust); }
 /* Lead text sits directly under the title, tied to it by a short amber rule, instead of floating in a side column. */
 .section-heading > p, .brew-heading > p { max-width: 60ch; padding-left: 18px; border-left: 3px solid var(--amber); color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
-.beer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.5vw, 36px); }
-.beer-card { --beer-accent: var(--rust); --beer-glow: #ffbc2690; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
-.beer-card[data-theme="gold"] { --beer-accent: #9c351e; --beer-glow: #ffbc2696; }
-.beer-card[data-theme="lime"] { --beer-accent: #47620c; --beer-glow: #c9f03a8c; }
-.beer-card.is-placeholder { grid-column: 1 / -1; grid-template: auto / repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--paper); }
-.beer-photo { position: relative; min-width: 0; aspect-ratio: 768 / 872; background: transparent; }
-/* Feathered glow in the beer's colour behind the can, and a soft floor shadow under it. */
-.beer-photo::before, .beer-photo::after { position: absolute; content: ''; pointer-events: none; }
-.beer-photo::before { inset: 4% 2% 8%; background: radial-gradient(ellipse 62% 56% at 50% 50%, var(--beer-glow), transparent 72%); }
-.beer-photo::after { left: 24%; right: 24%; bottom: 5%; height: 6%; background: radial-gradient(ellipse at center, #2a140859, transparent 72%); filter: blur(5px); }
-.beer-card.is-placeholder .beer-photo { aspect-ratio: 1.45; overflow: hidden; background: #603019; }
-.beer-card.is-placeholder .beer-photo::before, .beer-card.is-placeholder .beer-photo::after { display: none; }
-.beer-photo img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; padding: clamp(18px, 3vw, 40px) 14% clamp(30px, 4.6vw, 56px); object-fit: contain; filter: drop-shadow(0 10px 10px #2a140824); transition: transform .5s ease; }
-.beer-card.is-placeholder .beer-photo img { padding: 0; object-fit: cover; filter: none; }
-.beer-card:hover .beer-photo img { transform: translateY(-8px) scale(1.02); }
-.beer-info { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(14px, 2vw, 24px) clamp(4px, 1vw, 12px) 0; }
-.beer-tagline { color: var(--beer-accent); font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
-.beer-info h3 { margin-top: 5px; font-size: clamp(2rem, 4.1vw, 3.55rem); line-height: 1.06; letter-spacing: -.025em; }
-.beer-description { margin-top: 13px; color: var(--muted); font-size: .95rem; }
-.beer-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; margin-block: 20px; }
-.beer-details > div { padding: 9px 14px 9px 0; border-top: 1px solid var(--line); }
-.beer-details > div:nth-child(n + 3) { grid-column: 1 / -1; }
-.beer-details dt { font-weight: 800; font-size: .78rem; }
-.beer-details dd { margin-top: 2px; font-size: .88rem; }
-.beer-details .pending { color: var(--muted); font-size: .8rem; }
-.beer-info > .button { margin-top: auto; align-self: flex-start; }
+.beer-tabs { display: flex; justify-content: center; gap: clamp(8px, 2.4vw, 28px); margin-top: clamp(28px, 4vw, 48px); }
+.beer-tab { position: relative; flex: 0 1 240px; min-width: 0; padding: 10px 6px 16px; border: 0; background: none; cursor: pointer; filter: grayscale(1) brightness(.78); opacity: .62; transform: scale(.94); transition: filter .35s ease, opacity .35s ease, transform .35s ease; }
+.beer-tab img { width: 100%; height: auto; }
+.beer-tab::after { position: absolute; left: 24%; right: 24%; bottom: 3px; height: 3px; border-radius: 2px; background: #fff; content: ''; transform: scaleX(0); transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.beer-tab:hover { filter: grayscale(.35) brightness(.92); opacity: .92; }
+.beer-tab[aria-selected="true"] { filter: none; opacity: 1; transform: none; }
+.beer-tab[aria-selected="true"]::after { transform: scaleX(1); }
+.beer-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* All panels share one grid cell, so the stage is as tall as the taller panel and switching never moves the page. */
+.beer-stage { display: grid; max-width: 1040px; margin: clamp(30px, 4.5vw, 64px) auto 0; }
+.beer-panel { --beer-accent: #f5992a; --beer-glow: #f5992a40; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(24px, 6vw, 88px); }
+.beer-panel[data-theme="lime"] { --beer-accent: #a3c43c; --beer-glow: #a3c43c40; }
+.js .beer-panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .4s ease, visibility 0s linear .4s; }
+.js .beer-panel.is-active { visibility: visible; opacity: 1; transition: opacity .5s ease .1s, visibility 0s; }
+.beer-can { position: relative; display: grid; place-items: center; }
+.beer-can::before { position: absolute; inset: 6% 6%; background: radial-gradient(ellipse 58% 54% at 50% 52%, var(--beer-glow), transparent 72%); content: ''; }
+.beer-can img { position: relative; width: auto; height: clamp(240px, 27vw, 380px); filter: drop-shadow(0 22px 20px #0009); }
+.beer-copy { display: grid; justify-items: start; }
+.beer-copy h3 { color: #fff; font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1.02; letter-spacing: -.02em; text-transform: uppercase; }
+.beer-copy h3::after { display: block; width: 56px; height: 4px; margin-top: 16px; border-radius: 2px; background: var(--beer-accent); content: ''; }
+.beer-description { max-width: 44ch; margin-top: 18px; color: #c9c9c9; font-size: 1.02rem; }
+.beer-details { width: 100%; max-width: 46ch; margin-block: 24px 28px; }
+.beer-details > div { display: grid; grid-template-columns: 12.5em minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid #333; }
+.beer-details > div:last-child { border-bottom: 1px solid #333; }
+.beer-details dt { padding-top: .25em; color: #8f8f8f; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.beer-details dd { color: #f2f2f2; font-size: .95rem; }
+.beer-empty { margin-top: 36px; text-align: center; color: #c9c9c9; }
+.beer-empty h3 { color: #fff; font-size: 2rem; }
+/* Switching: the can rises into place while the text blocks follow one after another. */
+.js .beer-can img { transform: translateY(26px) scale(.93); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.js .beer-panel.is-active .beer-can img { transform: none; transition-delay: .12s; }
+.js .beer-copy > * { transform: translateY(16px); transition: transform .55s cubic-bezier(.2, .8, .2, 1); }
+.js .beer-panel.is-active .beer-copy > * { transform: none; }
+.js .beer-panel.is-active .beer-copy > :nth-child(2) { transition-delay: .06s; }
+.js .beer-panel.is-active .beer-copy > :nth-child(3) { transition-delay: .12s; }
+.js .beer-panel.is-active .beer-copy > :nth-child(4) { transition-delay: .18s; }
 
 .hop-guide { --hop-panel: #fff8e6; --hop-border: #b7ad76; --hop-green: #16a34a; padding-block-start: clamp(42px, 5.2vw, 72px); background: #f4eabc; }
 .hop-guide > .container { max-width: 1120px; }
@@ -297,8 +308,10 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
   .text-link { font-size: .79rem; }
   .section { padding-block: 58px; }
   .section-heading { margin-bottom: 23px; gap: 14px; }
-  .beer-grid, .beer-card.is-placeholder, .contact-grid { grid-template-columns: 1fr; }
-  .beers-section { background: linear-gradient(180deg, var(--cream) 62%, #f4eabc 100%); }
+  .contact-grid { grid-template-columns: 1fr; }
+  .beer-panel { grid-template-columns: 1fr; gap: 20px; }
+  .beer-can img { height: clamp(210px, 58vw, 280px); }
+  .beer-details > div { grid-template-columns: 1fr; gap: 4px; }
   .find-grid { grid-template-columns: 1fr; }
   .place-icon { margin-bottom: 15px; }
   .footer-inner { flex-wrap: wrap; }
