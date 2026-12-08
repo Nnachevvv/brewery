@@ -1,0 +1,71 @@
+# Repository Guidelines
+
+## Project Overview
+BraveHops is a bilingual (Bulgarian `/`, English `/en/`) one-page brewery site with a contact form. Plain Node ESM on `node:http`, **zero npm dependencies**, no build step. HTML is rendered server-side as template strings; content is hardcoded JS data.
+
+## Architecture & Data Flow
+```
+request -> server.mjs (headers, routing)
+             ├─ GET / | /en/   -> page.mjs renderPage({lang,...}) using content.mjs data
+             ├─ POST /api/contact -> contact.mjs receiveContact -> Resend email API
+             ├─ /robots.txt, /sitemap.xml (generated from siteOrigin(req))
+             └─ other GET -> static file from public/ (extension allow-list)
+```
+- `server.mjs`: entry point, no exports. Security headers, CSP (`default-src 'self'`, no inline script/style, no CDNs), routing, static serving with `resolve` + `startsWith(publicDir + sep)` traversal guard, only extensions in the `mime` map are served. `GET /en` 308s to `/en/`. Body parsing: only `application/x-www-form-urlencoded`, ≤42000 bytes. Returns JSON `{code, token?}` if `Accept` has `application/json`, otherwise re-renders the page with `feedback`.
+- `page.mjs`: `renderPage({ lang, origin, deliveryReady, token, feedback })`, plus `escapeHtml`. Internal helpers `catalogue`, `brewingSection`, `contactForm`, `carouselControls`. **All interpolated text must go through `escapeHtml`.**
+- `content.mjs`: `identity`, `beers`, `hopGuide`, `brewingSteps`, `copy`, `sectionIds`, `subjectKeys`. Bilingual values are `{bg, en}` objects or `[bg, en]` tuples; shared values are plain strings. `page.mjs` resolves localized values by `lang`.
+- `contact.mjs`: `deliveryReady`, `formToken`, `receiveContact`. Token = `timestamp.nonce.HMAC-SHA256` (24h validity), honeypot field `website`, in-memory per-IP rate limit (8 / 15 min), Resend call with 8s timeout and `Idempotency-Key`.
+- `brewing-drawings.mjs`: `brewingDrawing(stage)` returns inline SVG, keyed by the nine `brewingSteps` stages.
+
+`receiveContact` check order (changing it changes status codes): cross-site `Sec-Fetch-Site` 403 → rate limit 429 `slow` → bad token 403 `expired` → honeypot 422 → validation 422 `invalid` → no delivery config 503 `unavailable` → Resend failure 502 `error` → 200 `sent`. The codes are the keys of `data-labels` consumed by `public/site.js`.
+
+## Key Directories
+- `/` (root): all server modules (`*.mjs`), `README.md`, `package.json`.
+- `public/`: static assets served as-is: `site.css`, `brewing.css`, `fonts.css`, `site.js`.
+- `public/images/`: product images, `hop-posters/` (`X.webp`, `X-thumb.webp`), `hop-guide/`, `brewing/`.
+- `public/fonts/`: self-hosted Manrope and Oswald `.woff2` (cyrillic / latin-ext / latin subsets) and OFL licenses.
+
+## Development Commands
+```bash
+npm start                                  # node server.mjs, http://localhost:3000
+PORT=4000 npm start                        # override port
+node --env-file=.env server.mjs            # load local env file (.env* is gitignored)
+```
+No build, lint, format, dev-watch or test scripts exist.
+
+Environment variables: `PORT` (3000), `HOST` (0.0.0.0, undocumented in README), `SITE_URL` (canonical/sitemap origin; else derived from `X-Forwarded-*`/`Host`), `FORM_SECRET` (random per process if unset, so tokens break across restarts or instances), `TRUST_PROXY=1` (use last `X-Forwarded-For` for rate limiting), `RESEND_API_KEY` + `CONTACT_FROM` (both required for `deliveryReady`; otherwise the form returns 503).
+
+## Code Conventions & Common Patterns
+- 2-space indent, single quotes, semicolons, trailing commas in multi-line literals. No formatter configured; match surrounding code.
+- camelCase everywhere, including module-level constants (`formSecret`, `rateWindow`). Mix of `function` declarations and arrows.
+- Imports: only `node:` built-ins and relative `./x.mjs`. Use global `fetch` / `AbortSignal.timeout`. Do not add dependencies without asking.
+- Errors: a top-level `try/catch` in the request handler logs `error.code || error.name` (never bodies or secrets) and returns 500 if headers are unsent; ENOENT on static reads becomes 404.
+- State: module-level only (`hits` Map with an unref'd cleanup `setInterval`, `formSecret`, `deliveryReady` computed at import). No database, no sessions.
+- Cache busting is manual: bump `?v=` on `site.css` (currently 9) and `site.js` (currently 5) in `page.mjs` when editing them. `fonts.css` and `brewing.css` are unversioned.
+- Adding a beer: add an entry in `content.mjs` `beers` with `id`, `name`, `image` (`/images/x.webp`), `style`, `abv`, `notes`, `ingredients`, `description`; put the image in `public/images/`.
+- Adding a language-dependent string: add to `copy` in `content.mjs` as `{bg, en}`; always provide both.
+
+### Frontend (`public/`)
+- `site.js` is a classic deferred script (no imports; top-level `const`s share global scope, so avoid names like `status`, `form`, `labels`, `send`). Adds `js` class to `<html>`; CSS gates JS-only styling on `.js`.
+- Behavior is bound via `data-*` hooks emitted by `page.mjs` (`data-carousel*`, `data-brew-journey`, `data-topic`, `data-language`, `data-labels`). New JS hooks must match markup in `page.mjs`.
+- Contact form is progressively enhanced: works as a plain POST, `site.js` upgrades it to `fetch` with `Accept: application/json`.
+- CSS: tokens in `:root` of `site.css` (`--ink`, `--cream`, `--amber`, `--lime`, `--display`, `--body`, ...); `brewing.css` scopes `--brew-*` vars to `.brewing-section`. Hyphenated BEM-lite class names (`.beer-card`, `.brew-choice`); state via `is-*` classes, ARIA attributes (`aria-current`, `aria-disabled`) or `data-*`. Max-width breakpoints: 1000/900/800/700/640/350. Honor `prefers-reduced-motion`.
+- Asset URLs are root-absolute (`/images/...`, `/fonts/...`). No inline scripts/styles (CSP).
+
+## Important Files
+- `server.mjs`: entry, routing, headers/CSP.
+- `page.mjs`: all HTML templates (and `?v=` cache-bust values).
+- `content.mjs`: all copy, beers, contact identity (`email`, Instagram URL).
+- `contact.mjs`: form security and email delivery.
+- `public/site.js`, `public/site.css`, `public/brewing.css`, `public/fonts.css`.
+- `README.md`: run instructions, env table, content editing notes. `package.json`: `"type": "module"`, `engines.node >=20.6`.
+
+## Runtime/Tooling Preferences
+- Node ≥ 20.6 (needed for `--env-file`), ESM only (`.mjs`). No lockfile, no `node_modules`, no package manager features in use; `npm start` is the only script.
+- Never commit `.env*`. Never log secrets, tokens, or message bodies.
+
+## Testing & QA
+- No tests, linter, formatter, type checker or CI exist. Do not claim "tests pass".
+- Verify manually: `npm start`, then `curl -i localhost:3000/`, `/en/`, `/robots.txt`, `/sitemap.xml`; exercise `POST /api/contact` (without `RESEND_API_KEY`/`CONTACT_FROM` expect 503 `unavailable` after token/validation checks).
+- Check both languages after any `content.mjs` or `page.mjs` change, and the browser console for CSP violations after frontend changes.
+- Known quirks: a `response.json()` failure in `sendEmail` is logged as "could not be reached" (misleading); rate limit and `FORM_SECRET` are per-process, so multi-instance deployments need shared limiting at the proxy and a fixed `FORM_SECRET`.

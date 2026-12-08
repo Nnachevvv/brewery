@@ -1,0 +1,184 @@
+document.documentElement.classList.add('js');
+
+const menu = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.site-nav');
+const language = document.querySelector('[data-language]');
+
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  navigation.classList.toggle('is-open', open);
+}
+
+menu.hidden = false;
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
+navigation.addEventListener('click', (event) => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
+const languagePath = language.getAttribute('href');
+function updateAnchor() {
+  language.setAttribute('href', languagePath + location.hash);
+  for (const link of navigation.querySelectorAll('a')) {
+    if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+updateAnchor();
+window.addEventListener('hashchange', updateAnchor);
+
+function setupCarousel(carousel) {
+  const track = carousel.querySelector('[data-carousel-track]');
+  const cards = [...track.children];
+  const controls = carousel.querySelector('[data-carousel-controls]');
+  const status = controls.querySelector('[data-single]');
+  const buttons = controls.querySelectorAll('button');
+  const choiceGroup = carousel.querySelector('[data-carousel-choices]');
+  const choices = carousel.querySelectorAll('[data-carousel-index]');
+  const progress = carousel.querySelector('[data-carousel-progress]');
+  let activeStage = -1;
+
+  function position() {
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+    const stride = cards[0].getBoundingClientRect().width + gap;
+    const visible = Math.max(1, Math.round((track.clientWidth + gap) / stride));
+    const last = Math.max(0, cards.length - visible);
+    const first = Math.min(last, Math.max(0, Math.round(track.scrollLeft / stride)));
+    return { first, last, visible, stride };
+  }
+
+  function updateRange() {
+    const { first, last, visible } = position();
+    const start = first + 1;
+    const range = visible === 1 ? start : `${start}–${first + visible}`;
+    const format = visible === 1 ? status.dataset.single : status.dataset.range;
+    const label = format.replace('{range}', range).replace('{total}', cards.length);
+    if (status.textContent !== label) status.textContent = label;
+    if (progress && activeStage !== first) {
+      cards[activeStage]?.removeAttribute('data-brew-current');
+      cards[first].setAttribute('data-brew-current', '');
+      progress.value = first;
+      progress.setAttribute('aria-valuetext', label);
+      activeStage = first;
+    }
+    buttons[0].setAttribute('aria-disabled', String(first === 0));
+    buttons[1].setAttribute('aria-disabled', String(first === last));
+    for (const [index, choice] of choices.entries()) {
+      if (index === first) choice.setAttribute('aria-current', 'true');
+      else choice.removeAttribute('aria-current');
+    }
+    if (choiceGroup && choiceGroup.scrollWidth > choiceGroup.clientWidth) {
+      const bounds = choices[first].getBoundingClientRect();
+      const group = choiceGroup.getBoundingClientRect();
+      const overflow = bounds.left < group.left ? bounds.left - group.left : Math.max(0, bounds.right - group.right);
+      if (overflow) choiceGroup.scrollBy({ left: overflow });
+    }
+  }
+
+  function move(by) {
+    const { first, last, stride } = position();
+    const target = Math.min(last, Math.max(0, first + by));
+    track.scrollTo({ left: target * stride });
+  }
+
+  controls.hidden = false;
+  if (choiceGroup) choiceGroup.hidden = false;
+  updateRange();
+  new ResizeObserver(updateRange).observe(track);
+  track.addEventListener('scroll', updateRange, { passive: true });
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') === 'false') move(Number(button.value));
+    });
+  }
+  for (const [index, choice] of choices.entries()) {
+    choice.addEventListener('click', () => move(index - position().first));
+  }
+
+  const keys = { ArrowLeft: -1, ArrowRight: 1, Home: -cards.length, End: cards.length };
+  track.addEventListener('keydown', (event) => {
+    const change = keys[event.key];
+    if (!change) return;
+    event.preventDefault();
+    move(change);
+  });
+  if (progress) {
+    choiceGroup.addEventListener('keydown', (event) => {
+      const change = keys[event.key];
+      const index = Number(event.target.dataset.carouselIndex);
+      if (!change || !Number.isInteger(index)) return;
+      event.preventDefault();
+      const target = Math.min(choices.length - 1, Math.max(0, index + change));
+      choices[target].focus({ preventScroll: true });
+      move(target - position().first);
+    });
+  }
+}
+
+for (const carousel of document.querySelectorAll('[data-carousel]')) setupCarousel(carousel);
+
+if ('IntersectionObserver' in window) {
+  const brewingObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('brew-in-view', entry.isIntersecting);
+      if (entry.isIntersecting) entry.target.classList.add('brew-entered');
+    }
+  }, { threshold: 0.12 });
+  for (const journey of document.querySelectorAll('[data-brew-journey]')) {
+    journey.classList.add('brew-motion');
+    brewingObserver.observe(journey);
+  }
+}
+
+const form = document.querySelector('.contact-form');
+const topic = form.elements.topic;
+
+for (const link of document.querySelectorAll('[data-topic]')) {
+  link.addEventListener('click', () => {
+    topic.value = link.dataset.topic;
+  });
+}
+
+const status = form.querySelector('.form-status');
+const send = form.querySelector('button[type="submit"]');
+const labels = JSON.parse(form.dataset.labels);
+if (status.textContent) status.focus({ preventScroll: true });
+
+function showStatus(code) {
+  status.dataset.status = code;
+  status.textContent = labels[code] || labels.error;
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (send.disabled) return;
+  const data = new URLSearchParams(new FormData(form));
+  send.disabled = true;
+  showStatus('sending');
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: data,
+    });
+    const result = await response.json();
+    if (result.code === 'sent') form.reset();
+    if (result.token) {
+      form.elements.token.value = result.token;
+      form.elements.token.defaultValue = result.token;
+    }
+    showStatus(result.code);
+  } catch {
+    showStatus('error');
+  } finally {
+    send.disabled = false;
+    status.focus({ preventScroll: true });
+  }
+});

@@ -1,0 +1,185 @@
+.brewing-section {
+  --brew-deep: #142920;
+  --brew-panel: #1a3327;
+  --brew-line: #506245;
+  --brew-warm: #f0c470;
+  --brew-muted: #e2dbc5;
+  background:
+    radial-gradient(#ead2a015 .55px, transparent .7px) 0 0 / 8px 8px,
+    radial-gradient(ellipse at 16% 12%, #34432b, transparent 62%),
+    var(--brew-deep);
+  color: var(--cream);
+  padding-block-start: clamp(52px, 6.6vw, 92px);
+}
+
+.brew-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+  align-items: end;
+  gap: 20px;
+  margin-bottom: clamp(26px, 3.2vw, 43px);
+}
+
+.brew-heading .eyebrow, .brew-heading h2 i { color: var(--brew-warm); }
+.brew-heading h2 { margin-top: 12px; font-size: clamp(2.55rem, 5.25vw, 5rem); line-height: .99; letter-spacing: -.03em; }
+.brew-heading > p { max-width: 20rem; color: var(--brew-muted); }
+
+.brew-timeline { margin-bottom: 22px; padding: 5px 0 8px; overflow-x: auto; scrollbar-color: #9c9d6d var(--brew-panel); scrollbar-width: thin; }
+.brew-rail { position: relative; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); min-width: 1008px; }
+.brew-progress {
+  appearance: none;
+  position: absolute;
+  inset: 20px calc(100% / 18) auto;
+  width: calc(100% * 8 / 9);
+  height: 2px;
+  border: 0;
+  background: var(--brew-line);
+  color: var(--brew-warm);
+}
+.brew-progress::-webkit-progress-bar { background: var(--brew-line); }
+.brew-progress::-webkit-progress-value { background: var(--brew-warm); transition: width .3s ease; }
+.brew-progress::-moz-progress-bar { background: var(--brew-warm); transition: width .3s ease; }
+.brew-choice {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  min-height: 70px;
+  padding: 0 2px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--brew-muted);
+  font-size: .79rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.brew-choice > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #87936e;
+  border-radius: 50%;
+  background: var(--brew-deep);
+  color: var(--brew-muted);
+  font: 600 .95rem/1 var(--display);
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.brew-choice:focus-visible { outline-offset: -2px; }
+.brew-choice:has(~ [aria-current="true"]) > span { border-color: var(--brew-warm); color: var(--brew-warm); }
+.brew-choice:hover > span { border-color: var(--brew-warm); background: #435035; color: var(--cream); }
+.brew-choice[aria-current="true"] { color: var(--brew-warm); }
+.brew-choice[aria-current="true"] > span { background: var(--brew-warm); border-color: var(--brew-warm); color: var(--ink); }
+
+.brew-story { border: 1px solid var(--brew-line); border-top-color: #a28751; border-radius: 5px; background: var(--brew-panel); }
+.brewing-track { gap: 14px; scrollbar-color: var(--brew-warm) var(--brew-panel); }
+.brewing-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1.23fr) minmax(0, .77fr);
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: clamp(315px, 35vw, 460px);
+  scroll-snap-align: start;
+}
+.brewing-diagram {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 16px clamp(14px, 2.8vw, 42px);
+  background:
+    linear-gradient(#b3a37312 1px, transparent 1px) center / 28px 28px,
+    linear-gradient(90deg, #b3a37312 1px, transparent 1px) center / 28px 28px,
+    radial-gradient(ellipse at center, #39492e, transparent 66%);
+}
+.brew-drawing { display: block; width: min(100%, 560px); height: auto; color: #ffedce; }
+.diagram-rule { stroke: #b6a671; stroke-width: .8; opacity: .46; }
+.diagram-gold { fill: #efb34d; stroke: none; }
+.diagram-blue { fill: #a3c9c3; stroke: none; }
+.diagram-green { fill: #b7cf65; stroke: none; }
+.diagram-foam { fill: #fff0c9; stroke: none; }
+.diagram-amber-line { stroke: #efb34d; }
+.diagram-blue-line { stroke: #a3c9c3; }
+.diagram-green-line { stroke: #b7cf65; }
+.brew-pour { opacity: 0; }
+
+.brew-step-copy {
+  align-self: center;
+  padding: clamp(24px, 4vw, 58px) clamp(20px, 4.5vw, 62px) clamp(24px, 4vw, 58px) clamp(8px, 2.3vw, 35px);
+}
+.brew-step-copy h3 { max-width: 12ch; font: 700 clamp(2.15rem, 4.25vw, 4.25rem)/1.02 var(--display); text-wrap: balance; }
+.brew-step-copy p { margin-top: 16px; max-width: 36ch; color: var(--brew-muted); font-size: clamp(.98rem, 1.35vw, 1.16rem); }
+.brew-story .carousel-controls { margin: 0; padding: 8px clamp(15px, 2.8vw, 34px); border-bottom: 1px solid var(--brew-line); }
+.brew-story .carousel-status { color: var(--brew-muted); }
+.brew-story .carousel-buttons button { border-color: var(--brew-warm); background: var(--brew-warm); }
+.brew-story .carousel-buttons button:hover { background: #ffda92; }
+.brew-story .carousel-buttons button[aria-disabled="true"] { border-color: #788361; background: transparent; color: var(--brew-muted); }
+
+@media (max-width: 700px) {
+  .brew-heading { grid-template-columns: 1fr; gap: 11px; }
+  .brew-timeline { margin-bottom: 14px; }
+  .brewing-step { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 0; }
+  .brewing-diagram { padding: 10px 15px 3px; }
+  .brew-drawing { max-width: 430px; }
+  .brew-step-copy { align-self: start; padding: 15px 19px 24px; }
+  .brew-step-copy h3, .brew-step-copy p { max-width: none; }
+  .brew-step-copy p { margin-top: 9px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brew-motion [data-brew-reveal] { opacity: .7; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+  .brew-motion.brew-entered [data-brew-reveal] { opacity: 1; transform: none; }
+  .brew-motion.brew-entered .brew-timeline { transition-delay: .08s; }
+  .brew-motion.brew-entered .brew-story { transition-delay: .14s; }
+  .brew-in-view [data-brew-current] .brew-drawing { animation: brew-drawing-in .42s ease-out both; }
+  .brew-in-view [data-brew-current] .brew-grains ellipse { animation: brew-grain-fall 1.3s ease-in 3 both; }
+  .brew-in-view [data-brew-current] .brew-grains ellipse:nth-child(2) { animation-delay: .18s; }
+  .brew-in-view [data-brew-current] .brew-grains ellipse:nth-child(3) { animation-delay: .36s; }
+  .brew-in-view [data-brew-current] .brew-steam path { animation: brew-steam-rise 2s ease-out 3 both; }
+  .brew-in-view [data-brew-current] .brew-steam path:nth-child(2) { animation-delay: .2s; }
+  .brew-in-view [data-brew-current] .brew-steam path:nth-child(3) { animation-delay: .4s; }
+  .brew-in-view [data-brew-current] .brew-hop { transform-box: fill-box; transform-origin: center; animation: brew-hop-drop 1.7s ease-in-out 2 both; }
+  .brew-in-view [data-brew-current] .brew-bubbles circle { animation: brew-bubble-rise 1.8s ease-out 3 both; }
+  .brew-in-view [data-brew-current] .brew-bubbles circle:nth-child(even) { animation-delay: .32s; }
+  .brew-in-view [data-brew-current] .brew-bubbles circle:nth-child(3n) { animation-delay: .65s; }
+  .brew-in-view [data-brew-current] .brew-fill { transform-origin: 0 147px; animation: brew-glass-fill 2s .15s ease-out both; }
+  .brew-in-view [data-brew-current] .brew-pour { animation: brew-pour-stream 2.2s ease-out both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brew-progress::-webkit-progress-value { transition: none; }
+  .brew-progress::-moz-progress-bar { transition: none; }
+}
+
+@keyframes brew-drawing-in {
+  from { opacity: .62; transform: translateX(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes brew-grain-fall {
+  0%, 100% { opacity: 1; transform: none; }
+  74% { opacity: 1; transform: translateY(18px); }
+  87% { opacity: 0; transform: translateY(25px); }
+}
+@keyframes brew-steam-rise {
+  0%, 100% { opacity: .85; transform: none; }
+  68% { opacity: .2; transform: translateY(-10px); }
+  83% { opacity: .15; transform: translateY(-12px); }
+}
+@keyframes brew-hop-drop {
+  0%, 100% { opacity: 1; transform: none; }
+  70% { opacity: .9; transform: translate(-13px, 21px) rotate(-17deg); }
+  86% { opacity: 0; transform: translate(-16px, 30px) rotate(-22deg); }
+}
+@keyframes brew-bubble-rise {
+  0%, 100% { opacity: 1; transform: none; }
+  72% { opacity: .2; transform: translateY(-13px); }
+  85% { opacity: .06; transform: translateY(-17px); }
+}
+@keyframes brew-glass-fill {
+  from { transform: scaleY(.02); }
+  to { transform: scaleY(1); }
+}
+@keyframes brew-pour-stream {
+  0%, 100% { opacity: 0; }
+  10%, 76% { opacity: .91; }
+}
