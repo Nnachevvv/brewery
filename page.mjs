@@ -15,8 +15,8 @@ const logo = (home) => `
   </a>`;
 const splitHeading = ([first, second]) => `<span>${first}</span><em>${second}</em>`;
 const localize = (value, lang) => (typeof value === 'object' && value !== null ? value[lang] : value);
-// Stylised beer can: the three slits are painted in the button colour (--can-bg) so the can reads as a menu icon.
-const canIcon = '<svg class="can-icon" viewBox="0 0 26 30" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="5" y=".5" width="16" height="5" rx="2"/><rect x="5" y="24.5" width="16" height="5" rx="2"/><rect x="1.5" y="3" width="23" height="24" rx="3.5"/></g><path class="can-slit" d="M1.5 9h23v1.6h-23zm0 5.2h23v1.6h-23zm0 5.2h23V21h-23z"/></svg>';
+// Beer-can menu icon: a line-art mask (public/images/can-icon.png) painted in the button's text colour.
+const canIcon = '<span class="can-icon" aria-hidden="true"></span>';
 
 function heroCans(lang) {
   return beers.slice(0, 2).map((beer) => `
@@ -181,7 +181,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/site.css?v=29">
+  <link rel="stylesheet" href="/site.css?v=30">
   <link rel="stylesheet" href="/brewing.css?v=4">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=8" defer></script>

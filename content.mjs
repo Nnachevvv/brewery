@@ -4,7 +4,7 @@ export const identity = {
   instagram: 'https://www.instagram.com/bravehops.brewing/',
   handle: '@bravehops.brewing',
   logo: '/images/bravehops-lime.png',
-  heroLogo: '/images/bravehops-bw.webp',
+  heroLogo: '/images/bravehops-black.webp',
   slogan: ['Taste the', 'Moment'],
 };
 
