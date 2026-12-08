@@ -12,17 +12,17 @@ request -> server.mjs (headers, routing)
              └─ other GET -> static file from public/ (extension allow-list)
 ```
 - `server.mjs`: entry point, no exports. Security headers, CSP (`default-src 'self'`, no inline script/style, no CDNs), routing, static serving with `resolve` + `startsWith(publicDir + sep)` traversal guard, only extensions in the `mime` map are served. `GET /en` 308s to `/en/`. Body parsing: only `application/x-www-form-urlencoded`, ≤42000 bytes. Returns JSON `{code, token?}` if `Accept` has `application/json`, otherwise re-renders the page with `feedback`.
-- `page.mjs`: `renderPage({ lang, origin, deliveryReady, token, feedback })`, plus `escapeHtml`. Internal helpers `catalogue`, `brewingSection`, `contactForm`, `carouselControls`. **All interpolated text must go through `escapeHtml`.**
+- `page.mjs`: `renderPage({ lang, origin, deliveryReady, token, feedback })`, plus `escapeHtml`. Internal helpers `catalogue`, `brewingSection`, `contactForm`, `carouselControls`. **Escape with `escapeHtml` anything that comes from a visitor or from data fields rendered as plain text (`beer.*`, `hopGuide` titles/descriptions, form values). `copy` strings (`t.*`) and `identity.*` are trusted and interpolated raw (some contain markup), so never put user input in them.**
 - `content.mjs`: `identity`, `beers`, `hopGuide`, `brewingSteps`, `copy`, `sectionIds`, `subjectKeys`. Bilingual values are `{bg, en}` objects or `[bg, en]` tuples; shared values are plain strings. `page.mjs` resolves localized values by `lang`.
-- `contact.mjs`: `deliveryReady`, `formToken`, `receiveContact`. Token = `timestamp.nonce.HMAC-SHA256` (24h validity), honeypot field `website`, in-memory per-IP rate limit (8 / 15 min), Resend call with 8s timeout and `Idempotency-Key`.
+- `contact.mjs`: `deliveryReady`, `formToken`, `receiveContact`. Token = `timestamp.nonce.HMAC-SHA256` (24h validity, single-use: the nonce is held in `usedTokens` while sending and kept on success, released on Resend failure), honeypot field `website`, in-memory per-IP rate limit (8 / 15 min, IPv6 keyed by /64, max 10000 tracked IPs with an on-demand sweep when full), global send cap (40 / hour), Resend call with 8s timeout and `Idempotency-Key`.
 - `brewing-drawings.mjs`: `brewingDrawing(stage)` returns inline SVG, keyed by the nine `brewingSteps` stages.
 
-`receiveContact` check order (changing it changes status codes): cross-site `Sec-Fetch-Site` 403 → rate limit 429 `slow` → bad token 403 `expired` → honeypot 422 → validation 422 `invalid` → no delivery config 503 `unavailable` → Resend failure 502 `error` → 200 `sent`. The codes are the keys of `data-labels` consumed by `public/site.js`.
+`receiveContact` check order (changing it changes status codes): cross-site `Sec-Fetch-Site` 403 → rate limit 429 `slow` → bad or already-used token 403 `expired` → honeypot 422 → validation 422 `invalid` → no delivery config 503 `unavailable` → global send cap 429 `slow` → Resend failure 502 `error` → 200 `sent`. The codes are the keys of `data-labels` consumed by `public/site.js`. `server.mjs` issues a fresh token with `sent` and `expired` JSON responses; the client must use it for the next submit.
 
 ## Key Directories
 - `/` (root): all server modules (`*.mjs`), `README.md`, `package.json`.
 - `public/`: static assets served as-is: `site.css`, `brewing.css`, `fonts.css`, `site.js`.
-- `public/images/`: product images, `hop-posters/` (`X.webp`, `X-thumb.webp`), `hop-guide/`, `brewing/`.
+- `public/images/`: product images, `hop-guide/` (square line-art `X.webp` used by the hop cards), `brewing/`, `hop-posters/` (old baked-text posters, no longer referenced).
 - `public/fonts/`: self-hosted Manrope and Oswald `.woff2` (cyrillic / latin-ext / latin subsets) and OFL licenses.
 
 ## Development Commands
@@ -41,7 +41,7 @@ Environment variables: `PORT` (3000), `HOST` (0.0.0.0, undocumented in README), 
 - Imports: only `node:` built-ins and relative `./x.mjs`. Use global `fetch` / `AbortSignal.timeout`. Do not add dependencies without asking.
 - Errors: a top-level `try/catch` in the request handler logs `error.code || error.name` (never bodies or secrets) and returns 500 if headers are unsent; ENOENT on static reads becomes 404.
 - State: module-level only (`hits` Map with an unref'd cleanup `setInterval`, `formSecret`, `deliveryReady` computed at import). No database, no sessions.
-- Cache busting is manual: bump `?v=` on `site.css` (currently 9) and `site.js` (currently 5) in `page.mjs` when editing them. `fonts.css` and `brewing.css` are unversioned.
+- Cache busting is manual: bump `?v=` on `site.css` (currently 11), `brewing.css` (currently 3) and `site.js` (currently 5) in `page.mjs` when editing them. `fonts.css` is unversioned.
 - Adding a beer: add an entry in `content.mjs` `beers` with `id`, `name`, `image` (`/images/x.webp`), `style`, `abv`, `notes`, `ingredients`, `description`; put the image in `public/images/`.
 - Adding a language-dependent string: add to `copy` in `content.mjs` as `{bg, en}`; always provide both.
 

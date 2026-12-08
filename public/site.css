@@ -124,62 +124,27 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
 .beer-details .pending { color: var(--muted); font-size: .8rem; }
 .beer-info > .text-link { margin-top: auto; color: var(--beer-accent); }
 
-.hop-guide { --hop-panel: #fff8e6; --hop-border: #b7ad76; padding-block-start: clamp(42px, 5.2vw, 72px); background: #f4eabc; }
+.hop-guide { --hop-panel: #fff8e6; --hop-border: #b7ad76; --hop-green: #16a34a; padding-block-start: clamp(42px, 5.2vw, 72px); background: #f4eabc; }
 .hop-guide > .container { max-width: 1120px; }
 .hop-guide .section-heading { justify-content: center; align-items: center; text-align: center; }
 .hop-guide .section-heading h2 { margin-top: 0; font-size: clamp(2.5rem, 4.65vw, 4.4rem); }
 .hop-guide .section-heading h2 i { color: var(--olive); }
-.hop-tabs { position: relative; z-index: 1; display: flex; gap: 5px; padding: 2px 2px 0; overflow-x: auto; scrollbar-width: none; }
-.hop-tabs button { flex: 1 0 auto; min-height: 48px; padding: 11px clamp(13px, 1.8vw, 24px); border: 1px solid var(--olive); border-radius: 9px 9px 0 0; background: var(--olive); color: var(--paper); font-weight: 800; font-size: clamp(.78rem, 1.1vw, .93rem); white-space: nowrap; cursor: pointer; transition: background .2s ease, color .2s ease; }
-.hop-tabs button:hover { background: #394512; }
-.hop-tabs button[aria-current="true"] { border-color: var(--hop-border); border-bottom-color: var(--hop-panel); background: var(--hop-panel); color: var(--olive); }
-.hop-tabs button:focus-visible { outline-offset: -4px; }
-.hop-stage { position: relative; margin-top: -1px; padding-block: clamp(19px, 3.3vw, 45px) 57px; background: var(--hop-panel); border: 1px solid var(--hop-border); border-radius: 0 0 14px 14px; }
-.hop-guide .hop-track { min-width: 0; width: min(calc(100% - 122px), 540px); margin-inline: auto; gap: 16px; align-items: start; }
-.hop-card { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
-.hop-artwork {
-  display: block;
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: var(--crop-width) / var(--crop-height);
-  border-radius: calc(100% * var(--crop-radius) / var(--crop-width)) / calc(100% * var(--crop-radius) / var(--crop-height));
-}
-.hop-artwork img {
-  position: absolute;
-  width: calc(100% * var(--poster-width) / var(--crop-width));
-  height: calc(100% * var(--poster-height) / var(--crop-height));
-  max-width: none;
-  left: calc(-100% * var(--crop-x) / var(--crop-width));
-  top: calc(-100% * var(--crop-y) / var(--crop-height));
-}
-/* Crop to the colored card in each source without touching its lettering or line art. */
-.hop-artwork[data-poster="bine"] {
-  --poster-width: 1080; --poster-height: 1059;
-  --crop-x: 39; --crop-y: 23; --crop-width: 983; --crop-height: 950; --crop-radius: 64;
-}
-.hop-artwork[data-poster="vine"] {
-  --poster-width: 1032; --poster-height: 1080;
-  --crop-x: 12; --crop-y: 1; --crop-width: 1005; --crop-height: 990; --crop-radius: 64;
-}
-.hop-artwork[data-poster="stem"] {
-  --poster-width: 1080; --poster-height: 1044;
-  --crop-x: 33; --crop-y: 16; --crop-width: 1028; --crop-height: 987; --crop-radius: 65;
-}
-.hop-artwork[data-poster="bract"] {
-  --poster-width: 1015; --poster-height: 1080;
-  --crop-x: 47; --crop-y: 33; --crop-width: 932; --crop-height: 913; --crop-radius: 60;
-}
-.hop-artwork[data-poster="bracteoles"] {
-  --poster-width: 1080; --poster-height: 1042;
-  --crop-x: 50; --crop-y: 18; --crop-width: 994; --crop-height: 950; --crop-radius: 67;
-}
-.hop-artwork[data-poster="lupulin"] {
-  --poster-width: 1080; --poster-height: 1027;
-  --crop-x: 40; --crop-y: 18; --crop-width: 1003; --crop-height: 961; --crop-radius: 66;
-}
-.hop-translation { padding: 12px 18px; border-top: 1px solid var(--line); font-size: .9rem; }
-.hop-translation summary { color: var(--olive); font-weight: 800; cursor: pointer; }
-.hop-translation p { margin-top: 7px; }
+.hop-tabs { display: flex; gap: 8px; margin-bottom: 18px; padding: 2px; overflow-x: auto; scrollbar-width: none; }
+.hop-tabs button { flex: 0 0 auto; min-height: 44px; padding: 8px clamp(14px, 1.8vw, 22px); border: 1px solid var(--olive); border-radius: 999px; background: transparent; color: var(--olive); font-weight: 800; font-size: clamp(.8rem, 1.1vw, .93rem); white-space: nowrap; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.hop-tabs button:first-child { margin-inline-start: auto; }
+.hop-tabs button:last-child { margin-inline-end: auto; }
+.hop-tabs button:hover { background: #e9e2a8; }
+.hop-tabs button[aria-current="true"] { background: var(--olive); color: var(--paper); }
+.hop-tabs button:focus-visible { outline-offset: 2px; }
+.hop-stage { position: relative; padding: clamp(22px, 3.8vw, 48px) clamp(60px, 8vw, 96px) 64px; background: var(--hop-panel); border: 1px solid var(--hop-border); border-radius: 22px; }
+.hop-guide .hop-track { min-width: 0; gap: 24px; }
+.hop-card { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(22px, 4.5vw, 56px); align-items: center; scroll-snap-align: start; }
+.hop-art { overflow: hidden; aspect-ratio: 1; border-radius: 26px; background: #f8f4c8; box-shadow: 0 16px 30px -20px #21130f99; }
+.hop-art img { width: 100%; height: 100%; object-fit: cover; }
+.hop-count { display: flex; align-items: center; gap: 12px; color: var(--hop-green); font-size: .8rem; font-weight: 800; letter-spacing: .16em; }
+.hop-count::after { content: ''; width: 44px; height: 2px; background: currentColor; }
+.hop-copy h3 { margin-top: 12px; color: var(--olive); font: 700 clamp(2rem, 3.8vw, 3.4rem)/1.04 var(--display); text-transform: uppercase; }
+.hop-copy p:last-child { max-width: 46ch; margin-top: 16px; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.7; }
 
 .carousel-track {
   display: flex;
@@ -318,11 +283,12 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
   .footer-inner { flex-wrap: wrap; }
 }
 
-@media (max-width: 640px) {
-  .hop-stage { padding-bottom: 68px; }
-  .hop-guide .hop-track { width: calc(100% - 24px); }
-  .hop-guide .carousel-buttons { inset: auto 0 12px; transform: none; }
-  .hop-guide .carousel-status { bottom: 23px; }
+@media (max-width: 700px) {
+  .hop-stage { padding: 20px 20px 76px; }
+  .hop-card { grid-template-columns: 1fr; gap: 22px; }
+  .hop-art { width: min(100%, 300px); margin-inline: auto; }
+  .hop-guide .carousel-buttons { inset: auto 0 14px; transform: none; }
+  .hop-guide .carousel-status { bottom: 25px; }
 }
 
 @media (max-width: 350px) {

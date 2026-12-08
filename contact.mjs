@@ -5,14 +5,23 @@ const formSecret = process.env.FORM_SECRET || randomBytes(32);
 const maxAge = 24 * 60 * 60 * 1000;
 const rateWindow = 15 * 60 * 1000;
 const hits = new Map();
+const usedTokens = new Map();
+const hitsLimit = 10000;
+const sendWindow = 60 * 60 * 1000;
+const sendLimit = 40;
+let sends = { start: 0, count: 0 };
 
-const cleanHits = setInterval(() => {
-  const cutoff = Date.now() - rateWindow;
+function prune() {
+  const now = Date.now();
   for (const [ip, entry] of hits) {
-    if (entry.start < cutoff) hits.delete(ip);
+    if (now - entry.start > rateWindow) hits.delete(ip);
   }
-}, rateWindow);
-cleanHits.unref();
+  for (const [nonce, expires] of usedTokens) {
+    if (expires < now) usedTokens.delete(nonce);
+  }
+}
+
+setInterval(prune, rateWindow).unref();
 
 function sign(ticket) {
   return createHmac('sha256', formSecret).update(ticket).digest('hex');
@@ -23,22 +32,44 @@ export function formToken() {
   return `${ticket}.${sign(ticket)}`;
 }
 
-function validToken(token) {
-  if (!/^\d{13}\.[a-f\d]{36}\.[a-f\d]{64}$/.test(token)) return false;
+function readToken(token) {
+  if (!/^\d{13}\.[a-f\d]{36}\.[a-f\d]{64}$/.test(token)) return null;
   const [stamp, nonce, signature] = token.split('.');
   const age = Date.now() - Number(stamp);
-  if (age < 0 || age > maxAge) return false;
-  return timingSafeEqual(Buffer.from(signature), Buffer.from(sign(`${stamp}.${nonce}`)));
+  if (age < 0 || age > maxAge) return null;
+  if (!timingSafeEqual(Buffer.from(signature), Buffer.from(sign(`${stamp}.${nonce}`)))) return null;
+  return { nonce, expires: Number(stamp) + maxAge };
+}
+
+function ipKey(address) {
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(address);
+  if (mapped) return mapped[1];
+  if (!address.includes(':')) return address;
+  const [head, tail] = address.split('%')[0].split('::');
+  const front = head ? head.split(':') : [];
+  const back = tail ? tail.split(':') : [];
+  const groups = tail === undefined ? front : [...front, ...Array(Math.max(0, 8 - front.length - back.length)).fill('0'), ...back];
+  return groups.slice(0, 4).map((group) => Number.parseInt(group, 16).toString(16)).join(':');
+}
+
+function allowSend() {
+  const now = Date.now();
+  if (now - sends.start > sendWindow) sends = { start: now, count: 0 };
+  sends.count += 1;
+  return sends.count <= sendLimit;
 }
 
 function allowAttempt(req) {
   const forwardedIp = req.headers['x-forwarded-for']?.split(',').at(-1)?.trim();
-  const ip = (process.env.TRUST_PROXY === '1' ? forwardedIp : null) || req.socket.remoteAddress || 'unknown';
+  const ip = ipKey((process.env.TRUST_PROXY === '1' ? forwardedIp : null) || req.socket.remoteAddress || 'unknown');
   const now = Date.now();
   const entry = hits.get(ip);
 
   if (!entry || now - entry.start > rateWindow) {
-    if (!entry && hits.size >= 10000) return false;
+    if (!entry && hits.size >= hitsLimit) {
+      prune();
+      if (hits.size >= hitsLimit) return false;
+    }
     hits.set(ip, { start: now, count: 1 });
     return true;
   }
@@ -93,7 +124,8 @@ export async function receiveContact(req, params) {
 
   if (req.headers['sec-fetch-site'] === 'cross-site') return result(403, 'invalid');
   if (!allowAttempt(req)) return result(429, 'slow');
-  if (!validToken(token)) return result(403, 'expired');
+  const ticket = readToken(token);
+  if (!ticket || usedTokens.has(ticket.nonce)) return result(403, 'expired');
   if (params.get('website')) return result(422, 'invalid');
 
   const invalid = !values.name || values.name.length > 100 || /[\r\n]/.test(values.name)
@@ -101,6 +133,11 @@ export async function receiveContact(req, params) {
     || !subjectKeys.includes(values.topic) || values.message.length < 10 || values.message.length > 4000;
   if (invalid) return result(422, 'invalid');
   if (!deliveryReady) return result(503, 'unavailable');
-  if (!await sendEmail(values, lang, token)) return result(502, 'error');
+  if (!allowSend()) return result(429, 'slow');
+  usedTokens.set(ticket.nonce, ticket.expires);
+  if (!await sendEmail(values, lang, token)) {
+    usedTokens.delete(ticket.nonce);
+    return result(502, 'error');
+  }
   return result(200, 'sent');
 }

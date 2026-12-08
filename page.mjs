@@ -72,7 +72,7 @@ function brewingSection(lang, t) {
             <progress class="brew-progress" max="${brewingSteps.length - 1}" value="0" data-carousel-progress aria-label="${brewing.progress}"></progress>
             ${brewingSteps.map(({ [lang]: [title, , label] }, index) => `
               <button type="button" class="brew-choice" data-carousel-index="${index}" aria-controls="brewing-steps" aria-label="${index + 1}. ${title}">
-                <span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${label}
+                <span aria-hidden="true"></span>${label}
               </button>`).join('')}
           </div>
         </div>
@@ -168,8 +168,8 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/site.css?v=9">
-  <link rel="stylesheet" href="/brewing.css">
+  <link rel="stylesheet" href="/site.css?v=11">
+  <link rel="stylesheet" href="/brewing.css?v=3">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=5" defer></script>
 </head>
@@ -223,12 +223,14 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
         </div>
         <div class="hop-stage">
           <ol class="carousel-track hop-track" id="hop-slides" tabindex="0" role="list" aria-labelledby="hop-guide-title" data-carousel-track>
-            ${hopGuide.map(({ image, [lang]: [title, description] }) => `
+            ${hopGuide.map(({ image, [lang]: [title, description] }, index) => `
               <li class="hop-card">
-                <span class="hop-artwork" data-poster="${image}">
-                  <img src="/images/hop-posters/${image}.webp" loading="lazy" decoding="async" alt="${escapeHtml(title)}${lang === 'bg' ? `. ${escapeHtml(description)}` : ''}">
-                </span>
-                ${lang === 'en' ? `<details class="hop-translation"><summary>English translation</summary><p>${escapeHtml(description)}</p></details>` : ''}
+                <span class="hop-art"><img src="/images/hop-guide/${image}.webp" width="508" height="508" loading="lazy" decoding="async" alt=""></span>
+                <div class="hop-copy">
+                  <p class="hop-count" aria-hidden="true">${String(index + 1).padStart(2, '0')} / ${String(hopGuide.length).padStart(2, '0')}</p>
+                  <h3>${escapeHtml(title)}</h3>
+                  <p>${escapeHtml(description)}</p>
+                </div>
               </li>`).join('')}
           </ol>
           ${carouselControls('hop-slides', t.hopSlides)}

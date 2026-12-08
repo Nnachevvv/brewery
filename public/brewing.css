@@ -1,15 +1,17 @@
 .brewing-section {
-  --brew-deep: #142920;
-  --brew-panel: #1a3327;
-  --brew-line: #506245;
-  --brew-warm: #f0c470;
-  --brew-muted: #e2dbc5;
+  --brew-beer-top: #ffd36b;
+  --brew-beer: #f0a62b;
+  --brew-beer-deep: #c97d10;
+  --brew-pipe: #ecdfae;
+  --brew-pipe-edge: #cdb96f;
+  --brew-paper: #fffaef;
+  --brew-line: #dccb9a;
+  position: relative;
+  /* Starts on the hop guide colour and ends on the Find Us colour so the three sections read as one flow. */
   background:
-    radial-gradient(#ead2a015 .55px, transparent .7px) 0 0 / 8px 8px,
-    radial-gradient(ellipse at 16% 12%, #34432b, transparent 62%),
-    var(--brew-deep);
-  color: var(--cream);
-  padding-block-start: clamp(52px, 6.6vw, 92px);
+    radial-gradient(ellipse 55% 38% at 82% 26%, #ffe3a24d, transparent 70%),
+    linear-gradient(180deg, #f4eabc 0%, #f6e9bf 50%, #f8e8c9 100%);
+  padding-block: clamp(4px, 1vw, 16px) clamp(40px, 5vw, 64px);
 }
 
 .brew-heading {
@@ -17,63 +19,86 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
   align-items: end;
   gap: 20px;
-  margin-bottom: clamp(26px, 3.2vw, 43px);
+  margin-bottom: clamp(24px, 3vw, 40px);
 }
 
-.brew-heading .eyebrow, .brew-heading h2 i { color: var(--brew-warm); }
 .brew-heading h2 { margin-top: 12px; font-size: clamp(2.55rem, 5.25vw, 5rem); line-height: .99; letter-spacing: -.03em; }
-.brew-heading > p { max-width: 20rem; color: var(--brew-muted); }
+.brew-heading > p { max-width: 20rem; color: var(--muted); }
+.brew-heading h2 i { color: var(--rust); }
 
-.brew-timeline { margin-bottom: 22px; padding: 5px 0 8px; overflow-x: auto; scrollbar-color: #9c9d6d var(--brew-panel); scrollbar-width: thin; }
-.brew-rail { position: relative; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); min-width: 1008px; }
+/* The timeline is one beer line: the native <progress> (value set by site.js) is the pipe and the beer in it. */
+.brew-timeline { margin-bottom: 20px; padding: 5px 0 8px; overflow-x: auto; scrollbar-color: var(--brew-pipe-edge) transparent; scrollbar-width: thin; }
+.brew-rail { position: relative; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); min-width: 940px; }
 .brew-progress {
   appearance: none;
   position: absolute;
-  inset: 20px calc(100% / 18) auto;
+  top: 8px;
+  left: calc(100% / 18);
   width: calc(100% * 8 / 9);
-  height: 2px;
-  border: 0;
-  background: var(--brew-line);
-  color: var(--brew-warm);
+  height: 14px;
+  overflow: hidden;
+  border: 1px solid var(--brew-pipe-edge);
+  border-radius: 8px;
+  background: var(--brew-pipe);
+  color: var(--brew-beer);
+  pointer-events: none;
 }
-.brew-progress::-webkit-progress-bar { background: var(--brew-line); }
-.brew-progress::-webkit-progress-value { background: var(--brew-warm); transition: width .3s ease; }
-.brew-progress::-moz-progress-bar { background: var(--brew-warm); transition: width .3s ease; }
+.brew-progress::-webkit-progress-bar { background: var(--brew-pipe); }
+.brew-progress::-webkit-progress-value {
+  background:
+    radial-gradient(circle, #fffbe9cc 1.5px, transparent 2.3px) 0 0 / 17px 12px,
+    linear-gradient(180deg, var(--brew-beer-top), var(--brew-beer) 62%, var(--brew-beer-deep));
+  transition: width .55s ease-out;
+}
+.brew-progress::-moz-progress-bar {
+  background:
+    radial-gradient(circle, #fffbe9cc 1.5px, transparent 2.3px) 0 0 / 17px 12px,
+    linear-gradient(180deg, var(--brew-beer-top), var(--brew-beer) 62%, var(--brew-beer-deep));
+  transition: width .55s ease-out;
+}
 .brew-choice {
   position: relative;
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 6px;
-  min-height: 70px;
+  gap: 9px;
+  min-height: 74px;
   padding: 0 2px 6px;
   border: 0;
   background: transparent;
-  color: var(--brew-muted);
+  color: var(--muted);
   font-size: .79rem;
   font-weight: 800;
   cursor: pointer;
+  transition: color .2s ease;
 }
 .brew-choice > span {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #87936e;
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  margin-top: 4px;
+  border: 2px solid var(--brew-pipe-edge);
   border-radius: 50%;
-  background: var(--brew-deep);
-  color: var(--brew-muted);
-  font: 600 .95rem/1 var(--display);
-  transition: background .2s ease, color .2s ease, border-color .2s ease;
+  background: var(--brew-paper);
+  transition: background .25s ease, border-color .25s ease, width .25s ease, height .25s ease, margin .25s ease, box-shadow .25s ease;
 }
 .brew-choice:focus-visible { outline-offset: -2px; }
-.brew-choice:has(~ [aria-current="true"]) > span { border-color: var(--brew-warm); color: var(--brew-warm); }
-.brew-choice:hover > span { border-color: var(--brew-warm); background: #435035; color: var(--cream); }
-.brew-choice[aria-current="true"] { color: var(--brew-warm); }
-.brew-choice[aria-current="true"] > span { background: var(--brew-warm); border-color: var(--brew-warm); color: var(--ink); }
+.brew-choice:hover { color: var(--ink); }
+.brew-choice:hover > span { border-color: var(--brew-beer); }
+.brew-choice:has(~ [aria-current="true"]) > span { border-color: var(--brew-beer-deep); background: var(--brew-beer); }
+.brew-choice[aria-current="true"] { color: var(--ink); }
+.brew-choice[aria-current="true"] > span {
+  width: 32px;
+  height: 32px;
+  margin-top: -1px;
+  border: 4px solid var(--brew-paper);
+  background: radial-gradient(circle at 36% 30%, #fff 0 2.5px, transparent 3.5px), var(--brew-beer);
+  box-shadow: 0 0 0 2px var(--brew-beer-deep), 0 5px 10px -3px #c97d10aa;
+}
 
-.brew-story { border: 1px solid var(--brew-line); border-top-color: #a28751; border-radius: 5px; background: var(--brew-panel); }
-.brewing-track { gap: 14px; scrollbar-color: var(--brew-warm) var(--brew-panel); }
+.brew-story { overflow: hidden; border: 1px solid var(--brew-line); border-radius: 22px; background: var(--brew-paper); box-shadow: 0 26px 40px -32px #6b4a1a88; }
+.brewing-track { gap: 14px; scrollbar-color: var(--brew-beer) var(--brew-paper); }
 .brewing-step {
   display: grid;
   grid-template-columns: minmax(0, 1.23fr) minmax(0, .77fr);
@@ -88,36 +113,38 @@
   min-width: 0;
   padding: 16px clamp(14px, 2.8vw, 42px);
   background:
-    linear-gradient(#b3a37312 1px, transparent 1px) center / 28px 28px,
-    linear-gradient(90deg, #b3a37312 1px, transparent 1px) center / 28px 28px,
-    radial-gradient(ellipse at center, #39492e, transparent 66%);
+    linear-gradient(#b5a05f1c 1px, transparent 1px) center / 28px 28px,
+    linear-gradient(90deg, #b5a05f1c 1px, transparent 1px) center / 28px 28px,
+    radial-gradient(ellipse at center, #ffe9b8, transparent 70%),
+    #fdf2d5;
 }
-.brew-drawing { display: block; width: min(100%, 560px); height: auto; color: #ffedce; }
-.diagram-rule { stroke: #b6a671; stroke-width: .8; opacity: .46; }
-.diagram-gold { fill: #efb34d; stroke: none; }
-.diagram-blue { fill: #a3c9c3; stroke: none; }
-.diagram-green { fill: #b7cf65; stroke: none; }
-.diagram-foam { fill: #fff0c9; stroke: none; }
-.diagram-amber-line { stroke: #efb34d; }
-.diagram-blue-line { stroke: #a3c9c3; }
-.diagram-green-line { stroke: #b7cf65; }
+.brew-drawing { display: block; width: min(100%, 560px); height: auto; color: var(--ink); }
+.diagram-rule { stroke: #a89868; stroke-width: .8; opacity: .55; }
+.diagram-gold { fill: #f0a82e; stroke: none; }
+.diagram-blue { fill: #86bdb4; stroke: none; }
+.diagram-green { fill: #a6c24a; stroke: none; }
+.diagram-foam { fill: #fffbee; stroke: #d6b06a; stroke-width: 1.1; }
+.diagram-amber-line { stroke: #d98a14; }
+.diagram-blue-line { stroke: #4f9b90; }
+.diagram-green-line { stroke: #6f8f1f; }
 .brew-pour { opacity: 0; }
 
 .brew-step-copy {
   align-self: center;
   padding: clamp(24px, 4vw, 58px) clamp(20px, 4.5vw, 62px) clamp(24px, 4vw, 58px) clamp(8px, 2.3vw, 35px);
 }
-.brew-step-copy h3 { max-width: 12ch; font: 700 clamp(2.15rem, 4.25vw, 4.25rem)/1.02 var(--display); text-wrap: balance; }
-.brew-step-copy p { margin-top: 16px; max-width: 36ch; color: var(--brew-muted); font-size: clamp(.98rem, 1.35vw, 1.16rem); }
-.brew-story .carousel-controls { margin: 0; padding: 8px clamp(15px, 2.8vw, 34px); border-bottom: 1px solid var(--brew-line); }
-.brew-story .carousel-status { color: var(--brew-muted); }
-.brew-story .carousel-buttons button { border-color: var(--brew-warm); background: var(--brew-warm); }
-.brew-story .carousel-buttons button:hover { background: #ffda92; }
-.brew-story .carousel-buttons button[aria-disabled="true"] { border-color: #788361; background: transparent; color: var(--brew-muted); }
+.brew-step-copy h3 { max-width: 12ch; color: var(--olive); font: 700 clamp(2.15rem, 4.25vw, 4.25rem)/1.02 var(--display); text-wrap: balance; }
+.brew-step-copy p { margin-top: 16px; max-width: 36ch; color: var(--muted); font-size: clamp(.98rem, 1.35vw, 1.16rem); }
+.brew-story .carousel-controls { margin: 0; padding: 8px clamp(15px, 2.8vw, 34px); border-bottom: 1px solid var(--line); }
+.brew-story .carousel-status { color: var(--muted); }
+.brew-story .carousel-buttons button { border-color: var(--olive); border-radius: 50%; background: var(--olive); color: var(--paper); }
+.brew-story .carousel-buttons button:hover { border-color: #394512; background: #394512; }
+.brew-story .carousel-buttons button[aria-disabled="true"] { border-color: #d3cba4; background: transparent; color: #777346; }
 
 @media (max-width: 700px) {
   .brew-heading { grid-template-columns: 1fr; gap: 11px; }
   .brew-timeline { margin-bottom: 14px; }
+  .brew-story { border-radius: 18px; }
   .brewing-step { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 0; }
   .brewing-diagram { padding: 10px 15px 3px; }
   .brew-drawing { max-width: 430px; }
@@ -144,11 +171,12 @@
   .brew-in-view [data-brew-current] .brew-bubbles circle:nth-child(3n) { animation-delay: .65s; }
   .brew-in-view [data-brew-current] .brew-fill { transform-origin: 0 147px; animation: brew-glass-fill 2s .15s ease-out both; }
   .brew-in-view [data-brew-current] .brew-pour { animation: brew-pour-stream 2.2s ease-out both; }
+  .brew-in-view .brew-progress::-webkit-progress-value { animation: brew-flow 1.6s linear infinite; }
+  .brew-in-view .brew-progress::-moz-progress-bar { animation: brew-flow 1.6s linear infinite; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brew-progress::-webkit-progress-value { transition: none; }
-  .brew-progress::-moz-progress-bar { transition: none; }
+  .brew-progress::-webkit-progress-value, .brew-progress::-moz-progress-bar, .brew-choice > span { transition: none; }
 }
 
 @keyframes brew-drawing-in {
@@ -182,4 +210,7 @@
 @keyframes brew-pour-stream {
   0%, 100% { opacity: 0; }
   10%, 76% { opacity: .91; }
+}
+@keyframes brew-flow {
+  to { background-position: 17px 0, 0 0; }
 }

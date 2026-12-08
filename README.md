@@ -16,7 +16,7 @@ The server listens on port 3000 by default. Set `PORT` to change it.
 
 - `content.mjs` contains the translations, public contact information and beer catalogue.
 - The existing entries use the labels supplied for Golden Pale Ale and Session Ale. The catalogue visuals are illustrative renderings based on those labels. Add an object to the `beers` array for each approved beer. Use a stable `id`, a `name`, an `image` asset path, and the fields `style`, `abv`, `notes`, `ingredients` and `description`. Use a string for shared values or `{ bg, en }` for localized copy. Product images go in `public/images/`.
-- The hop slideshow files are in `public/images/hop-posters/`. Each poster includes the supplied Bulgarian artwork and copy in one graphic. The Bine and Stem posters were recreated from their references. The English page offers a translation below each card. Replace the venue placeholders with approved details once available.
+- The hop slideshow ("A closer look at hops") is built from the `hopGuide` entries in `content.mjs`: the title and description are live text in both languages, and the artwork is `public/images/hop-guide/<image>.webp`. The older posters in `public/images/hop-posters/` (Bulgarian text baked into the image) are no longer used. Replace the venue placeholders with approved details once available.
 - The lime-green logo is a transparent rendering of the supplied artwork. The Bulgarian tagline and public address come from the brewery's official Instagram profile, which the social card opens.
 
 ## Enable contact delivery
