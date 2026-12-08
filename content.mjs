@@ -3,7 +3,7 @@ export const identity = {
   email: 'bravehops@gmail.com',
   instagram: 'https://www.instagram.com/bravehops.brewing/',
   handle: '@bravehops.brewing',
-  logo: '/images/bravehops-lime.png',
+  logo: '/images/favicon.png',
   heroLogo: '/images/bravehops-black.webp',
   slogan: ['Taste the', 'Moment'],
 };

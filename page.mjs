@@ -10,7 +10,7 @@ const arrow = (direction = 'diagonal') => `<span aria-hidden="true" class="arrow
 const eyebrow = (label) => `<p class="eyebrow"><span aria-hidden="true"></span>${label}</p>`;
 const logo = (home) => `
   <a class="wordmark" href="${home}" aria-label="${identity.name}">
-    <img src="${identity.logo}" width="220" height="520" alt="">
+    <img src="${identity.logo}" width="256" height="256" alt="">
     <span><strong>BRAVEHOPS</strong><small>BREWING</small></span>
   </a>`;
 const splitHeading = ([first, second]) => `<span>${first}</span><em>${second}</em>`;
@@ -180,8 +180,9 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <meta property="og:image" content="${base}/images/hero-sunlit-1200.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${identity.logo}" type="image/png">
+  <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/site.css?v=30">
+  <link rel="stylesheet" href="/site.css?v=32">
   <link rel="stylesheet" href="/brewing.css?v=4">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=8" defer></script>
