@@ -54,7 +54,7 @@ function setupBeers(section) {
   const tabs = [...tabList.querySelectorAll('[data-beer-tab]')];
   const panels = [...section.querySelectorAll('[data-beer-panel]')];
 
-  function select(id, focus = false) {
+  function select(id, focus = false, fromHero = false) {
     for (const tab of tabs) {
       const on = tab.dataset.beerTab === id;
       tab.setAttribute('aria-selected', String(on));
@@ -66,9 +66,9 @@ function setupBeers(section) {
       panel.classList.toggle('is-active', on);
       if (on) {
         section.dataset.active = panel.dataset.theme;
-        // The hero follows the picked beer so the colours stay in step.
+        // The hero follows a picked beer so the colours stay in step; a change that came from the hero is not echoed back.
         document.documentElement.dataset.beerPick = id;
-        document.dispatchEvent(new CustomEvent('beerpick', { detail: id }));
+        if (!fromHero) document.dispatchEvent(new CustomEvent('beerpick', { detail: id }));
       }
     }
   }
@@ -106,6 +106,8 @@ function setupBeers(section) {
     link.addEventListener('click', () => select(link.getAttribute('href').slice(6)));
   }
   window.addEventListener('hashchange', fromHash);
+  // The beer the hero shows is the beer this section opens on.
+  document.addEventListener('heropick', (event) => select(event.detail, false, true));
   select(tabs[0].dataset.beerTab);
   fromHash();
   tabList.hidden = false;
@@ -137,9 +139,13 @@ function setupHero(section) {
   // Picking a beer further down the page brings the hero to the same beer, so the two colours blend.
   let want = document.documentElement.dataset.beerPick;
   const indexOf = (id) => cans.findIndex((can) => can.getAttribute('href') === `#beer-${id}`);
+  let syncing = false;
   function sync() {
     const to = indexOf(want);
-    if (!busy && to >= 0 && to !== current) show(to, to > current ? 1 : -1);
+    if (busy || to < 0 || to === current) return;
+    syncing = true;
+    show(to, to > current ? 1 : -1);
+    syncing = false;
   }
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
@@ -177,6 +183,11 @@ function setupHero(section) {
     });
     details.setAttribute('href', cans[to].getAttribute('href'));
     setTheme(to);
+    // The beer section below shows the same beer as the hero, so scrolling down never starts on the other colour.
+    if (!syncing) {
+      want = cans[to].getAttribute('href').slice(6);
+      document.dispatchEvent(new CustomEvent('heropick', { detail: want }));
+    }
     setTimeout(() => {
       silently(liquids(from), () => {
         for (const liquid of liquids(from)) liquid.classList.remove('is-in');
