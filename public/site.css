@@ -49,10 +49,7 @@ html:not(.js) .site-header { position: absolute; }
 .site-header.is-solid { background: #000; color: #fff; }
 .header-inner { min-height: var(--header-h); display: flex; align-items: center; gap: 24px; padding-inline: var(--edge); }
 .wordmark { display: inline-flex; gap: 11px; align-items: center; flex: none; }
-.wordmark img { width: auto; height: 55px; border-radius: 12px; }
-.wordmark > span { display: grid; line-height: 1; }
-.wordmark strong { font: 700 1.31rem/1 var(--display); letter-spacing: .025em; }
-.wordmark small { margin-top: 6px; font-size: .59rem; font-weight: 800; letter-spacing: .34em; color: var(--amber); }
+.wordmark img { width: auto; height: 56px; filter: invert(1); }
 /* The hero already shows the logo, so the header's own wordmark only appears once the header is solid. */
 .site-header .wordmark { transition: opacity .3s ease; }
 .site-header:not(.is-solid) .wordmark { position: absolute; visibility: hidden; opacity: 0; pointer-events: none; }
@@ -61,6 +58,8 @@ html:not(.js) .site-header { position: absolute; }
 .site-nav a { position: relative; padding-block: 12px; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .site-nav a::after { position: absolute; content: ''; left: 0; right: 0; bottom: 6px; height: 2px; background: currentColor; transition: height .2s ease; }
 .site-nav a:hover::after, .site-nav a:focus-visible::after, .site-nav a[aria-current]::after { height: 4px; }
+.site-nav a.nav-home { display: inline-flex; align-items: center; gap: 8px; }
+.nav-home svg { width: 17px; height: 17px; flex: none; }
 /* Social links: 44px touch targets that take their colour from the parent. */
 .social-links { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .social-links a { display: grid; place-items: center; width: 44px; height: 44px; color: inherit; transition: transform .25s cubic-bezier(.2, .8, .2, 1), opacity .2s ease; }
@@ -84,9 +83,10 @@ html:not(.js) .site-header { position: absolute; }
 
 @media (max-width: 860px) {
   .header-inner { gap: 10px; }
-  .wordmark > span { display: none; }
+  .js .site-nav a.nav-home { display: flex; }
+  .js .nav-menu { position: static; }
   .js .menu-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 2px solid currentColor; background: transparent; color: inherit; font: 800 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
-  .js .site-nav { position: absolute; top: calc(100% + 10px); right: 0; z-index: 2; display: grid; gap: 0; width: min(300px, calc(100vw - var(--edge) * 2)); padding: 10px 24px 14px; background: #000; color: var(--cream); box-shadow: 0 30px 44px -24px #000c; visibility: hidden; opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .24s ease, transform .34s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .34s; }
+  .js .site-nav { position: absolute; top: calc(100% + 10px); right: var(--edge); z-index: 2; display: grid; gap: 0; width: min(300px, calc(100vw - var(--edge) * 2)); padding: 10px 24px 14px; background: #000; color: var(--cream); box-shadow: 0 30px 44px -24px #000c; visibility: hidden; opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .24s ease, transform .34s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .34s; }
   .js .nav-menu.is-open .site-nav { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity .24s ease, transform .4s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
   .js .site-nav a { padding: 13px 0; border-bottom: 1px solid #333; color: #cfc2b1; font: 600 1.15rem/1.25 var(--display); letter-spacing: .05em; }
   .js .site-nav a:last-child { border-bottom: 0; }
@@ -299,8 +299,12 @@ html:not(.js) .beer-stage { gap: 24px; }
 .form-status[data-status="sent"] { color: #3b602e; }
 .site-footer { padding-block: 37px; background: var(--ink); color: var(--cream); }
 .footer-inner, .footer-links { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.site-footer p { margin-top: 9px; color: #e6d5bf; font-size: .83rem; }
-.footer-links a { display: inline-flex; align-items: center; gap: 7px; font-size: .82rem; font-weight: 800; }
+.footer-brand { display: flex; align-items: center; gap: 18px; }
+.footer-brand .wordmark img { height: 76px; }
+.site-footer p { margin: 0; color: #e6d5bf; font-size: .83rem; }
+.footer-links { flex-wrap: wrap; justify-content: flex-end; gap: 6px 22px; }
+.footer-links a { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 800; }
+.footer-links svg { width: 20px; height: 20px; flex: none; }
 .footer-links a::before { position: absolute; content: ''; inset: -11px -4px; }
 .footer-links a:hover { color: var(--amber); }
 

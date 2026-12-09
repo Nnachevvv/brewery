@@ -11,11 +11,12 @@ const arrow = (direction = 'diagonal') => `<span aria-hidden="true" class="arrow
 const eyebrow = (label) => `<p class="eyebrow"><span aria-hidden="true"></span>${label}</p>`;
 // Every arrow is the same CSS-drawn glyph. Links wrap it in a ring ("chip"); stand-alone controls use .arrow-btn.
 const arrowChip = (direction) => `<span class="arrow-chip" aria-hidden="true">${arrow(direction)}</span>`;
+// The brand mark is the hero logo (black outline on transparent); on the black header and footer CSS turns it white.
 const logo = (home) => `
   <a class="wordmark" href="${home}" aria-label="${identity.name}">
-    <img src="${identity.logo}" width="256" height="256" alt="">
-    <span><strong>BRAVEHOPS</strong><small>BREWING</small></span>
+    <img src="${identity.heroLogo}" width="512" height="1020" alt="">
   </a>`;
+const homeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M3.5 11.2 12 4l8.5 7.2V20h-5.6v-5.4H9.1V20H3.5z"/></svg>';
 const splitHeading = ([first, second]) => `<span>${first}</span><em>${second}</em>`;
 const localize = (value, lang) => (typeof value === 'object' && value !== null ? value[lang] : value);
 
@@ -144,7 +145,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   const base = escapeHtml(origin);
   const title = escapeHtml(t.title);
   const description = escapeHtml(t.description);
-  const links = sectionIds.map((id, index) => `<a href="#${id}">${t.nav[index]}</a>`).join('');
+  const links = `<a class="nav-home" href="#top">${homeIcon}<span>${t.home}</span></a>` + sectionIds.map((id, index) => `<a href="#${id}">${t.nav[index]}</a>`).join('');
   const schema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -177,7 +178,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=62">
+  <link rel="stylesheet" href="/site.css?v=64">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=16" defer></script>
 </head>
@@ -263,9 +264,9 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>${logo(home)}<p>${t.footerTagline}</p></div>
-      <div class="footer-links">
-        <a href="${identity.instagram}" ${instagramLink}><span class="instagram-icon" aria-hidden="true"></span> Instagram ${arrow()}</a>
+      <div class="footer-brand">${logo(home)}<p>${t.footerTagline}</p></div>
+      <div class="footer-links">${['instagram', 'facebook', 'untappd'].map((name) => `
+        <a href="${identity[name]}" ${instagramLink} aria-label="${t.socialNames[name]}">${socialIcon(name)}<span>${name === 'instagram' ? 'Instagram' : name === 'facebook' ? 'Facebook' : 'Untappd'}</span></a>`).join('')}
         <a href="#top">${t.footerTop} ${arrow('up')}</a>
       </div>
     </div>
