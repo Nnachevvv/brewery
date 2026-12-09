@@ -8,8 +8,11 @@ export const identity = {
   logo: '/images/favicon.png',
   heroLogo: '/images/bravehops-outline.webp',
   headline: ['Brewed by', 'the Brave', 'Hops.'],
+  hashtag: '#bravehopsbrewing',
 };
 
+// The two cans. `tagline` is the can name (shown big, split after the first word); `name` is the beer style. Theme `lime` or `gold`
+// picks the colour of the hero slide and of the beer section (site.css). `sticker` is the transparent logo that selects the beer.
 export const beers = [
   {
     id: 'session-ale',
@@ -17,19 +20,15 @@ export const beers = [
     tagline: 'Easy Breezy',
     theme: 'lime',
     image: '/images/session-ale-can.webp',
-    label: '/images/easy-breezy-label.webp',
+    sticker: '/images/easy-breezy-sticker.webp',
     imageAlt: {
       bg: 'Кен BraveHops Session Ale с яркозелен етикет',
       en: 'Bright green BraveHops Session Ale can',
     },
     abv: { bg: '4,2%', en: '4.2%' },
-    notes: {
-      bg: 'Нежни плодови и цитрусови аромати, мек малцов характер и фина хмелова горчивина.',
-      en: 'Delicate fruit and citrus aromas, mellow malt and subtle hop bitterness.',
-    },
     description: {
-      bg: 'Балансирана и освежаваща бира с леко и чисто усещане до последната глътка.',
-      en: 'A balanced, refreshing ale with a light, clean feel to the last sip.',
+      bg: 'Свеж Session Ale с нежни плодови и цитрусови аромати, мек малцов характер и фина хмелова горчивина. Балансирана и освежаваща, с леко и чисто усещане, което остава приятно до последната глътка.',
+      en: 'A fresh Session Ale with delicate fruit and citrus aromas, a mellow malt character and a subtle hop bitterness. Balanced and refreshing, with a light, clean feel that stays pleasant to the last sip.',
     },
   },
   {
@@ -38,22 +37,25 @@ export const beers = [
     tagline: 'Made to Share',
     theme: 'gold',
     image: '/images/golden-pale-ale-can.webp',
-    label: '/images/made-to-share-label.webp',
+    sticker: '/images/made-to-share-sticker.webp',
     imageAlt: {
       bg: 'Кен BraveHops Golden Pale Ale с жълто-оранжев етикет',
       en: 'Yellow and orange BraveHops Golden Pale Ale can',
     },
     abv: '5%',
-    notes: {
-      bg: 'Златист цвят, плодов аромат, приятна горчивина и чист финал.',
-      en: 'Golden colour, fruity aroma, pleasant bitterness and a clean finish.',
-    },
     description: {
-      bg: 'Добре балансиран Pale Ale, в който мекотата на малца среща свежестта на хмела.',
-      en: 'A well-balanced Pale Ale where mellow malt meets fresh hops.',
+      bg: 'Добре балансиран Pale Ale, в който мекотата на малца среща свежестта на хмела. Златист цвят, плодов аромат и приятна горчивина се събират в пивка бира с чист финал.',
+      en: 'A well-balanced Pale Ale where the mellowness of the malt meets the freshness of the hops. Golden colour, fruity aroma and pleasant bitterness come together in an easy-drinking beer with a clean finish.',
     },
   },
 ];
+
+// Printed on both cans next to the strength (the strength itself is `abv` above).
+export const beerFacts = ['Drink local', 'Serve cold'];
+
+// Gift boxes: one entry per box, shown as a photo gallery once photos exist. With no entries the section shows a "coming soon" card.
+// Entry shape: { id, image: '/images/<file>.webp', width, height, name: { bg, en }, description: { bg, en } } (width/height are the image's pixels).
+export const giftBoxes = [];
 
 export const copy = {
   bg: {
@@ -65,14 +67,19 @@ export const copy = {
     language: 'Switch to English',
     title: 'BraveHops Brewing — Крафт бира с характер',
     description: 'BraveHops Brewing. Крафт бира за моменти без компромиси. Открий бирите и се свържи с нас за наличности, събития и партньорства.',
-    nav: ['Нашите бири', 'Къде да ни намериш', 'Контакт'],
+    nav: ['Нашите бири', 'Подаръчни кутии', 'Къде да ни намериш', 'Контакт'],
     heroAction: 'Детайли за бирата',
     heroSlider: { previous: 'Предишна бира', next: 'Следваща бира' },
     beersTitle: 'Нашата крафт бира',
     beersTabs: 'Избери бира',
     beerPendingTitle: 'Очаквай нашите бири.',
     beerPendingText: 'Тук ще публикуваме потвърдените бири на BraveHops и подробности за всяка от тях.',
-    beerFields: ['Алкохол (ABV)', 'Дегустационни нотки', 'Съставки'],
+    giftLabel: 'Подарък',
+    giftTitle: 'Подаръчни кутии',
+    giftText: 'Бирите на BraveHops, готови за подарък.',
+    giftPendingTitle: 'Скоро.',
+    giftPendingText: 'Снимките и подробностите за подаръчните кутии ще се появят тук.',
+    giftAction: 'Попитай за кутиите',
     askBeer: 'Попитай за наличности',
     findLabel: 'Наличности и събития',
     findTitle: 'Къде да ни намериш',
@@ -117,14 +124,19 @@ export const copy = {
     language: 'Превключи на български',
     title: 'BraveHops Brewing — Craft Beer with Character',
     description: 'BraveHops Brewing. Craft beer for moments without compromise. Discover our beers and get in touch about availability, events and partnerships.',
-    nav: ['Our Beers', 'Where to Find Us', 'Contact Us'],
+    nav: ['Our Beers', 'Gift Boxes', 'Where to Find Us', 'Contact Us'],
     heroAction: 'Beer details',
     heroSlider: { previous: 'Previous beer', next: 'Next beer' },
     beersTitle: 'Our Craft Beer',
     beersTabs: 'Choose a beer',
     beerPendingTitle: 'Meet our beers soon.',
     beerPendingText: 'This is where you’ll find confirmed BraveHops beers and the details behind each brew.',
-    beerFields: ['Alcohol (ABV)', 'Tasting notes', 'Ingredients'],
+    giftLabel: 'A gift',
+    giftTitle: 'Gift Boxes',
+    giftText: 'BraveHops beers, ready to give.',
+    giftPendingTitle: 'Coming soon.',
+    giftPendingText: 'Photos and details of the gift boxes will appear here.',
+    giftAction: 'Ask about gift boxes',
     askBeer: 'Ask about availability',
     findLabel: 'Availability and events',
     findTitle: 'Where to find us',
@@ -162,5 +174,5 @@ export const copy = {
   },
 };
 
-export const sectionIds = ['beers', 'find-us', 'contact'];
+export const sectionIds = ['beers', 'gift-boxes', 'find-us', 'contact'];
 export const subjectKeys = ['general', 'beer', 'venues', 'shops', 'partnership', 'events'];

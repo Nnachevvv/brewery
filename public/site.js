@@ -47,7 +47,7 @@ function updateAnchor() {
 updateAnchor();
 window.addEventListener('hashchange', updateAnchor);
 
-// "Our Craft Beer": two tabs swap the can, title and details together; without JS both panels simply stack.
+// "Our Craft Beer": the can stickers in the sidebar swap the can, text and section colour together; without JS both panels simply stack.
 function setupBeers(section) {
   const tabList = section.querySelector('[data-beer-tabs]');
   if (!tabList) return;
@@ -61,10 +61,19 @@ function setupBeers(section) {
       tab.tabIndex = on ? 0 : -1;
       if (on && focus) tab.focus();
     }
-    for (const panel of panels) panel.classList.toggle('is-active', panel.dataset.beerPanel === id);
+    for (const panel of panels) {
+      const on = panel.dataset.beerPanel === id;
+      panel.classList.toggle('is-active', on);
+      if (on) section.dataset.active = panel.dataset.theme;
+    }
   }
 
   tabList.setAttribute('role', 'tablist');
+  // Stacked in the sidebar on wide screens, a row on phones.
+  const narrow = matchMedia('(max-width: 760px)');
+  const orient = () => tabList.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical');
+  orient();
+  narrow.addEventListener('change', orient);
   for (const tab of tabs) {
     tab.setAttribute('role', 'tab');
     tab.id = `beer-tab-${tab.dataset.beerTab}`;
@@ -76,7 +85,7 @@ function setupBeers(section) {
     panel.setAttribute('aria-labelledby', `beer-tab-${panel.dataset.beerPanel}`);
   }
   tabList.addEventListener('keydown', (event) => {
-    const step = { ArrowLeft: -1, ArrowRight: 1, Home: -tabs.length, End: tabs.length }[event.key];
+    const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1, Home: -tabs.length, End: tabs.length }[event.key];
     if (!step) return;
     event.preventDefault();
     const current = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
@@ -114,9 +123,12 @@ if (hero && 'IntersectionObserver' in window) {
 function setupHero(section) {
   const cans = [...section.querySelectorAll('[data-hero-can]')];
   const sheets = [...section.querySelectorAll('[data-slide-liquid]')];
-  const controls = section.querySelector('.hero-controls');
+  const steps = [...section.querySelectorAll('[data-hero-step]')];
   const details = section.querySelector('[data-hero-details]');
-  if (cans.length < 2 || sheets.length !== cans.length || !controls || !details) return;
+  if (cans.length < 2 || sheets.length !== cans.length || steps.length !== 2 || !details) return;
+  // The section below fades in from the colour the hero is showing.
+  const setTheme = (index) => { document.documentElement.dataset.heroTheme = sheets[index].dataset.theme; };
+  setTheme(0);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let busy = true;
@@ -151,6 +163,7 @@ function setupHero(section) {
       can.tabIndex = index === to ? 0 : -1;
     });
     details.setAttribute('href', cans[to].getAttribute('href'));
+    setTheme(to);
     setTimeout(() => {
       silently(liquids(from), () => {
         for (const liquid of liquids(from)) liquid.classList.remove('is-in');
@@ -161,8 +174,8 @@ function setupHero(section) {
 
   const move = (step) => show((current + step + cans.length) % cans.length, step);
 
-  controls.hidden = false;
-  for (const button of controls.querySelectorAll('[data-hero-step]')) {
+  for (const button of steps) {
+    button.hidden = false;
     button.addEventListener('click', () => {
       autoplay = false;
       move(Number(button.dataset.heroStep));
@@ -187,11 +200,9 @@ function setupHero(section) {
   });
   stage.addEventListener('pointercancel', () => { start = null; });
 
-  // The timer waits while the pointer rests on the beers or controls, while anything in the hero has focus, off-screen and in hidden tabs.
-  for (const area of [stage, controls]) {
-    area.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') held = true; });
-    area.addEventListener('pointerleave', () => { held = false; });
-  }
+  // The timer waits while the pointer rests on the beers or arrows, while anything in the hero has focus, off-screen and in hidden tabs.
+  stage.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') held = true; });
+  stage.addEventListener('pointerleave', () => { held = false; });
   section.addEventListener('focusin', () => { held = true; });
   section.addEventListener('focusout', () => { held = false; });
   reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) autoplay = false; });

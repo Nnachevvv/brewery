@@ -1,4 +1,4 @@
-import { beers, copy, identity, sectionIds, subjectKeys } from './content.mjs';
+import { beerFacts, beers, copy, giftBoxes, identity, sectionIds, subjectKeys } from './content.mjs';
 import { heroLiquid } from './hero-liquid.mjs';
 import { socialIcon } from './social-icons.mjs';
 
@@ -9,6 +9,8 @@ export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (characte
 const instagramLink = 'target="_blank" rel="noopener noreferrer"';
 const arrow = (direction = 'diagonal') => `<span aria-hidden="true" class="arrow arrow-${direction}"></span>`;
 const eyebrow = (label) => `<p class="eyebrow"><span aria-hidden="true"></span>${label}</p>`;
+// Every arrow is the same CSS-drawn glyph. Links wrap it in a ring ("chip"); stand-alone controls use .arrow-btn.
+const arrowChip = (direction) => `<span class="arrow-chip" aria-hidden="true">${arrow(direction)}</span>`;
 const logo = (home) => `
   <a class="wordmark" href="${home}" aria-label="${identity.name}">
     <img src="${identity.logo}" width="256" height="256" alt="">
@@ -26,19 +28,20 @@ function heroCans(lang) {
           </a>`).join('');
 }
 
-function beerSection(lang, t) {
+// The two can stickers stacked in the white sidebar (a row on phones). The page script turns them into the beer selector.
+const beerTabs = (t) => `
+        <div class="beer-tabs" data-beer-tabs aria-label="${t.beersTabs}" hidden>${beers.map((beer) => `
+          <button type="button" class="beer-tab" data-beer-tab="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}" lang="en" aria-label="${escapeHtml(beer.tagline)}">
+            <img src="${escapeHtml(beer.sticker)}" width="240" height="477" alt="" decoding="async">
+          </button>`).join('')}
+        </div>`;
+
+function beerStage(lang, t) {
   if (!beers.length) return `<div class="beer-empty"><h3>${t.beerPendingTitle}</h3><p>${t.beerPendingText}</p></div>`;
 
-  const tabs = beers.map((beer) => `
-          <button type="button" class="beer-tab" data-beer-tab="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}" lang="en" aria-label="${escapeHtml(beer.tagline)}">
-            <img src="${escapeHtml(beer.label)}" width="560" height="105" alt="" decoding="async">
-          </button>`).join('');
-
   const panels = beers.map((beer, index) => {
-    const details = ['abv', 'notes', 'ingredients'].map((key, field) => {
-      const value = localize(beer[key], lang);
-      return value ? `<div><dt>${t.beerFields[field]}</dt><dd>${escapeHtml(value)}</dd></div>` : '';
-    }).join('');
+    const abv = localize(beer.abv, lang);
+    const lines = [beer.tagline.split(' ')[0], beer.tagline.split(' ').slice(1).join(' ')].filter(Boolean);
 
     return `
           <article class="beer-panel${index ? '' : ' is-active'}" id="beer-${escapeHtml(beer.id)}" data-beer-panel="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}">
@@ -46,19 +49,53 @@ function beerSection(lang, t) {
               <img src="${escapeHtml(beer.image)}" width="672" height="1300" alt="${escapeHtml(localize(beer.imageAlt, lang) || localize(beer.name, lang))}" loading="lazy" decoding="async">
             </div>
             <div class="beer-copy">
-              <h3>${escapeHtml(localize(beer.name, lang))}</h3>
+              <p class="beer-hashtag" lang="en">${identity.hashtag}</p>
+              <h3 lang="en"><span class="beer-style">${escapeHtml(localize(beer.name, lang))}</span> <span class="beer-name">${lines.map((line) => `<span>${escapeHtml(line)}</span>`).join(' ')}</span></h3>
               <p class="beer-description">${escapeHtml(localize(beer.description, lang))}</p>
-              <dl class="beer-details">${details}</dl>
-              <a class="button button-light" href="#contact" data-topic="beer">${t.askBeer} ${arrow()}</a>
+              <ul class="beer-facts">${abv ? `<li class="beer-abv"><strong>${escapeHtml(abv)}</strong> <span lang="en">Alc. by vol</span></li>` : ''}${beerFacts.map((fact) => `<li lang="en">${escapeHtml(fact)}</li>`).join('')}</ul>
+              <a class="button button-dark" href="#contact" data-topic="beer">${t.askBeer} ${arrow()}</a>
             </div>
           </article>`;
   }).join('');
 
   return `
-        <div class="beer-tabs" data-beer-tabs aria-label="${t.beersTabs}" hidden>${tabs}
-        </div>
         <div class="beer-stage">${panels}
         </div>`;
+}
+
+// Informational only: a photo gallery once boxes are added to `giftBoxes` in content.mjs, a "coming soon" card until then.
+function giftSection(lang, t) {
+  const items = giftBoxes.map((box) => {
+    const name = localize(box.name, lang);
+    const description = localize(box.description, lang);
+    return `
+          <figure class="gift-item">
+            <img src="${escapeHtml(box.image)}" width="${Number(box.width)}" height="${Number(box.height)}" alt="${escapeHtml(name || '')}" loading="lazy" decoding="async">
+            <figcaption>${name ? `<strong>${escapeHtml(name)}</strong>` : ''}${description ? `<span>${escapeHtml(description)}</span>` : ''}</figcaption>
+          </figure>`;
+  }).join('');
+  const body = items
+    ? `
+        <div class="gift-gallery">${items}
+        </div>`
+    : `
+        <div class="gift-soon">
+          <h3>${t.giftPendingTitle}</h3>
+          <div>
+            <p>${t.giftPendingText}</p>
+            <a class="button button-dark" href="#contact" data-topic="general">${t.giftAction} ${arrow()}</a>
+          </div>
+        </div>`;
+
+  return `
+    <section id="gift-boxes" class="section gift-section" aria-labelledby="gift-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>${eyebrow(t.giftLabel)}<h2 id="gift-title">${t.giftTitle}<i>.</i></h2></div>
+          <p>${t.giftText}</p>
+        </div>${body}
+      </div>
+    </section>`;
 }
 
 function contactForm(lang, t, deliveryReady, token, feedback) {
@@ -140,9 +177,9 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=48">
+  <link rel="stylesheet" href="/site.css?v=50">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=12" defer></script>
+  <script src="/site.js?v=13" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>
@@ -168,20 +205,21 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
       </div>
       <div class="hero-copy">
         <h1 class="hero-title" id="hero-title" lang="en">${identity.headline.map((line) => `<span class="line"><span>${line}</span></span>`).join(' ')}</h1>
-        <a class="text-link hero-link" href="${heroBeers.length ? `#beer-${escapeHtml(heroBeers[0].id)}` : '#beers'}" data-hero-details>${t.heroAction} ${arrow('right')}</a>
+        <a class="text-link hero-link" href="${heroBeers.length ? `#beer-${escapeHtml(heroBeers[0].id)}` : '#beers'}" data-hero-details>${t.heroAction} ${arrowChip('down')}</a>
       </div>
-      <div class="hero-cans">${heroCans(lang)}
-      </div>${heroBeers.length > 1 ? `
-      <div class="hero-controls" hidden>
-        <button type="button" class="hero-step" data-hero-step="-1" aria-label="${t.heroSlider.previous}">${arrow('up')}</button>
-        <button type="button" class="hero-step" data-hero-step="1" aria-label="${t.heroSlider.next}">${arrow('down')}</button>
-      </div>` : ''}
+      <div class="hero-cans">${heroBeers.length > 1 ? `
+        <button type="button" class="arrow-btn hero-step" data-hero-step="-1" aria-label="${t.heroSlider.previous}" hidden>${arrow('left')}</button>` : ''}
+        <div class="hero-can-stage">${heroCans(lang)}
+        </div>${heroBeers.length > 1 ? `
+        <button type="button" class="arrow-btn hero-step" data-hero-step="1" aria-label="${t.heroSlider.next}" hidden>${arrow('right')}</button>` : ''}
+      </div>
     </section>
+    <div class="rail">
     <section id="beers" class="section beers-section" aria-labelledby="beers-title" data-beers>
       <div class="container">
-        <h2 id="beers-title" class="beers-title">${t.beersTitle}</h2>${beerSection(lang, t)}
+        <h2 id="beers-title" class="beers-title">${t.beersTitle}</h2>${beers.length ? beerTabs(t) : ''}${beerStage(lang, t)}
       </div>
-    </section>
+    </section>${giftSection(lang, t)}
     <section id="find-us" class="section find-section" aria-labelledby="find-title">
       <div class="container">
         <div class="section-heading">
@@ -204,7 +242,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
                 <span class="place-icon ${['pin', 'bag'][index]}" aria-hidden="true"></span>
                 <h3>${title}</h3>
                 <p>${detail}</p>
-                <a class="text-link" href="#contact" data-topic="${index === 0 ? 'venues' : 'shops'}">${action} ${arrow()}</a>
+                <a class="text-link" href="#contact" data-topic="${index === 0 ? 'venues' : 'shops'}">${action} ${arrowChip('right')}</a>
               </article>`).join('')}
           </div>
         </div>
@@ -216,11 +254,12 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
           ${eyebrow(t.contactLabel)}
           <h2 id="contact-title">${splitHeading(t.contactTitle)}</h2>
           <p>${t.contactText}</p>
-          <a class="text-link email-link" href="mailto:${identity.email}">${identity.email} ${arrow()}</a>
+          <a class="text-link email-link" href="mailto:${identity.email}">${identity.email} ${arrowChip('diagonal')}</a>
         </div>
         ${contactForm(lang, t, deliveryReady, token, feedback)}
       </div>
     </section>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
