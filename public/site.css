@@ -240,7 +240,11 @@ html:not(.js) .beer-stage { gap: 24px; }
 .js .beer-panel.is-active .beer-copy > :nth-child(5) { transition-delay: .4s; }
 
 /* Gift Box: the heading with the logo beside it, the copy under them, and two photos shown side by side (stacked on phones). */
-.gift-section { background: var(--foam); }
+.gift-section { position: relative; background: var(--foam); }
+/* A black tile with a white gift box stands in the white strip, like the beer stickers do. It is hidden on phones, where the strip is gone. */
+.gift-mark { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: grid; place-items: center; transform: translateY(-50%); }
+.gift-mark span { display: grid; place-items: center; width: calc(var(--strip) - 22px); aspect-ratio: 1; border-radius: 14px; background: #000; color: #fff; }
+.gift-mark svg { width: 66%; height: auto; }
 .gift-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); align-items: center; gap: clamp(28px, 5vw, 80px); }
 .gift-copy { display: grid; justify-items: start; gap: 14px; }
 .gift-head { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 22px); margin-bottom: clamp(6px, 1vw, 12px); }
@@ -379,6 +383,7 @@ html:not(.js) .beer-stage { gap: 24px; }
   .beer-facts { grid-column: 1 / -1; margin: 16px 0 18px; }
   .beer-copy .button { grid-column: 1 / -1; justify-self: start; }
   .gift-copy { gap: 12px; }
+  .gift-mark { display: none; }
 }
 
 @media (max-width: 700px) {
