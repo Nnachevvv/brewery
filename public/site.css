@@ -98,7 +98,7 @@ html:not(.js) .site-header { position: absolute; }
 
 /* Hero: one beer per screen on a flat colour sampled from its can label (green #afb63b, orange #e89d22). To change beer, a cream
    "foam" sheet and then the next colour drip down over the current one (hero-liquid.mjs, site.js) while the next can glides in. */
-.hero { --stage-w: calc(100vw - var(--strip)); --edge-h: calc(var(--stage-w) * .15 + 12px); --drop: cubic-bezier(.55, .05, .25, 1); position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(620px, 100vh, 900px); min-height: clamp(620px, 100svh, 900px); overflow: hidden; background: var(--foam); color: #000; }
+.hero { --stage-w: calc(100vw - var(--strip)); --edge-h: calc(var(--stage-w) * .15 + 12px); --drop: cubic-bezier(.55, .05, .25, 1); position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(420px, 100vh, 900px); min-height: clamp(420px, 100svh, 900px); overflow: hidden; background: var(--foam); color: #000; }
 .hero-stage { position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--strip); right: 0; overflow: hidden; pointer-events: none; }
 .slide-liquids { position: absolute; inset: 0; z-index: 1; }
 .slide-liquids.is-top { z-index: 2; }
@@ -117,7 +117,7 @@ html:not(.js) .site-header { position: absolute; }
 .hero-social { flex-direction: column; gap: 2px; }
 /* The copy box spans the whole hero, so it lets clicks through to the cans and arrows underneath; only its link takes them. */
 .hero-copy { position: relative; z-index: 2; padding: var(--header-h) var(--edge) 0 calc(var(--strip) + clamp(28px, 5vw, 96px)); pointer-events: none; }
-.hero-title { margin: 0; max-width: 9em; font-size: clamp(3.2rem, 8.2vw, 9.4rem); line-height: .88; letter-spacing: .005em; }
+.hero-title { margin: 0; max-width: 9em; font-size: clamp(2.8rem, min(8.2vw, 17svh), 9.4rem); line-height: .88; letter-spacing: .005em; }
 .hero-title .line { display: block; overflow: hidden; padding-block: .05em; margin-block: -.05em; }
 .hero-title .line > span { display: block; }
 /* No underline: the ring is the affordance, and a rule under it made the ring look off the text's line. The small left margin cancels the headline letters' side bearing. */
@@ -130,7 +130,7 @@ html:not(.js) .site-header { position: absolute; }
 .hero-can[data-side="before"], .hero-can[data-side="after"] { visibility: hidden; opacity: 0; transition: transform 1.05s var(--glide), opacity .5s ease, visibility 0s linear 1.05s; }
 .hero-can[data-side="before"] { transform: translate3d(-60vw, 0, 0) rotate(-9deg); }
 .hero-can[data-side="after"] { transform: translate3d(60vw, 0, 0) rotate(9deg); }
-.hero-can img { display: block; width: auto; height: clamp(300px, 60vh, 580px); height: clamp(300px, 60svh, 580px); filter: drop-shadow(0 24px 20px #2a140847); transition: transform .5s var(--glide); }
+.hero-can img { display: block; width: auto; height: clamp(220px, 60vh, 580px); height: clamp(220px, 60svh, 580px); filter: drop-shadow(0 24px 20px #2a140847); transition: transform .5s var(--glide); }
 .hero-can:hover img, .hero-can:focus-visible img { transform: translateY(-10px); }
 .hero-step { position: relative; z-index: 3; }
 .eyebrow { display: flex; align-items: center; gap: 11px; color: var(--rust); font-size: .73rem; font-weight: 800; line-height: 1.2; letter-spacing: .17em; text-transform: uppercase; }
@@ -316,17 +316,21 @@ html:not(.js) .beer-stage { gap: 24px; }
 @media (max-width: 800px) {
   .contact-grid { gap: 27px; }
 }
+@media (max-width: 1500px) {
+  .hero-cans { padding-left: 38%; }
+}
 
 @media (max-width: 1100px) {
-  .hero-title { font-size: clamp(3rem, 7.2vw, 6.4rem); }
-  .hero-cans { padding-left: 44%; }
-  .hero-can img { height: clamp(300px, 54vh, 520px); height: clamp(300px, 54svh, 520px); }
+  .hero-title { font-size: clamp(2.6rem, min(7.2vw, 15.5svh), 6.4rem); }
+  .hero-cans { padding-left: 44%; padding-right: clamp(14px, 3vw, 40px); gap: clamp(10px, 1.6vw, 18px); }
+  .hero-can img { height: clamp(220px, 54vh, 520px); height: clamp(220px, 54svh, 520px); }
+  .hero-step { width: 48px; height: 48px; }
 }
 
 @media (max-width: 900px) {
   :root { --strip: 68px; }
-  .hero-title { font-size: clamp(2.8rem, 6.6vw, 5.6rem); }
-  .hero-cans { padding-left: 50%; }
+  .hero-title { font-size: clamp(2.4rem, min(6.6vw, 14.5svh), 5.6rem); }
+  .hero-cans { padding-left: 42%; }
 }
 
 /* Phones: no strip. The logo sits top-left beside the headline, the can sits between its two arrows, the social links close the hero. */
@@ -337,10 +341,10 @@ html:not(.js) .beer-stage { gap: 24px; }
   .hero-strip { display: contents; }
   .hero-mark { grid-area: mark; height: clamp(92px, 25vw, 112px); }
   .hero-copy { display: contents; }
-  .hero-title { grid-area: title; margin-top: calc(var(--header-h) - 12px); max-width: none; font-size: clamp(2.7rem, 13.6vw, 5.2rem); }
+  .hero-title { grid-area: title; margin-top: calc(var(--header-h) - 12px); max-width: none; font-size: clamp(2.7rem, 13.6vw, 5.2rem); font-size: clamp(2.2rem, min(13.6vw, 19svh), 5.2rem); }
   .text-link.hero-link { grid-area: foot; justify-self: end; align-self: center; position: relative; z-index: 2; margin: 0; }
   .hero-cans { grid-area: cans; position: relative; inset: auto; gap: clamp(8px, 3vw, 20px); padding: 10px 0 0; }
-  .hero-can img { height: clamp(240px, 62vw, 380px); }
+  .hero-can img { height: clamp(240px, 62vw, 380px); height: clamp(190px, min(62vw, 56svh), 380px); }
   .hero-social { grid-area: foot; justify-self: start; align-self: center; flex-direction: row; margin-left: -10px; }
   .hero-step { width: 48px; height: 48px; }
   .beers-section { padding-block: 84px 72px; }
