@@ -314,7 +314,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .form-status { font-weight: 800; font-size: .88rem; color: var(--rust); }
 .form-status:empty { display: none; }
 .form-status[data-status="sent"] { color: #3b602e; }
-.site-footer { padding-block: 18px; background: var(--ink); color: var(--cream); }
+.site-footer { padding-block: 18px; background: #000; color: var(--cream); }
 .footer-inner, .footer-links { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .footer-brand { display: flex; align-items: center; gap: 14px; }
 .footer-brand .wordmark img { height: 42px; }
