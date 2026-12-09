@@ -179,7 +179,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="stylesheet" href="/fonts.css?v=3">
   <link rel="stylesheet" href="/site.css?v=54">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=13" defer></script>
+  <script src="/site.js?v=15" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>

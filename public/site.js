@@ -64,7 +64,12 @@ function setupBeers(section) {
     for (const panel of panels) {
       const on = panel.dataset.beerPanel === id;
       panel.classList.toggle('is-active', on);
-      if (on) section.dataset.active = panel.dataset.theme;
+      if (on) {
+        section.dataset.active = panel.dataset.theme;
+        // The hero follows the picked beer so the colours stay in step.
+        document.documentElement.dataset.beerPick = id;
+        document.dispatchEvent(new CustomEvent('beerpick', { detail: id }));
+      }
     }
   }
 
@@ -129,11 +134,19 @@ function setupHero(section) {
   // The section below fades in from the colour the hero is showing.
   const setTheme = (index) => { document.documentElement.dataset.heroTheme = sheets[index].dataset.theme; };
   setTheme(0);
+  // Picking a beer further down the page brings the hero to the same beer, so the two colours blend.
+  let want = document.documentElement.dataset.beerPick;
+  const indexOf = (id) => cans.findIndex((can) => can.getAttribute('href') === `#beer-${id}`);
+  function sync() {
+    const to = indexOf(want);
+    if (!busy && to >= 0 && to !== current) show(to, to > current ? 1 : -1);
+  }
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let busy = true;
   let autoplay = !reduceMotion.matches;
   let held = false;
+  if (indexOf(want) > 0) autoplay = false;
 
   const liquids = (index) => [...sheets[index].querySelectorAll('.liquid')];
   // Apply a change with no transition, e.g. to park a beer on its entry side before it glides in.
@@ -169,6 +182,7 @@ function setupHero(section) {
         for (const liquid of liquids(from)) liquid.classList.remove('is-in');
       });
       busy = false;
+      sync();
     }, reduceMotion.matches ? 0 : 1500);
   }
 
@@ -210,9 +224,16 @@ function setupHero(section) {
     if (autoplay && !held && !busy && !document.hidden && !section.classList.contains('is-paused')) move(1);
   }, 6500);
 
+  document.addEventListener('beerpick', (event) => {
+    want = event.detail;
+    autoplay = false;
+    sync();
+  });
+
   setTimeout(() => {
     section.classList.remove('is-intro');
     busy = false;
+    sync();
   }, reduceMotion.matches ? 0 : 2100);
 }
 
