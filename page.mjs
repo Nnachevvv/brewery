@@ -64,37 +64,25 @@ function beerStage(lang, t) {
         </div>`;
 }
 
-// Informational only: a photo gallery once boxes are added to `giftBoxes` in content.mjs, a "coming soon" card until then.
+// Informational only: the heading sits directly above the logo, with the copy beside two photos shown side by side.
 function giftSection(lang, t) {
-  const items = giftBoxes.map((box) => {
-    const name = localize(box.name, lang);
-    const description = localize(box.description, lang);
-    return `
-          <figure class="gift-item">
-            <img src="${escapeHtml(box.image)}" width="${Number(box.width)}" height="${Number(box.height)}" alt="${escapeHtml(name || '')}" loading="lazy" decoding="async">
-            <figcaption>${name ? `<strong>${escapeHtml(name)}</strong>` : ''}${description ? `<span>${escapeHtml(description)}</span>` : ''}</figcaption>
-          </figure>`;
-  }).join('');
-  const body = items
-    ? `
-        <div class="gift-gallery">${items}
-        </div>`
-    : `
-        <div class="gift-soon">
-          <h3>${t.giftPendingTitle}</h3>
-          <div>
-            <p>${t.giftPendingText}</p>
-            <a class="button button-dark" href="#contact" data-topic="general">${t.giftAction} ${arrow()}</a>
-          </div>
-        </div>`;
+  const photos = giftBoxes.map((box) => `
+          <figure class="gift-photo">
+            <img src="${escapeHtml(box.image)}" width="${Number(box.width)}" height="${Number(box.height)}" alt="${escapeHtml(localize(box.alt, lang) || '')}" loading="lazy" decoding="async">
+          </figure>`).join('');
 
   return `
     <section id="gift-boxes" class="section gift-section" aria-labelledby="gift-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>${eyebrow(t.giftLabel)}<h2 id="gift-title">${t.giftTitle}<i>.</i></h2></div>
-          <p>${t.giftText}</p>
-        </div>${body}
+      <div class="container gift-layout">
+        <div class="gift-copy">
+          <h2 id="gift-title" lang="en">${t.giftTitle}</h2>
+          <img class="gift-logo" src="${identity.heroLogo}" width="512" height="1020" alt="" loading="lazy" decoding="async">
+          <p class="gift-lead">${t.giftLead}</p>
+          <p>${t.giftContents}</p>
+          <p class="gift-choose">${t.giftChoose}</p>
+        </div>${photos ? `
+        <div class="gift-photos">${photos}
+        </div>` : ''}
       </div>
     </section>`;
 }
@@ -178,7 +166,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=65">
+  <link rel="stylesheet" href="/site.css?v=66">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=16" defer></script>
 </head>

@@ -239,18 +239,26 @@ html:not(.js) .beer-stage { gap: 24px; }
 .js .beer-panel.is-active .beer-copy > :nth-child(4) { transition-delay: .34s; }
 .js .beer-panel.is-active .beer-copy > :nth-child(5) { transition-delay: .4s; }
 
-/* Gift Boxes: photo-led and informational. A gallery once boxes exist in content.mjs, a "coming soon" card until then. */
+/* Gift Box: the heading sits directly above the logo, the copy beside two photos shown side by side (stacked on phones). */
 .gift-section { background: var(--foam); }
-.gift-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: clamp(16px, 2.4vw, 32px); }
-.gift-item { overflow: hidden; }
-.gift-item img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #fff; transition: transform .6s var(--glide); }
-.gift-item:hover img { transform: scale(1.03); }
-.gift-item figcaption { display: grid; gap: 4px; padding-top: 14px; }
-.gift-item strong { font: 700 1.4rem/1.15 var(--display); text-transform: uppercase; }
-.gift-item figcaption span { color: var(--muted); font-size: .95rem; }
-.gift-soon { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(20px, 5vw, 80px); padding-block: clamp(28px, 5vw, 64px); border-block: 2px solid var(--ink); }
-.gift-soon h3 { font-size: clamp(3.4rem, 9vw, 8.4rem); line-height: .86; letter-spacing: -.02em; text-transform: uppercase; }
-.gift-soon p { max-width: 38ch; margin-bottom: 24px; color: var(--muted); font-size: 1.1rem; }
+.gift-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); align-items: center; gap: clamp(28px, 5vw, 80px); }
+.gift-copy { display: grid; justify-items: start; gap: 16px; }
+.gift-copy h2 { font-size: clamp(3rem, 5.35vw, 5.35rem); line-height: .95; letter-spacing: -.02em; }
+.gift-logo { width: auto; height: clamp(112px, 12vw, 164px); margin-bottom: 10px; }
+.gift-copy p { max-width: 36ch; color: var(--muted); font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.65; }
+.gift-copy .gift-choose { margin-top: 6px; color: var(--ink); font-weight: 800; }
+.gift-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
+.gift-photo { overflow: hidden; }
+.gift-photo img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .7s var(--glide); }
+.gift-photo:hover img { transform: scale(1.03); }
+@media (max-width: 900px) {
+  .gift-layout { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .gift-copy p { max-width: 52ch; }
+}
+
+@media (max-width: 560px) {
+  .gift-photos { grid-template-columns: minmax(0, 1fr); }
+}
 
 .find-section { background: #f8e8c9; }
 .find-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(16px, 2.5vw, 28px); }
@@ -368,7 +376,7 @@ html:not(.js) .beer-stage { gap: 24px; }
   .beer-description { grid-column: 1 / -1; max-width: none; margin-top: 14px; font-size: .98rem; line-height: 1.55; }
   .beer-facts { grid-column: 1 / -1; margin: 16px 0 18px; }
   .beer-copy .button { grid-column: 1 / -1; justify-self: start; }
-  .gift-soon { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .gift-copy { gap: 12px; }
 }
 
 @media (max-width: 700px) {

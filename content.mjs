@@ -53,9 +53,30 @@ export const beers = [
 // Printed on both cans next to the strength (the strength itself is `abv` above).
 export const beerFacts = ['Drink local', 'Serve cold'];
 
-// Gift boxes: one entry per box, shown as a photo gallery once photos exist. With no entries the section shows a "coming soon" card.
-// Entry shape: { id, image: '/images/<file>.webp', width, height, name: { bg, en }, description: { bg, en } } (width/height are the image's pixels).
-export const giftBoxes = [];
+// Gift boxes: the photos shown side by side in the Gift Box section (the copy is in `copy`). Entry shape:
+// { id, image: '/images/<file>.webp', width, height, alt: { bg, en } } (width/height are the image's pixels).
+export const giftBoxes = [
+  {
+    id: 'gift-box-set',
+    image: '/images/gift-box-set.webp',
+    width: 1200,
+    height: 1600,
+    alt: {
+      bg: 'Подаръчна кутия BraveHops с чаша, отварачка и две кутийки бира: Golden Pale Ale и Session Ale',
+      en: 'BraveHops gift box with a glass, a bottle opener and two cans of beer: Golden Pale Ale and Session Ale',
+    },
+  },
+  {
+    id: 'gift-box-photo',
+    image: '/images/gift-box-photo.webp',
+    width: 1200,
+    height: 1600,
+    alt: {
+      bg: 'Телефон снима подаръчната кутия BraveHops с бирите Golden Pale Ale и Session Ale до коледна елха',
+      en: 'A phone photographing the BraveHops gift box with the Golden Pale Ale and Session Ale cans beside a Christmas tree',
+    },
+  },
+];
 
 export const copy = {
   bg: {
@@ -75,12 +96,10 @@ export const copy = {
     beersTabs: 'Избери бира',
     beerPendingTitle: 'Очаквай нашите бири.',
     beerPendingText: 'Тук ще публикуваме потвърдените бири на BraveHops и подробности за всяка от тях.',
-    giftLabel: 'Подарък',
-    giftTitle: 'Подаръчни кутии',
-    giftText: 'Бирите на BraveHops, готови за подарък.',
-    giftPendingTitle: 'Скоро.',
-    giftPendingText: 'Снимките и подробностите за подаръчните кутии ще се появят тук.',
-    giftAction: 'Попитай за кутиите',
+    giftTitle: 'GIFT BOX',
+    giftLead: 'Подаръчни кутии, създадени да зарадват Вас, Вашето семейство и приятели.',
+    giftContents: 'Всяка кутия съдържа селекция крафт бира, брандирани чаши и подложки за бира.',
+    giftChoose: 'Изберете своя gift box.',
     askBeer: 'Попитай за наличности',
     findLabel: 'Наличности и събития',
     findTitle: 'Къде да ни намериш',
@@ -133,12 +152,10 @@ export const copy = {
     beersTabs: 'Choose a beer',
     beerPendingTitle: 'Meet our beers soon.',
     beerPendingText: 'This is where you’ll find confirmed BraveHops beers and the details behind each brew.',
-    giftLabel: 'A gift',
-    giftTitle: 'Gift Boxes',
-    giftText: 'BraveHops beers, ready to give.',
-    giftPendingTitle: 'Coming soon.',
-    giftPendingText: 'Photos and details of the gift boxes will appear here.',
-    giftAction: 'Ask about gift boxes',
+    giftTitle: 'GIFT BOX',
+    giftLead: 'Gift boxes made to delight you, your family and your friends.',
+    giftContents: 'Each box contains a selection of craft beer, branded glasses and beer coasters.',
+    giftChoose: 'Choose your gift box.',
     askBeer: 'Ask about availability',
     findLabel: 'Availability and events',
     findTitle: 'Where to find us',
