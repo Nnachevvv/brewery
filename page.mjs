@@ -75,8 +75,10 @@ function giftSection(lang, t) {
     <section id="gift-boxes" class="section gift-section" aria-labelledby="gift-title">
       <div class="container gift-layout">
         <div class="gift-copy">
-          <h2 id="gift-title" lang="en">${t.giftTitle}</h2>
-          <img class="gift-logo" src="${identity.heroLogo}" width="512" height="1020" alt="" loading="lazy" decoding="async">
+          <div class="gift-head">
+            <h2 id="gift-title" lang="en">${t.giftTitle}</h2>
+            <img class="gift-logo" src="${identity.heroLogo}" width="512" height="1020" alt="" loading="lazy" decoding="async">
+          </div>
           <p class="gift-lead">${t.giftLead}</p>
           <p>${t.giftContents}</p>
           <p class="gift-choose">${t.giftChoose}</p>
@@ -166,7 +168,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=67">
+  <link rel="stylesheet" href="/site.css?v=68">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=16" defer></script>
 </head>
