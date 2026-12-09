@@ -64,7 +64,10 @@ function beerStage(lang, t) {
         </div>`;
 }
 
-// Informational only: the heading sits directly above the logo, with the copy beside two photos shown side by side.
+// The logo with a present bow tied on top of it, above "BRAVE". It stands in the white strip on wide screens and beside the heading on phones.
+const giftRibbonLogo = `<span class="gift-ribbon"><img src="${identity.heroLogo}" width="512" height="1020" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 100 200" focusable="false"><g fill="#d4512b" stroke="#000" stroke-width="2.6" stroke-linejoin="round"><path d="M47 4 33 24 46 19 52 4Z"/><path d="M53 4 67 24 54 19 48 4Z"/><path d="M50 0C38-28 6-24 12-6 16 6 40 6 50 0Z"/><path d="M50 0C62-28 94-24 88-6 84 6 60 6 50 0Z"/><rect x="43" y="-7" width="14" height="15" rx="3.5"/></g></svg></span>`;
+
+// Informational only: the heading with the logo beside it (phones), the copy under them, and two photos shown side by side.
 function giftSection(lang, t) {
   const photos = giftBoxes.map((box) => `
           <figure class="gift-photo">
@@ -73,12 +76,12 @@ function giftSection(lang, t) {
 
   return `
     <section id="gift-boxes" class="section gift-section" aria-labelledby="gift-title">
-      <div class="gift-mark" aria-hidden="true"><span><img src="${identity.heroLogo}" width="512" height="1020" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 100 200" focusable="false"><g fill="#d4512b" stroke="#000" stroke-width="2.6" stroke-linejoin="round"><path d="M49 110 35 146 47 140 53 110Z"/><path d="M51 110 65 146 53 140 47 110Z"/><rect x="-3" y="100" width="106" height="12" rx="1.5"/><path d="M50 106C40 82 14 86 20 104 25 116 42 113 50 106Z"/><path d="M50 106C60 82 86 86 80 104 75 116 58 113 50 106Z"/><rect x="43" y="98" width="14" height="16" rx="3.5"/></g></svg></span></div>
+      <div class="gift-mark" aria-hidden="true">${giftRibbonLogo}</div>
       <div class="container gift-layout">
         <div class="gift-copy">
           <div class="gift-head">
             <h2 id="gift-title" lang="en">${t.giftTitle}</h2>
-            <img class="gift-logo" src="${identity.heroLogo}" width="512" height="1020" alt="" loading="lazy" decoding="async">
+            <div class="gift-badge" aria-hidden="true">${giftRibbonLogo}</div>
           </div>
           <p class="gift-lead">${t.giftLead}</p>
           <p>${t.giftContents}</p>
@@ -169,7 +172,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=70">
+  <link rel="stylesheet" href="/site.css?v=71">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=16" defer></script>
 </head>
