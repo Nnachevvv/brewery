@@ -22,7 +22,7 @@ request -> server.mjs (headers, routing)
 ## Key Directories
 - `/` (root): all server modules (`*.mjs`), `README.md`, `package.json`.
 - `public/`: static assets served as-is: `site.css`, `brewing.css`, `fonts.css`, `site.js`.
-- `public/images/`: transparent can renders `*-can.webp` (hero and beer section), `*-label.webp` (the two beer tab labels), `can-icon.png` (line-art mask for the menu button, drawn in the button's text colour), `bravehops-black.webp` (hero logo: the supplied sticker logo with its charcoal turned to black), `favicon.png` (the same logo on a white rounded tile; `identity.logo`, used as favicon, touch icon, footer mark and structured-data logo), `hero-sunlit-1200.webp` (social preview image only), `brewing/`.
+- `public/images/`: transparent can renders `*-can.webp` (hero and beer section), `*-label.webp` (the two beer tab labels), `can-icon.png` (line-art mask for the menu button, drawn in the button's text colour), `bravehops-outline.webp` (hero logo: black thick-outline sticker logo on a transparent background, interior and surroundings transparent, so it sits directly on the hero cream), `favicon.png` (the same logo on a white rounded tile; `identity.logo`, used as favicon, touch icon, footer mark and structured-data logo), `hero-sunlit-1200.webp` (social preview image only), `brewing/`.
 - `public/fonts/`: self-hosted Manrope and Oswald `.woff2` (cyrillic / latin-ext / latin subsets) and OFL licenses.
 
 ## Development Commands

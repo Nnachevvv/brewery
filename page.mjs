@@ -209,7 +209,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-brand">
-          <h1 class="hero-logo" id="hero-title"><img src="${identity.heroLogo}" width="503" height="1010" alt="${identity.name}" fetchpriority="high"></h1>
+          <h1 class="hero-logo" id="hero-title"><img src="${identity.heroLogo}" width="512" height="1020" alt="${identity.name}" fetchpriority="high"></h1>
           <p class="hero-slogan" lang="en">${splitHeading(identity.slogan)}</p>
           <a class="text-link hero-link" href="#beers">${t.heroAction} ${arrow('down')}</a>
         </div>

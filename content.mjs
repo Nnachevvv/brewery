@@ -6,7 +6,7 @@ export const identity = {
   facebook: 'https://www.facebook.com/profile.php?id=61579075600374',
   untappd: 'https://untappd.com/w/brave-hops/580264',
   logo: '/images/favicon.png',
-  heroLogo: '/images/bravehops-black.webp',
+  heroLogo: '/images/bravehops-outline.webp',
   slogan: ['Bulgarian', 'Craft Beer'],
 };
 
