@@ -331,16 +331,16 @@ html:not(.js) .beer-stage { gap: 24px; }
 /* Phones: no strip. The logo sits top-left beside the headline, the can sits between its two arrows, the social links close the hero. */
 @media (max-width: 760px) {
   :root { --strip: 0px; }
-  .hero { --stage-w: 100vw; --edge-h: calc(100vw * .3 + 12px); min-height: 0; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "mark copy" "cans cans" "social social"; column-gap: 14px; align-items: start; padding: 12px var(--edge) 14px; }
+  .hero { --stage-w: 100vw; --edge-h: calc(100vw * .3 + 12px); min-height: 0; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "mark title" "cans cans" "foot foot"; column-gap: 14px; align-items: start; padding: 12px var(--edge) 14px; }
   .liquid-edge { left: -50%; width: 200%; }
   .hero-strip { display: contents; }
   .hero-mark { grid-area: mark; height: clamp(92px, 25vw, 112px); }
-  .hero-copy { grid-area: copy; padding: calc(var(--header-h) - 12px) 0 0; }
-  .hero-title { max-width: none; font-size: clamp(2.7rem, 13.6vw, 5.2rem); }
-  .hero-link { margin-top: 10px; }
+  .hero-copy { display: contents; }
+  .hero-title { grid-area: title; margin-top: calc(var(--header-h) - 12px); max-width: none; font-size: clamp(2.7rem, 13.6vw, 5.2rem); }
+  .hero-link { grid-area: foot; justify-self: end; align-self: center; position: relative; z-index: 2; margin-top: 0; }
   .hero-cans { grid-area: cans; position: relative; inset: auto; gap: clamp(8px, 3vw, 20px); padding: 10px 0 0; }
   .hero-can img { height: clamp(240px, 62vw, 380px); }
-  .hero-social { grid-area: social; flex-direction: row; margin-left: -10px; }
+  .hero-social { grid-area: foot; justify-self: start; align-self: center; flex-direction: row; margin-left: -10px; }
   .hero-step { width: 48px; height: 48px; }
   .beers-section { padding-block: 84px 72px; }
   .beers-title { font-size: 2rem; }
