@@ -73,7 +73,7 @@ function giftSection(lang, t) {
 
   return `
     <section id="gift-boxes" class="section gift-section" aria-labelledby="gift-title">
-      <div class="gift-mark" aria-hidden="true"><span><svg viewBox="0 0 48 48" focusable="false"><g fill="currentColor"><rect x="9" y="25" width="12" height="16"/><rect x="27" y="25" width="12" height="16"/><rect x="6" y="19" width="15" height="5"/><rect x="27" y="19" width="15" height="5"/></g><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 18C20 9 11 9 13 15c1 3 7 3 11 3z"/><path d="M24 18c4-9 13-9 11-3-1 3-7 3-11 3z"/></g></svg></span></div>
+      <div class="gift-mark" aria-hidden="true"><span><img src="${identity.heroLogo}" width="512" height="1020" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 100 200" focusable="false"><g fill="#d4512b" stroke="#000" stroke-width="2.6" stroke-linejoin="round"><path d="M49 110 35 146 47 140 53 110Z"/><path d="M51 110 65 146 53 140 47 110Z"/><rect x="-3" y="100" width="106" height="12" rx="1.5"/><path d="M50 106C40 82 14 86 20 104 25 116 42 113 50 106Z"/><path d="M50 106C60 82 86 86 80 104 75 116 58 113 50 106Z"/><rect x="43" y="98" width="14" height="16" rx="3.5"/></g></svg></span></div>
       <div class="container gift-layout">
         <div class="gift-copy">
           <div class="gift-head">
@@ -169,7 +169,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=69">
+  <link rel="stylesheet" href="/site.css?v=70">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=16" defer></script>
 </head>

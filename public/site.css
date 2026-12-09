@@ -241,10 +241,11 @@ html:not(.js) .beer-stage { gap: 24px; }
 
 /* Gift Box: the heading with the logo beside it, the copy under them, and two photos shown side by side (stacked on phones). */
 .gift-section { position: relative; background: var(--foam); }
-/* A black tile with a white gift box stands in the white strip, like the beer stickers do. It is hidden on phones, where the strip is gone. */
+/* The logo wrapped in a present ribbon stands in the white strip, like the beer stickers do. It is hidden on phones, where the strip is gone. */
 .gift-mark { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: grid; place-items: center; transform: translateY(-50%); }
-.gift-mark span { display: grid; place-items: center; width: calc(var(--strip) - 22px); aspect-ratio: 1; border-radius: 14px; background: #000; color: #fff; }
-.gift-mark svg { width: 66%; height: auto; }
+.gift-mark span { position: relative; display: block; width: calc(var(--strip) - 30px); }
+.gift-mark img { width: 100%; height: auto; }
+.gift-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .gift-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); align-items: center; gap: clamp(28px, 5vw, 80px); }
 .gift-copy { display: grid; justify-items: start; gap: 14px; }
 .gift-head { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 22px); margin-bottom: clamp(6px, 1vw, 12px); }
