@@ -1,6 +1,5 @@
-import { beers, brewingSteps, copy, hopGuide, identity, sectionIds, subjectKeys } from './content.mjs';
-import { brewingDrawing } from './brewing-drawings.mjs';
-import { hopDrawing } from './hop-drawing.mjs';
+import { beers, copy, identity, sectionIds, subjectKeys } from './content.mjs';
+import { heroLiquid } from './hero-liquid.mjs';
 import { socialIcon } from './social-icons.mjs';
 
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -17,13 +16,13 @@ const logo = (home) => `
   </a>`;
 const splitHeading = ([first, second]) => `<span>${first}</span><em>${second}</em>`;
 const localize = (value, lang) => (typeof value === 'object' && value !== null ? value[lang] : value);
-// Beer-can menu icon: a line-art mask (public/images/can-icon.png) painted in the button's text colour.
-const canIcon = '<span class="can-icon" aria-hidden="true"></span>';
+
+const heroBeers = beers.slice(0, 2);
 
 function heroCans(lang) {
-  return beers.slice(0, 2).map((beer) => `
-          <a class="hero-can" href="#beer-${escapeHtml(beer.id)}">
-            <img src="${escapeHtml(beer.image)}" width="672" height="1300" alt="${escapeHtml(localize(beer.imageAlt, lang) || localize(beer.name, lang) || '')}" decoding="async">
+  return heroBeers.map((beer, index) => `
+          <a class="hero-can" href="#beer-${escapeHtml(beer.id)}" data-hero-can data-side="${index ? 'after' : 'active'}"${index ? ' aria-hidden="true" tabindex="-1"' : ''}>
+            <img src="${escapeHtml(beer.image)}" width="672" height="1300" alt="${escapeHtml(localize(beer.imageAlt, lang) || localize(beer.name, lang) || '')}" decoding="async"${index ? '' : ' fetchpriority="high"'}>
           </a>`).join('');
 }
 
@@ -60,49 +59,6 @@ function beerSection(lang, t) {
         </div>
         <div class="beer-stage">${panels}
         </div>`;
-}
-
-function carouselControls(trackId, labels) {
-  return `
-    <div class="carousel-controls" data-carousel-controls hidden>
-      <p class="carousel-status" aria-live="polite" data-single="${labels.single}" data-range="${labels.range || labels.single}"></p>
-      <div class="carousel-buttons">
-        <button type="button" aria-controls="${trackId}" aria-label="${labels.previous}" aria-disabled="true" value="-1">${arrow('left')}</button>
-        <button type="button" aria-controls="${trackId}" aria-label="${labels.next}" value="1">${arrow('right')}</button>
-      </div>
-    </div>`;
-}
-
-function brewingSection(lang, t) {
-  const { brewing } = t;
-  return `
-    <section id="brewing" class="section brewing-section" aria-labelledby="brewing-title" data-carousel data-brew-journey>
-      <div class="container">
-        <div class="brew-heading" data-brew-reveal>
-          <div>${eyebrow(brewing.label)}<h2 id="brewing-title">${brewing.title}<i>?</i></h2></div>
-          <p>${brewing.intro}</p>
-        </div>
-        <div class="brew-timeline" data-carousel-choices data-brew-reveal role="group" aria-label="${brewing.timeline}" hidden>
-          <div class="brew-rail">
-            <progress class="brew-progress" max="${brewingSteps.length - 1}" value="0" data-carousel-progress aria-label="${brewing.progress}"></progress>
-            ${brewingSteps.map(({ [lang]: [title, , label] }, index) => `
-              <button type="button" class="brew-choice" data-carousel-index="${index}" aria-controls="brewing-steps" aria-label="${index + 1}. ${title}">
-                <span aria-hidden="true"></span>${label}
-              </button>`).join('')}
-          </div>
-        </div>
-        <div class="brew-story" data-brew-reveal>
-          ${carouselControls('brewing-steps', brewing)}
-          <ol class="carousel-track brewing-track" id="brewing-steps" tabindex="0" role="list" aria-labelledby="brewing-title" data-carousel-track>
-            ${brewingSteps.map(({ stage, [lang]: [title, description] }) => `
-              <li class="brewing-step" data-brew-stage="${stage}">
-                <div class="brewing-diagram">${brewingDrawing(stage)}</div>
-                <div class="brew-step-copy"><h3>${title}</h3><p>${description}</p></div>
-              </li>`).join('')}
-          </ol>
-        </div>
-      </div>
-    </section>`;
 }
 
 function contactForm(lang, t, deliveryReady, token, feedback) {
@@ -151,7 +107,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   const base = escapeHtml(origin);
   const title = escapeHtml(t.title);
   const description = escapeHtml(t.description);
-  const links = sectionIds.map((id, index) => `<a href="#${id}"${id === 'contact' ? ' class="nav-cta"' : ''}>${t.nav[index]}</a>`).join('');
+  const links = sectionIds.map((id, index) => `<a href="#${id}">${t.nav[index]}</a>`).join('');
   const schema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -184,80 +140,48 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=42">
-  <link rel="stylesheet" href="/brewing.css?v=4">
+  <link rel="stylesheet" href="/site.css?v=48">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=9" defer></script>
+  <script src="/site.js?v=12" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="header-inner">
+      ${logo(home)}
       <div class="nav-menu">
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${t.menu}" hidden>${canIcon}</button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span>${t.menu}</span><span class="menu-bars" aria-hidden="true"></span></button>
         <nav class="site-nav" id="site-nav" aria-label="${t.navigation}">${links}</nav>
       </div>
-      <div class="header-actions">
-        <ul class="social-links" aria-label="${t.social}">${['instagram', 'facebook', 'untappd'].map((name) => `
-          <li><a href="${identity[name]}" ${instagramLink} aria-label="${t.socialNames[name]}" title="${t.socialNames[name]}">${socialIcon(name)}</a></li>`).join('')}
-        </ul>
-        <a class="language" href="${alternate}" data-language aria-label="${t.language}" hreflang="${lang === 'bg' ? 'en' : 'bg'}"><span aria-hidden="true" class="globe"></span>${lang === 'bg' ? 'EN' : 'BG'}</a>
-      </div>
+      <a class="language" href="${alternate}" data-language aria-label="${t.language}" hreflang="${lang === 'bg' ? 'en' : 'bg'}"><span aria-hidden="true" class="globe"></span>${lang === 'bg' ? 'EN' : 'BG'}</a>
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-brand">
-          <h1 class="hero-logo" id="hero-title"><img src="${identity.heroLogo}" width="512" height="1020" alt="${identity.name}" fetchpriority="high"></h1>
-          <p class="hero-slogan" lang="en">${splitHeading(identity.slogan)}</p>
-          <a class="text-link hero-link" href="#beers">${t.heroAction} ${arrow('down')}</a>
-        </div>
-        <div class="hero-cans">
-          <span class="hero-glow" aria-hidden="true"></span>${heroCans(lang)}
-        </div>
+    <section class="hero is-intro" aria-labelledby="hero-title">
+      <div class="hero-stage" aria-hidden="true">${heroBeers.map((beer, index) => heroLiquid(index, beer.theme, index === 0)).join('')}
       </div>
+      <div class="hero-strip">
+        <img class="hero-mark" src="${identity.heroLogo}" width="512" height="1020" alt="${identity.name}" fetchpriority="high">
+        <ul class="social-links hero-social" aria-label="${t.social}">${['instagram', 'facebook', 'untappd'].map((name) => `
+          <li><a href="${identity[name]}" ${instagramLink} aria-label="${t.socialNames[name]}" title="${t.socialNames[name]}">${socialIcon(name)}</a></li>`).join('')}
+        </ul>
+      </div>
+      <div class="hero-copy">
+        <h1 class="hero-title" id="hero-title" lang="en">${identity.headline.map((line) => `<span class="line"><span>${line}</span></span>`).join(' ')}</h1>
+        <a class="text-link hero-link" href="${heroBeers.length ? `#beer-${escapeHtml(heroBeers[0].id)}` : '#beers'}" data-hero-details>${t.heroAction} ${arrow('right')}</a>
+      </div>
+      <div class="hero-cans">${heroCans(lang)}
+      </div>${heroBeers.length > 1 ? `
+      <div class="hero-controls" hidden>
+        <button type="button" class="hero-step" data-hero-step="-1" aria-label="${t.heroSlider.previous}">${arrow('up')}</button>
+        <button type="button" class="hero-step" data-hero-step="1" aria-label="${t.heroSlider.next}">${arrow('down')}</button>
+      </div>` : ''}
     </section>
     <section id="beers" class="section beers-section" aria-labelledby="beers-title" data-beers>
       <div class="container">
         <h2 id="beers-title" class="beers-title">${t.beersTitle}</h2>${beerSection(lang, t)}
       </div>
     </section>
-    <section id="story" class="section hop-guide" aria-labelledby="hop-guide-title" data-hops>
-      <div class="container">
-        <div class="hop-head">
-          <h2 id="hop-guide-title">${t.hopGuideTitle}<i>.</i></h2>
-          <p class="hop-subtitle">${t.hopSubtitle}</p>
-        </div>
-        <div class="hop-explorer">
-          <figure class="hop-figure">
-            ${hopDrawing(t.hopExplorer.figure)}
-            <figcaption lang="la">Humulus lupulus L.</figcaption>
-          </figure>
-          <div class="hop-detail">
-            <div class="hop-notes">
-              ${hopGuide.map(({ [lang]: [title, description] }, index) => `
-              <article class="hop-note" id="hop-note-${index + 1}" data-hop-note>
-                <p class="hop-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}<small>/ ${String(hopGuide.length).padStart(2, '0')}</small></p>
-                <h3>${escapeHtml(title)}</h3>
-                <p class="hop-description">${escapeHtml(description)}</p>
-              </article>`).join('')}
-            </div>
-            <div class="hop-nav" data-hop-nav hidden>
-              <div class="hop-numbers" data-hop-numbers aria-label="${t.hopExplorer.choices}">
-                ${hopGuide.map(({ [lang]: [title] }, index) => `
-                <button type="button" class="hop-tab" data-hop-tab aria-label="${index + 1}. ${escapeHtml(title)}">${String(index + 1).padStart(2, '0')}</button>`).join('')}
-              </div>
-              <div class="hop-steps">
-                <button type="button" data-hop-step="-1" aria-label="${t.hopExplorer.previous}" aria-disabled="true">${arrow('left')}</button>
-                <button type="button" data-hop-step="1" aria-label="${t.hopExplorer.next}">${arrow('right')}</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    ${brewingSection(lang, t)}
     <section id="find-us" class="section find-section" aria-labelledby="find-title">
       <div class="container">
         <div class="section-heading">

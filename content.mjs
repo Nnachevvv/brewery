@@ -7,7 +7,7 @@ export const identity = {
   untappd: 'https://untappd.com/w/brave-hops/580264',
   logo: '/images/favicon.png',
   heroLogo: '/images/bravehops-outline.webp',
-  slogan: ['Bulgarian', 'Craft Beer'],
+  headline: ['Brewed by', 'the Brave', 'Hops.'],
 };
 
 export const beers = [
@@ -55,81 +55,6 @@ export const beers = [
   },
 ];
 
-export const hopGuide = [
-  {
-    bg: ['Bine', 'Категория увивни растения, растящи в спирала около опора. Тази категория растения, не се катерят и не се захващат за плоски повърхности. Те се увиват около опорна конструкция, по посока на часовниковата стрелка, като се държат с малки власинки, с които е покрито увиващото се стъбло.'],
-    en: ['Bine', 'A type of climbing plant that grows in a spiral around a support. These plants wind clockwise around a support structure and grip it with the fine hairs covering their stems.'],
-  },
-  {
-    bg: ['Увивно растение (лоза)', 'Лозите разчитат на пипала, за да се хващат за заобикалящата ги среда, за да пълзят и да се увиват през и около повърхността(ите), докато растат.'],
-    en: ['Vine', 'Vines use tendrils to grip nearby supports and weave through and around surfaces as they grow.'],
-  },
-  {
-    bg: ['Стъбло', 'С него хмела е прикрепен към растението. Тук се намират повечето от танините на хмела.'],
-    en: ['Stem', 'The stem attaches the hop cone to the plant. The card identifies it as the main location of the hop’s tannins.'],
-  },
-  {
-    bg: ['Прицветник', 'Листата на хмела, които изграждат външната му структура са разположени в каскаден стил. Размерът и заостреността на листата се променят при различните сортове.'],
-    en: ['Bract', 'The leaflike scales that form the outside of the hop cone overlap in layers. Their size and pointedness vary by hop variety.'],
-  },
-  {
-    bg: ['Брактеоли', 'Вътрешната структура на хмела (Слоеве от вътрешни листа, изпълващи вътрешността на шишарката на хмела. Наслояването също така създава кухини, в които се намират лупулиновите жлези). Той поддържа формата на цветето. Лупулинът, макар и главно в жлезите, се намира и в шишарката на хмела, добавяйки към аромата и горчивите стойности.'],
-    en: ['Bracteoles', 'These inner leaflike layers fill and support the shape of the hop cone. They form pockets that hold the lupulin glands. Lupulin contributes to the hop’s aroma and bitterness.'],
-  },
-  {
-    bg: ['Лупулинови жлези', 'Тези жлези съдържат по-голямата част от смолите и етеричните масла и са разположени в прицветника. Жлезите имат прахообразен, жълт вид, много подобен на цветен прашец.'],
-    en: ['Lupulin glands', 'These glands hold most of the hop’s resins and essential oils. They sit within the scales of the cone and look like yellow pollen.'],
-  },
-];
-
-export const brewingSteps = [
-  {
-    stage: 'ingredients',
-    bg: ['Подбор на съставките', 'Всичко започва с малц, хмел, вода и дрожди. Всяка съставка има своя роля във вкуса на бирата.', 'Съставки'],
-    en: ['Choosing the ingredients', 'It all starts with malt, hops, water and yeast. Each has a part to play in the beer’s flavour.', 'Ingredients'],
-  },
-  {
-    stage: 'milling',
-    bg: ['Смилане на малца', 'Зърната се натрошават, за да може водата да достигне до сърцевината им.', 'Смилане'],
-    en: ['Milling the malt', 'The grains are cracked open so water can reach their centres.', 'Milling'],
-  },
-  {
-    stage: 'mashing',
-    bg: ['Майшуване', 'Смленият малц се смесва с топла вода. Част от нишестето се превръща в захари, които по-късно хранят дрождите.', 'Майшуване'],
-    en: ['Mashing', 'Crushed malt meets warm water. Some of its starch turns into sugars that will feed the yeast.', 'Mashing'],
-  },
-  {
-    stage: 'lautering',
-    bg: ['Филтрация', 'Зърната се отделят от течността. Тази сладка течност се нарича пивна мъст.', 'Филтрация'],
-    en: ['Lautering', 'The grains are separated from the liquid. That sweet liquid is called wort.', 'Lautering'],
-  },
-  {
-    stage: 'boiling',
-    bg: ['Варене и добавяне на хмел', 'Мъстта завира и идва ред на хмела. Той придава горчивина, вкус и аромат.', 'Варене'],
-    en: ['Boiling and adding hops', 'The wort comes to a boil and the hops go in. They bring bitterness, flavour and aroma.', 'Boiling'],
-  },
-  {
-    stage: 'cooling',
-    bg: ['Охлаждане', 'Горещата мъст се охлажда до температура, при която дрождите могат да започнат работа.', 'Охлаждане'],
-    en: ['Cooling', 'The hot wort is cooled to a temperature at which the yeast can get to work.', 'Cooling'],
-  },
-  {
-    stage: 'fermentation',
-    bg: ['Ферментация', 'Дрождите превръщат захарите в алкохол и въглероден диоксид. Така се оформя и характерът на бирата.', 'Ферментация'],
-    en: ['Fermentation', 'Yeast turns sugars into alcohol and carbon dioxide. Along the way, it helps shape the character of the beer.', 'Fermentation'],
-  },
-  {
-    stage: 'conditioning',
-    bg: ['Отлежаване', 'Бирата почива. През това време ароматите и вкусовете се балансират.', 'Отлежаване'],
-    en: ['Conditioning', 'The beer rests, giving its flavours and aromas time to come into balance.', 'Conditioning'],
-  },
-  {
-    stage: 'serving',
-    bg: ['Готова за наздравица', 'От зрънцето до последната глътка. Налей BraveHops в чаша и вдигни наздравица.', 'Наздравица'],
-    en: ['Ready for a toast', 'From the first grain to the last sip. Pour a glass of BraveHops and raise a toast.', 'Cheers'],
-  },
-];
-
 export const copy = {
   bg: {
     skip: 'Към съдържанието',
@@ -140,27 +65,15 @@ export const copy = {
     language: 'Switch to English',
     title: 'BraveHops Brewing — Крафт бира с характер',
     description: 'BraveHops Brewing. Крафт бира за моменти без компромиси. Открий бирите и се свържи с нас за наличности, събития и партньорства.',
-    nav: ['Нашите бири', 'За хмела', 'Как се прави', 'Къде да ни намериш', 'Контакт'],
-    heroAction: 'Разгледай бирите',
+    nav: ['Нашите бири', 'Къде да ни намериш', 'Контакт'],
+    heroAction: 'Детайли за бирата',
+    heroSlider: { previous: 'Предишна бира', next: 'Следваща бира' },
     beersTitle: 'Нашата крафт бира',
     beersTabs: 'Избери бира',
     beerPendingTitle: 'Очаквай нашите бири.',
     beerPendingText: 'Тук ще публикуваме потвърдените бири на BraveHops и подробности за всяка от тях.',
     beerFields: ['Алкохол (ABV)', 'Дегустационни нотки', 'Съставки'],
     askBeer: 'Попитай за наличности',
-    hopGuideTitle: 'Хмелът отблизо',
-    hopSubtitle: 'Малко растение. Огромен характер.',
-    hopExplorer: { figure: 'Ботаническа илюстрация на хмелово растение и шишарка', choices: 'Избери част от растението', previous: 'Предишна част', next: 'Следваща част' },
-    brewing: {
-      label: 'От зрънцето до чашата.',
-      title: 'Как се прави BraveHops',
-      intro: 'Всяка добра бира има своя история. Виж как започва нашата.',
-      timeline: 'Етапи на варене',
-      progress: 'Напредък през етапите',
-      previous: 'Предишен етап',
-      next: 'Следващ етап',
-      single: 'Етап {range} от {total}',
-    },
     findLabel: 'Наличности и събития',
     findTitle: 'Къде да ни намериш',
     findText: 'Потвърдени локации и дати ще публикуваме тук. Междувременно се свържи с нас или провери последните ни публикации.',
@@ -204,27 +117,15 @@ export const copy = {
     language: 'Превключи на български',
     title: 'BraveHops Brewing — Craft Beer with Character',
     description: 'BraveHops Brewing. Craft beer for moments without compromise. Discover our beers and get in touch about availability, events and partnerships.',
-    nav: ['Our Beers', 'About Hops', 'How It’s Brewed', 'Where to Find Us', 'Contact'],
-    heroAction: 'Explore the beers',
+    nav: ['Our Beers', 'Where to Find Us', 'Contact Us'],
+    heroAction: 'Beer details',
+    heroSlider: { previous: 'Previous beer', next: 'Next beer' },
     beersTitle: 'Our Craft Beer',
     beersTabs: 'Choose a beer',
     beerPendingTitle: 'Meet our beers soon.',
     beerPendingText: 'This is where you’ll find confirmed BraveHops beers and the details behind each brew.',
     beerFields: ['Alcohol (ABV)', 'Tasting notes', 'Ingredients'],
     askBeer: 'Ask about availability',
-    hopGuideTitle: 'A closer look at hops',
-    hopSubtitle: 'A small plant. Enormous character.',
-    hopExplorer: { figure: 'Botanical illustration of a hop plant and cone', choices: 'Choose a part of the plant', previous: 'Previous part', next: 'Next part' },
-    brewing: {
-      label: 'From grain to glass.',
-      title: 'How is BraveHops brewed',
-      intro: 'Every good beer has a story. See how ours begins.',
-      timeline: 'Brewing stages',
-      progress: 'Progress through the stages',
-      previous: 'Previous stage',
-      next: 'Next stage',
-      single: 'Stage {range} of {total}',
-    },
     findLabel: 'Availability and events',
     findTitle: 'Where to find us',
     findText: 'We’ll share confirmed venues and dates here. In the meantime, get in touch or check our latest posts.',
@@ -261,5 +162,5 @@ export const copy = {
   },
 };
 
-export const sectionIds = ['beers', 'story', 'brewing', 'find-us', 'contact'];
+export const sectionIds = ['beers', 'find-us', 'contact'];
 export const subjectKeys = ['general', 'beer', 'venues', 'shops', 'partnership', 'events'];

@@ -1,38 +1,23 @@
 document.documentElement.classList.add('js');
 
-const navMenu = document.querySelector('.nav-menu');
+const header = document.querySelector('.site-header');
+const navMenu = header.querySelector('.nav-menu');
 const menu = navMenu.querySelector('.menu-toggle');
 const navigation = navMenu.querySelector('.site-nav');
 const language = document.querySelector('[data-language]');
 
 let menuOpen = false;
-let menuPinned = false;
-let closeTimer = 0;
 let lastInput = 'pointer';
 
-function setMenu(open, pinned = false) {
-  clearTimeout(closeTimer);
+function setMenu(open) {
   menuOpen = open;
-  menuPinned = open && pinned;
   menu.setAttribute('aria-expanded', String(open));
   navMenu.classList.toggle('is-open', open);
 }
 
 menu.hidden = false;
-// A mouse opens the menu on hover and a click pins it open; touch and keyboard simply toggle it.
-navMenu.addEventListener('pointerenter', (event) => {
-  if (event.pointerType !== 'mouse') return;
-  clearTimeout(closeTimer);
-  if (!menuOpen) setMenu(true);
-});
-navMenu.addEventListener('pointerleave', (event) => {
-  if (event.pointerType !== 'mouse' || menuPinned) return;
-  closeTimer = setTimeout(() => setMenu(false), 180);
-});
-menu.addEventListener('click', () => {
-  if (menuOpen && !menuPinned && lastInput === 'mouse') setMenu(true, true);
-  else setMenu(!menuOpen, true);
-});
+// On wide screens the links stay inline and CSS never shows this button; on narrow screens the links open from it.
+menu.addEventListener('click', () => setMenu(!menuOpen));
 navigation.addEventListener('click', (event) => {
   if (event.target.closest('a')) setMenu(false);
 });
@@ -61,97 +46,6 @@ function updateAnchor() {
 }
 updateAnchor();
 window.addEventListener('hashchange', updateAnchor);
-
-function setupCarousel(carousel) {
-  const track = carousel.querySelector('[data-carousel-track]');
-  const cards = [...track.children];
-  const controls = carousel.querySelector('[data-carousel-controls]');
-  const status = controls.querySelector('[data-single]');
-  const buttons = controls.querySelectorAll('button');
-  const choiceGroup = carousel.querySelector('[data-carousel-choices]');
-  const choices = carousel.querySelectorAll('[data-carousel-index]');
-  const progress = carousel.querySelector('[data-carousel-progress]');
-  let activeStage = -1;
-
-  function position() {
-    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
-    const stride = cards[0].getBoundingClientRect().width + gap;
-    const visible = Math.max(1, Math.round((track.clientWidth + gap) / stride));
-    const last = Math.max(0, cards.length - visible);
-    const first = Math.min(last, Math.max(0, Math.round(track.scrollLeft / stride)));
-    return { first, last, visible, stride };
-  }
-
-  function updateRange() {
-    const { first, last, visible } = position();
-    const start = first + 1;
-    const range = visible === 1 ? start : `${start}–${first + visible}`;
-    const format = visible === 1 ? status.dataset.single : status.dataset.range;
-    const label = format.replace('{range}', range).replace('{total}', cards.length);
-    if (status.textContent !== label) status.textContent = label;
-    if (progress && activeStage !== first) {
-      cards[activeStage]?.removeAttribute('data-brew-current');
-      cards[first].setAttribute('data-brew-current', '');
-      progress.value = first;
-      progress.setAttribute('aria-valuetext', label);
-      activeStage = first;
-    }
-    buttons[0].setAttribute('aria-disabled', String(first === 0));
-    buttons[1].setAttribute('aria-disabled', String(first === last));
-    for (const [index, choice] of choices.entries()) {
-      if (index === first) choice.setAttribute('aria-current', 'true');
-      else choice.removeAttribute('aria-current');
-    }
-    if (choiceGroup && choiceGroup.scrollWidth > choiceGroup.clientWidth) {
-      const bounds = choices[first].getBoundingClientRect();
-      const group = choiceGroup.getBoundingClientRect();
-      const overflow = bounds.left < group.left ? bounds.left - group.left : Math.max(0, bounds.right - group.right);
-      if (overflow) choiceGroup.scrollBy({ left: overflow });
-    }
-  }
-
-  function move(by) {
-    const { first, last, stride } = position();
-    const target = Math.min(last, Math.max(0, first + by));
-    track.scrollTo({ left: target * stride });
-  }
-
-  controls.hidden = false;
-  if (choiceGroup) choiceGroup.hidden = false;
-  updateRange();
-  new ResizeObserver(updateRange).observe(track);
-  track.addEventListener('scroll', updateRange, { passive: true });
-
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      if (button.getAttribute('aria-disabled') === 'false') move(Number(button.value));
-    });
-  }
-  for (const [index, choice] of choices.entries()) {
-    choice.addEventListener('click', () => move(index - position().first));
-  }
-
-  const keys = { ArrowLeft: -1, ArrowRight: 1, Home: -cards.length, End: cards.length };
-  track.addEventListener('keydown', (event) => {
-    const change = keys[event.key];
-    if (!change) return;
-    event.preventDefault();
-    move(change);
-  });
-  if (progress) {
-    choiceGroup.addEventListener('keydown', (event) => {
-      const change = keys[event.key];
-      const index = Number(event.target.dataset.carouselIndex);
-      if (!change || !Number.isInteger(index)) return;
-      event.preventDefault();
-      const target = Math.min(choices.length - 1, Math.max(0, index + change));
-      choices[target].focus({ preventScroll: true });
-      move(target - position().first);
-    });
-  }
-}
-
-for (const carousel of document.querySelectorAll('[data-carousel]')) setupCarousel(carousel);
 
 // "Our Craft Beer": two tabs swap the can, title and details together; without JS both panels simply stack.
 function setupBeers(section) {
@@ -206,90 +100,112 @@ function setupBeers(section) {
 
 for (const section of document.querySelectorAll('[data-beers]')) setupBeers(section);
 
-// "A closer look at hops": the numbered hotspots on the plate, the numbered row and the arrows all pick one part.
-// Nothing advances by itself. Without JS every note simply stays visible under the plate.
-function setupHops(section) {
-  const nav = section.querySelector('[data-hop-nav]');
-  if (!nav) return;
-  const row = nav.querySelector('[data-hop-numbers]');
-  const tabs = [...nav.querySelectorAll('[data-hop-tab]')];
-  const steps = [...nav.querySelectorAll('[data-hop-step]')];
-  const notes = [...section.querySelectorAll('[data-hop-note]')];
-  const parts = [...section.querySelectorAll('[data-part]')];
-  const spots = [...section.querySelectorAll('[data-hop-spot]')];
-  const plate = section.querySelector('.hop-plate');
+// The header is transparent over the hero and turns solid once the hero has scrolled away; the hero pauses off-screen.
+const hero = document.querySelector('.hero');
+if (hero && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => hero.classList.toggle('is-paused', !entry.isIntersecting)).observe(hero);
+  new IntersectionObserver(([entry]) => header.classList.toggle('is-solid', !entry.isIntersecting), { rootMargin: '-90px 0px 0px 0px' }).observe(hero);
+} else {
+  header.classList.add('is-solid');
+}
+
+// Hero slider: one beer per screen. The next beer's colour drips down over the current one while its can slides in.
+// Arrows, a swipe or a timer change the beer; using the arrows or swiping switches the timer off for good.
+function setupHero(section) {
+  const cans = [...section.querySelectorAll('[data-hero-can]')];
+  const sheets = [...section.querySelectorAll('[data-slide-liquid]')];
+  const controls = section.querySelector('.hero-controls');
+  const details = section.querySelector('[data-hero-details]');
+  if (cans.length < 2 || sheets.length !== cans.length || !controls || !details) return;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
+  let busy = true;
+  let autoplay = !reduceMotion.matches;
+  let held = false;
 
-  function select(index, focus = false) {
-    current = Math.min(tabs.length - 1, Math.max(0, index));
-    const id = String(current + 1);
-    tabs.forEach((tab, i) => {
-      tab.setAttribute('aria-selected', String(i === current));
-      tab.tabIndex = i === current ? 0 : -1;
-    });
-    if (focus) tabs[current].focus();
-    if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tabs[current].offsetLeft - (row.clientWidth - tabs[current].offsetWidth) / 2, behavior: 'smooth' });
-    for (const part of parts) part.classList.toggle('is-active', part.dataset.part === id);
-    for (const spot of spots) spot.classList.toggle('is-active', spot.dataset.hopSpot === id);
-    notes.forEach((note, i) => note.classList.toggle('is-active', i === current));
-    for (const step of steps) step.setAttribute('aria-disabled', String(current + Number(step.dataset.hopStep) < 0 || current + Number(step.dataset.hopStep) >= tabs.length));
+  const liquids = (index) => [...sheets[index].querySelectorAll('.liquid')];
+  // Apply a change with no transition, e.g. to park a beer on its entry side before it glides in.
+  function silently(elements, change) {
+    for (const element of elements) element.classList.add('no-anim');
+    change();
+    void section.offsetWidth;
+    for (const element of elements) element.classList.remove('no-anim');
   }
 
-  row.setAttribute('role', 'tablist');
-  tabs.forEach((tab, i) => {
-    tab.setAttribute('role', 'tab');
-    tab.id = `hop-tab-${i + 1}`;
-    tab.setAttribute('aria-controls', `hop-note-${i + 1}`);
-    tab.addEventListener('click', () => select(i));
-  });
-  notes.forEach((note, i) => {
-    note.setAttribute('role', 'tabpanel');
-    note.setAttribute('aria-labelledby', `hop-tab-${i + 1}`);
-  });
-  row.addEventListener('keydown', (event) => {
-    const step = { ArrowLeft: -1, ArrowRight: 1, Home: -tabs.length, End: tabs.length }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    select(current + step, true);
-  });
-  for (const step of steps) step.addEventListener('click', () => select(current + Number(step.dataset.hopStep)));
-  for (const spot of spots) spot.addEventListener('click', () => select(Number(spot.dataset.hopSpot) - 1));
+  function show(to, step) {
+    if (busy || to === current) return;
+    busy = true;
+    const from = current;
+    current = to;
+    silently([cans[to], ...liquids(to)], () => {
+      cans[to].dataset.side = step > 0 ? 'after' : 'before';
+      for (const liquid of liquids(to)) liquid.classList.remove('is-in');
+    });
+    sheets[from].classList.remove('is-top');
+    sheets[to].classList.add('is-top');
+    cans[to].dataset.side = 'active';
+    cans[from].dataset.side = step > 0 ? 'before' : 'after';
+    for (const liquid of liquids(to)) liquid.classList.add('is-in');
+    cans.forEach((can, index) => {
+      can.setAttribute('aria-hidden', String(index !== to));
+      can.tabIndex = index === to ? 0 : -1;
+    });
+    details.setAttribute('href', cans[to].getAttribute('href'));
+    setTimeout(() => {
+      silently(liquids(from), () => {
+        for (const liquid of liquids(from)) liquid.classList.remove('is-in');
+      });
+      busy = false;
+    }, reduceMotion.matches ? 0 : 1500);
+  }
 
-  // A horizontal swipe over the plate or the text moves to the neighbouring part.
+  const move = (step) => show((current + step + cans.length) % cans.length, step);
+
+  controls.hidden = false;
+  for (const button of controls.querySelectorAll('[data-hero-step]')) {
+    button.addEventListener('click', () => {
+      autoplay = false;
+      move(Number(button.dataset.heroStep));
+    });
+  }
+
+  // A horizontal swipe over the beers moves to the neighbouring one.
+  const stage = section.querySelector('.hero-cans');
   let start = null;
-  for (const area of [section.querySelector('.hop-figure'), section.querySelector('.hop-notes')]) {
-    area.addEventListener('pointerdown', (event) => {
-      start = event.pointerType === 'touch' ? { x: event.clientX, y: event.clientY } : null;
-    });
-    area.addEventListener('pointerup', (event) => {
-      if (!start) return;
-      const dx = event.clientX - start.x;
-      const dy = event.clientY - start.y;
-      start = null;
-      if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) select(current + (dx < 0 ? 1 : -1));
-    });
-    area.addEventListener('pointercancel', () => { start = null; });
-  }
-
-  plate.classList.add('has-active');
-  select(0);
-  nav.hidden = false;
-}
-
-for (const section of document.querySelectorAll('[data-hops]')) setupHops(section);
-
-if ('IntersectionObserver' in window) {
-  const brewingObserver = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      entry.target.classList.toggle('brew-in-view', entry.isIntersecting);
-      if (entry.isIntersecting) entry.target.classList.add('brew-entered');
+  stage.addEventListener('pointerdown', (event) => {
+    start = event.pointerType === 'touch' ? { x: event.clientX, y: event.clientY } : null;
+  });
+  stage.addEventListener('pointerup', (event) => {
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      autoplay = false;
+      move(dx < 0 ? 1 : -1);
     }
-  }, { threshold: 0.12 });
-  for (const journey of document.querySelectorAll('[data-brew-journey]')) {
-    journey.classList.add('brew-motion');
-    brewingObserver.observe(journey);
+  });
+  stage.addEventListener('pointercancel', () => { start = null; });
+
+  // The timer waits while the pointer rests on the beers or controls, while anything in the hero has focus, off-screen and in hidden tabs.
+  for (const area of [stage, controls]) {
+    area.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') held = true; });
+    area.addEventListener('pointerleave', () => { held = false; });
   }
+  section.addEventListener('focusin', () => { held = true; });
+  section.addEventListener('focusout', () => { held = false; });
+  reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) autoplay = false; });
+  setInterval(() => {
+    if (autoplay && !held && !busy && !document.hidden && !section.classList.contains('is-paused')) move(1);
+  }, 6500);
+
+  setTimeout(() => {
+    section.classList.remove('is-intro');
+    busy = false;
+  }, reduceMotion.matches ? 0 : 2100);
 }
+
+if (hero) setupHero(hero);
 
 const form = document.querySelector('.contact-form');
 const topic = form.elements.topic;
