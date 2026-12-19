@@ -23,10 +23,6 @@
   --glide: cubic-bezier(.2, .8, .2, 1);
   /* Width of the white strip on the left of the hero and of every section below it. */
   --strip: clamp(68px, 5.6vw, 92px);
-  /* The hop pattern (white, strokes cut out) is laid faintly over the hero only; a smaller tile on phones. */
-  --pattern: url(/images/hop-pattern-1000.webp);
-  --pattern-size: 1000px auto;
-  --pattern-alpha: .16;
 }
 /* The whole page follows the selected beer: site.js sets data-theme on <html> (lime or gold). --theme colours the sections below the hero,
    --theme-deep is the darker accent for text and icons on light cards. */
@@ -106,7 +102,6 @@ html:not(.js) .site-header { position: absolute; }
    "foam" sheet and then the next colour drip down over the current one (hero-liquid.mjs, site.js) while the next can glides in. */
 .hero { --stage-w: calc(100vw - var(--strip)); --edge-h: calc(var(--stage-w) * .15 + 12px); --drop: cubic-bezier(.55, .05, .25, 1); position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(420px, 100vh, 900px); min-height: clamp(420px, 100svh, 900px); overflow: hidden; background: var(--foam); color: #000; }
 .hero-stage { position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--strip); right: 0; overflow: hidden; pointer-events: none; }
-.hero-stage::after { position: absolute; inset: 0; z-index: 4; background: var(--pattern) 0 0 / var(--pattern-size) repeat; opacity: var(--pattern-alpha); content: ''; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 180px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 180px), transparent); }
 .slide-liquids { position: absolute; inset: 0; z-index: 1; }
 .slide-liquids.is-top { z-index: 2; }
 .slide-liquids[data-theme="lime"] { --slide: var(--green); }
@@ -188,12 +183,14 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 /* The page colour waits for the hero's colour to finish dripping down (about 1.3s), so the hero's bottom edge and the page never differ. */
 /* Below the hero, a white strip runs down the left edge of every section (the hero's strip continues); the sections stay coloured. */
 .rail { position: relative; padding-left: var(--strip); background: var(--theme); transition: background-color .4s ease 1s; }
-/* The sections are transparent over the rail's theme colour; the hero's pattern fades out at its bottom edge, so the hero runs into the flat colour with no line. */
+/* The sections are transparent over the rail's theme colour. Hero and beers share that colour, so a black band closes the hero and a black
+   notch points down from it into the beers section. */
 .rail > section { position: relative; }
 .rail::before { position: absolute; top: 0; bottom: 0; left: 0; width: var(--strip); background: #fff; content: ''; }
 /* "Our Craft Beer": the section colour follows the selected can (green for Easy Breezy, orange for Made to Share). Its top blends in
    from the colour the hero is showing. */
-.beers-section { padding-block: clamp(110px, 12vw, 170px) clamp(90px, 10vw, 150px); color: var(--ink); }
+.beers-section { padding-block: clamp(110px, 12vw, 170px) clamp(90px, 10vw, 150px); border-top: clamp(10px, 1.2vw, 16px) solid #000; color: var(--ink); }
+.beers-section::before { position: absolute; top: 0; left: 50%; width: 0; height: 0; border-inline: clamp(24px, 3vw, 40px) solid transparent; border-top: clamp(20px, 2.6vw, 34px) solid #000; transform: translateX(-50%); content: ''; pointer-events: none; }
 .beers-title { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.01em; }
 .section-heading { display: grid; justify-items: start; gap: 18px; margin-bottom: clamp(26px, 3.2vw, 40px); }
 .section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(3rem, 5.35vw, 5.35rem); line-height: .99; letter-spacing: -.029em; }
@@ -376,7 +373,6 @@ html:not(.js) .beer-stage { gap: 24px; }
   .hero-step { width: 48px; height: 48px; }
   .beers-section { padding-block: 84px 72px; }
   /* Phones get the smaller mirrored tile. */
-  :root { --pattern: url(/images/hop-pattern-640.webp); --pattern-size: 560px auto; }
   .beers-title { font-size: 2rem; }
   .beer-tabs { position: static; width: auto; flex-direction: row; justify-content: flex-start; gap: 18px; margin-top: 4px; transform: none; }
   .beer-tab { width: auto; padding: 8px 8px 10px; }
