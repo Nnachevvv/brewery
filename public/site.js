@@ -134,9 +134,6 @@ function setupHero(section) {
   const steps = [...section.querySelectorAll('[data-hero-step]')];
   const details = section.querySelector('[data-hero-details]');
   if (cans.length < 2 || sheets.length !== cans.length || steps.length !== 2 || !details) return;
-  // The section below fades in from the colour the hero is showing.
-  const setTheme = (index) => { document.documentElement.dataset.heroTheme = sheets[index].dataset.theme; };
-  setTheme(0);
   // Picking a beer further down the page brings the hero to the same beer, so the two colours blend.
   let want = document.documentElement.dataset.beerPick;
   const indexOf = (id) => cans.findIndex((can) => can.getAttribute('href') === `#beer-${id}`);
@@ -183,7 +180,6 @@ function setupHero(section) {
       can.tabIndex = index === to ? 0 : -1;
     });
     details.setAttribute('href', cans[to].getAttribute('href'));
-    setTheme(to);
     // The beer section below shows the same beer as the hero, so scrolling down never starts on the other colour.
     if (!syncing) {
       want = cans[to].getAttribute('href').slice(6);

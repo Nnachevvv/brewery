@@ -23,13 +23,11 @@
   --glide: cubic-bezier(.2, .8, .2, 1);
   /* Width of the white strip on the left of the hero and of every section below it. */
   --strip: clamp(68px, 5.6vw, 92px);
-  --hero-now: var(--green);
   /* One hop pattern (white, strokes cut out) laid faintly over the theme colour of the whole page; a smaller tile on phones. */
-  --pattern: url(/images/hop-pattern-wide.webp);
+  --pattern: url(/images/hop-pattern-1000.webp);
   --pattern-size: 1000px auto;
   --pattern-alpha: .16;
 }
-:root[data-hero-theme="gold"] { --hero-now: var(--orange); }
 /* The whole page follows the selected beer: site.js sets data-theme on <html> (lime or gold). --theme colours the sections below the hero,
    --theme-deep is the darker accent for text and icons on light cards. */
 :root { --theme: var(--green); --theme-deep: var(--green-deep); }
@@ -108,7 +106,7 @@ html:not(.js) .site-header { position: absolute; }
    "foam" sheet and then the next colour drip down over the current one (hero-liquid.mjs, site.js) while the next can glides in. */
 .hero { --stage-w: calc(100vw - var(--strip)); --edge-h: calc(var(--stage-w) * .15 + 12px); --drop: cubic-bezier(.55, .05, .25, 1); position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(420px, 100vh, 900px); min-height: clamp(420px, 100svh, 900px); overflow: hidden; background: var(--foam); color: #000; }
 .hero-stage { position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--strip); right: 0; overflow: hidden; pointer-events: none; }
-.hero-stage::after { position: absolute; inset: 0; z-index: 4; background: var(--pattern) 0 0 / var(--pattern-size) repeat; opacity: var(--pattern-alpha); content: ''; }
+.hero-stage::after { position: absolute; inset: 0; z-index: 4; background: var(--pattern) 0 100% / var(--pattern-size) repeat; opacity: var(--pattern-alpha); content: ''; }
 .slide-liquids { position: absolute; inset: 0; z-index: 1; }
 .slide-liquids.is-top { z-index: 2; }
 .slide-liquids[data-theme="lime"] { --slide: var(--green); }
@@ -187,16 +185,17 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .text-link::before { position: absolute; content: ''; inset: -10px -4px; }
 
 .section { padding-block: clamp(70px, 8vw, 116px); }
+/* The page colour waits for the hero's colour to finish dripping down (about 1.3s), so the hero's bottom edge and the page never differ. */
 /* Below the hero, a white strip runs down the left edge of every section (the hero's strip continues); the sections stay coloured. */
-.rail { position: relative; padding-left: var(--strip); background: var(--theme); transition: background-color .9s ease; }
-/* The pattern lies behind the sections (which are transparent), so text is never covered by it. */
+.rail { position: relative; padding-left: var(--strip); background: var(--theme); transition: background-color .4s ease 1s; }
+/* The pattern lies behind the sections (which are transparent), so text is never covered by it. The hero's pattern is anchored to its bottom and this one to its top;
+   the tiles are mirrored top to bottom, so the pattern runs on unbroken across the seam whatever the hero's height. */
 .rail::after { position: absolute; z-index: 0; top: 0; bottom: 0; left: var(--strip); right: 0; background: var(--pattern) 0 0 / var(--pattern-size) repeat; opacity: var(--pattern-alpha); content: ''; pointer-events: none; }
 .rail > section { position: relative; z-index: 1; }
 .rail::before { position: absolute; top: 0; bottom: 0; left: 0; width: var(--strip); background: #fff; content: ''; }
 /* "Our Craft Beer": the section colour follows the selected can (green for Easy Breezy, orange for Made to Share). Its top blends in
    from the colour the hero is showing. */
 .beers-section { padding-block: clamp(110px, 12vw, 170px) clamp(90px, 10vw, 150px); color: var(--ink); }
-.beers-section::before { position: absolute; top: 0; left: 0; right: 0; height: clamp(70px, 10vw, 150px); background: linear-gradient(to bottom, var(--hero-now), transparent); content: ''; pointer-events: none; }
 .beers-title { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.01em; }
 .section-heading { display: grid; justify-items: start; gap: 18px; margin-bottom: clamp(26px, 3.2vw, 40px); }
 .section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(3rem, 5.35vw, 5.35rem); line-height: .99; letter-spacing: -.029em; }
@@ -379,7 +378,7 @@ html:not(.js) .beer-stage { gap: 24px; }
   .hero-step { width: 48px; height: 48px; }
   .beers-section { padding-block: 84px 72px; }
   /* Phones get the smaller mirrored tile. */
-  :root { --pattern: url(/images/hop-pattern-tile.webp); --pattern-size: 560px auto; }
+  :root { --pattern: url(/images/hop-pattern-640.webp); --pattern-size: 560px auto; }
   .beers-title { font-size: 2rem; }
   .beer-tabs { position: static; width: auto; flex-direction: row; justify-content: flex-start; gap: 18px; margin-top: 4px; transform: none; }
   .beer-tab { width: auto; padding: 8px 8px 10px; }
