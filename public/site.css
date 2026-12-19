@@ -31,6 +31,9 @@
 /* site.js sets data-theme on <html> (lime or gold) from the selected beer. --theme is the soft accent (selection, hovers on black),
    --theme-deep the darker accent; the section backgrounds do not follow it. */
 :root { --theme: var(--mint); --theme-deep: var(--green-deep); }
+/* The hero's own colours: deep pine with cream text for Easy Breezy, light apricot with espresso text for Made to Share. */
+:root { --hero-fg: var(--cream); --hero-bg: var(--pine); --hero-invert: 1; }
+:root[data-theme="gold"] { --hero-fg: var(--ink); --hero-bg: var(--apricot); --hero-invert: 0; }
 :root[data-theme="gold"] { --theme: var(--apricot); --theme-deep: var(--orange-deep); }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -50,7 +53,7 @@ figure, p, h1, h2, h3, dl, dd { margin: 0; }
 .skip-link:focus { transform: none; }
 :root { --header-h: 82px; }
 /* Header: transparent over the hero with plain text links, solid black once the hero has scrolled away. */
-.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: transparent; color: var(--ink); transition: background-color .3s ease, color .3s ease; }
+.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: transparent; color: var(--hero-fg); transition: background-color .3s ease, color .3s ease; }
 html:not(.js) .site-header { position: absolute; }
 .site-header.is-solid { background: var(--ink); color: #fff; }
 .header-inner { min-height: var(--header-h); display: flex; align-items: center; gap: 24px; padding-inline: var(--edge); }
@@ -104,11 +107,11 @@ html:not(.js) .site-header { position: absolute; }
 
 /* Hero: one beer per screen on a flat colour sampled from its can label (green #afb63b, orange #e89d22). To change beer, a cream
    "foam" sheet and then the next colour drip down over the current one (hero-liquid.mjs, site.js) while the next can glides in. */
-.hero { --stage-w: calc(100vw - var(--strip)); --edge-h: calc(var(--stage-w) * .15 + 12px); --drop: cubic-bezier(.55, .05, .25, 1); position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(420px, 100vh, 900px); min-height: clamp(420px, 100svh, 900px); overflow: hidden; background: var(--foam); color: var(--ink); }
+.hero { --stage-w: calc(100vw - var(--strip)); --edge-h: calc(var(--stage-w) * .15 + 12px); --drop: cubic-bezier(.55, .05, .25, 1); position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(420px, 100vh, 900px); min-height: clamp(420px, 100svh, 900px); overflow: hidden; background: var(--foam); color: var(--hero-fg); transition: color .4s ease .5s; }
 .hero-stage { position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--strip); right: 0; overflow: hidden; pointer-events: none; }
 .slide-liquids { position: absolute; inset: 0; z-index: 1; }
 .slide-liquids.is-top { z-index: 2; }
-.slide-liquids[data-theme="lime"] { --slide: var(--mint); }
+.slide-liquids[data-theme="lime"] { --slide: var(--pine); }
 .slide-liquids[data-theme="gold"] { --slide: var(--apricot); }
 .liquid { position: absolute; inset: 0; z-index: 1; transform: translate3d(0, calc(-100% - var(--edge-h)), 0); transition: transform 1.1s var(--drop); }
 .liquid-color { z-index: 2; transition-duration: 1.2s; transition-delay: .14s; }
@@ -118,7 +121,7 @@ html:not(.js) .site-header { position: absolute; }
 .liquid-foam .liquid-body { background: var(--foam); }
 .liquid-foam .liquid-edge { fill: var(--foam); }
 .no-anim { transition: none !important; }
-.hero-strip { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: var(--strip); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-block: clamp(20px, 2.6vw, 36px) clamp(14px, 2vw, 28px); background: #fff; }
+.hero-strip { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: var(--strip); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-block: clamp(20px, 2.6vw, 36px) clamp(14px, 2vw, 28px); background: #fff; color: var(--ink); }
 .hero-mark { width: auto; height: clamp(104px, 8.2vw, 128px); }
 .hero-social { flex-direction: column; gap: 2px; }
 /* The copy box spans the whole hero, so it lets clicks through to the cans and arrows underneath; only its link takes them. */
@@ -127,8 +130,8 @@ html:not(.js) .site-header { position: absolute; }
 .hero-title .line { display: block; overflow: hidden; padding-block: .05em; margin-block: -.05em; }
 .hero-title .line > span { display: block; }
 /* No underline: the ring is the affordance, and a rule under it made the ring look off the text's line. The small left margin cancels the headline letters' side bearing. */
-.text-link.hero-link { margin: clamp(18px, 2.6vw, 40px) 0 0 .22vw; padding-block: 0; border-bottom: 0; color: var(--ink); pointer-events: auto; }
-.text-link.hero-link:hover { color: var(--ink); }
+.text-link.hero-link { margin: clamp(18px, 2.6vw, 40px) 0 0 .22vw; padding-block: 0; border-bottom: 0; color: var(--hero-fg); pointer-events: auto; }
+.text-link.hero-link:hover { color: var(--hero-fg); }
 /* The arrows flank the can they control: previous on its left, next on its right. */
 .hero-cans { position: absolute; z-index: 1; top: 0; bottom: 0; left: var(--strip); right: 0; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 40px); padding: var(--header-h) 0 clamp(20px, 3vw, 44px) 34%; touch-action: pan-y; }
 .hero-can-stage { display: grid; place-items: center; }
@@ -171,10 +174,10 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .text-link:hover .arrow-chip::before, .text-link:focus-visible .arrow-chip::before { opacity: .15; }
 .text-link:active .arrow-chip { transform: scale(.92); }
 .arrow-chip { transition: transform .2s var(--glide); }
-.arrow-btn { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .25s var(--glide); }
+.arrow-btn { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; color: var(--hero-fg); cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .25s var(--glide); }
 .arrow-btn .arrow { scale: 1.2; }
-.arrow-btn:hover, .arrow-btn:focus-visible { background: var(--ink); color: #fff; }
-.arrow-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.arrow-btn:hover, .arrow-btn:focus-visible { background: var(--hero-fg); color: var(--hero-bg); }
+.arrow-btn:focus-visible { outline: 3px solid var(--hero-fg); outline-offset: 4px; }
 .arrow-btn:active { transform: scale(.9); }
 .arrow-btn:active .arrow { transform: translateX(7px); }
 .text-link { display: inline-flex; align-items: center; gap: 12px; width: fit-content; padding-block: 2px; border-bottom: 1px solid currentColor; font-size: .86rem; font-weight: 800; transition: color .18s; }
@@ -246,7 +249,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .js .beer-panel.is-active .beer-copy > :nth-child(5) { transition-delay: .4s; }
 
 /* Gift Box: the heading with the logo beside it, the copy under them, and two photos shown side by side (stacked on phones). */
-.gift-section { position: relative; background-color: var(--cream); background-image: repeating-linear-gradient(0deg, #7a4a2009 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, #7a4a2007 0 1px, transparent 1px 5px), radial-gradient(circle at 18% 28%, #ffffff66, transparent 42%), radial-gradient(circle at 82% 72%, #b8864a18, transparent 46%); }
+.gift-section { position: relative; background-color: var(--cream); background-image: radial-gradient(circle at 18% 28%, #ffffff66, transparent 42%), radial-gradient(circle at 82% 72%, #b8864a18, transparent 46%); }
 .gift-section::before { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: #21130f1f; content: ''; }
 /* The logo with a bow on top stands in the white strip, like the beer stickers do. On phones the strip is gone, so it sits beside the heading instead. */
 .gift-mark { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: grid; place-items: center; transform: translateY(-50%); }
@@ -372,7 +375,8 @@ html:not(.js) .beer-stage { gap: 24px; }
   :root { --strip: 0px; }
   .hero { --stage-w: 100vw; --edge-h: calc(100vw * .3 + 12px); min-height: 0; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "mark title" "cans cans" "foot foot"; column-gap: 14px; align-items: start; padding: 12px var(--edge) 14px; }
   .liquid-edge { left: -50%; width: 200%; }
-  .hero-strip { display: contents; }
+  .hero-strip { display: contents; color: var(--hero-fg); }
+  .hero-mark { filter: invert(var(--hero-invert)); transition: filter .4s ease .5s; }
   .hero-mark { grid-area: mark; height: clamp(92px, 25vw, 112px); }
   .hero-copy { display: contents; }
   .hero-title { grid-area: title; margin-top: calc(var(--header-h) - 12px); max-width: none; font-size: clamp(2.7rem, 13.6vw, 5.2rem); font-size: clamp(2.2rem, min(13.6vw, 19svh), 5.2rem); }
