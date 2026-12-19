@@ -101,7 +101,6 @@ export const copy = {
     giftContents: 'Всяка кутия съдържа селекция крафт бира, брандирани чаши и брандирана отварачка за бира.',
     giftChoose: 'Изберете своя gift box.',
     askBeer: 'Попитай за наличности',
-    findLabel: 'Наличности и събития',
     findTitle: 'Brave Hops ЛОКАЦИИ',
     findText: 'Потвърдени локации и дати ще публикуваме тук. Междувременно се свържи с нас или провери последните ни публикации.',
     places: [
@@ -156,7 +155,6 @@ export const copy = {
     giftContents: 'Each box contains a selection of craft beer, branded glasses and a branded beer opener.',
     giftChoose: 'Choose your gift box.',
     askBeer: 'Ask about availability',
-    findLabel: 'Availability and events',
     findTitle: 'Brave Hops Locations',
     findText: 'We’ll share confirmed venues and dates here. In the meantime, get in touch or check our latest posts.',
     places: [

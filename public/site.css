@@ -260,17 +260,17 @@ html:not(.js) .beer-stage { gap: 24px; }
 /* Gift Box: the heading with the logo beside it, the copy under them, and two photos shown side by side (stacked on phones). */
 .gift-section { position: relative; background-color: var(--gift); background-image: radial-gradient(circle at 18% 28%, #ffffff55, transparent 42%), radial-gradient(circle at 82% 72%, #b8864a18, transparent 46%); }
 /* The logo with a bow on top stands in the white strip, like the beer stickers do. On phones the strip is gone, so it sits beside the heading instead. */
-.gift-mark { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: grid; place-items: center; transform: translateY(-50%); }
-.gift-mark .gift-ribbon { width: calc(var(--strip) - 30px); }
-.gift-ribbon { position: relative; display: block; }
-.gift-ribbon img { width: 100%; height: auto; }
-.gift-ribbon svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.gift-badge { display: none; }
+.gift-mark, .find-mark { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: grid; place-items: center; transform: translateY(-50%); }
+.gift-mark .mark-logo, .find-mark .mark-logo { width: calc(var(--strip) - 30px); }
+.mark-logo { position: relative; display: block; }
+.mark-logo img { width: 100%; height: auto; }
+.mark-logo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gift-badge, .find-badge { display: none; }
 .gift-layout { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(28px, 4vw, 52px); }
 .gift-copy { display: grid; justify-items: center; gap: 14px; text-align: center; }
 .gift-head { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 22px); margin-bottom: clamp(6px, 1vw, 12px); }
 .gift-copy h2 { font-size: clamp(2rem, 3.3vw, 3.3rem); line-height: .9; letter-spacing: -.02em; white-space: nowrap; }
-.gift-badge .gift-ribbon { width: 42px; }
+.gift-badge .mark-logo, .find-badge .mark-logo { width: 42px; }
 .gift-copy p { max-width: 52ch; color: var(--ink); font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.65; }
 .gift-copy .gift-lead { padding-top: clamp(14px, 2vw, 22px); border-top: 3px solid var(--ink); }
 .gift-copy .gift-choose { margin-top: 4px; color: var(--ink); font-weight: 800; }
@@ -285,7 +285,10 @@ html:not(.js) .beer-stage { gap: 24px; }
 .find-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(16px, 2.5vw, 28px); }
 .places-grid { display: grid; grid-auto-rows: 1fr; gap: clamp(16px, 2.5vw, 28px); }
 .find-section { background: var(--pine); color: var(--cream); }
-.find-section .eyebrow { color: var(--amber); }
+.find-head { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 22px); }
+.find-mark { color: #000; }
+.find-badge { color: var(--cream); }
+.find-badge img { filter: invert(1); }
 .place { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 38px) 0 clamp(8px, 1.4vw, 16px); border-top: 2px solid #fff3da59; color: var(--cream); }
 .place h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.16; }
 .place p { margin-block: 10px 17px; color: #e6d5bf; font-size: .93rem; }
@@ -389,8 +392,8 @@ html:not(.js) .beer-stage { gap: 24px; }
   .beer-facts { grid-column: 1 / -1; margin: 16px 0 18px; }
   .beer-copy .button { grid-column: 1 / -1; justify-self: start; }
   .gift-copy { gap: 12px; }
-  .gift-mark { display: none; }
-  .gift-badge { display: block; flex: none; margin-top: 18px; }
+  .gift-mark, .find-mark { display: none; }
+  .gift-badge, .find-badge { display: block; flex: none; margin-top: 18px; }
 }
 
 @media (max-width: 700px) {
