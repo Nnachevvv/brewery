@@ -1,4 +1,4 @@
-import { beerFacts, beers, copy, giftBoxes, identity, sectionIds, subjectKeys } from './content.mjs';
+import { beerFacts, beers, copy, giftBoxes, identity, sectionIds } from './content.mjs';
 import { heroLiquid } from './hero-liquid.mjs';
 import { socialIcon } from './social-icons.mjs';
 
@@ -54,7 +54,7 @@ function beerStage(lang, t) {
               <h3 lang="en"><span class="beer-style">${escapeHtml(localize(beer.name, lang))}</span> <span class="beer-name">${lines.map((line) => `<span>${escapeHtml(line)}</span>`).join(' ')}</span></h3>
               <p class="beer-description">${escapeHtml(localize(beer.description, lang))}</p>
               <ul class="beer-facts">${abv ? `<li class="beer-abv"><strong>${escapeHtml(abv)}</strong> <span lang="en">Alc. by vol</span></li>` : ''}${beerFacts.map((fact) => `<li lang="en">${escapeHtml(fact)}</li>`).join('')}</ul>
-              <a class="button button-dark" href="#contact" data-topic="beer">${t.askBeer} ${arrow()}</a>
+              <a class="button button-dark" href="#contact">${t.askBeer} ${arrow()}</a>
             </div>
           </article>`;
   }).join('');
@@ -93,46 +93,7 @@ function giftSection(lang, t) {
     </section>`;
 }
 
-function contactForm(lang, t, deliveryReady, token, feedback) {
-  const values = feedback?.values ?? {};
-  const v = (key) => escapeHtml(values[key] ?? '');
-  const options = subjectKeys.map((key, index) => (
-    `<option value="${key}"${values.topic === key ? ' selected' : ''}>${t.subjects[index]}</option>`
-  )).join('');
-
-  return `
-    <form class="contact-form" method="post" action="/api/contact#contact" data-labels="${escapeHtml(JSON.stringify(t.statuses))}">
-      <input type="hidden" name="lang" value="${lang}">
-      <input type="hidden" name="token" value="${escapeHtml(token)}">
-      <div class="form-trap" aria-hidden="true">
-        <label for="website">${t.trap}</label><input id="website" name="website" tabindex="-1" autocomplete="off">
-      </div>
-      <div class="form-row">
-        <label for="name">${t.fields[0]} <span aria-hidden="true">*</span>
-          <input id="name" name="name" placeholder="${t.fieldHints[0]}" maxlength="100" autocomplete="name" value="${v('name')}" required>
-        </label>
-        <label for="email">${t.fields[1]} <span aria-hidden="true">*</span>
-          <input id="email" name="email" type="email" placeholder="${t.fieldHints[1]}" maxlength="254" autocomplete="email" value="${v('email')}" required>
-        </label>
-      </div>
-      <label for="topic">${t.fields[2]} <span aria-hidden="true">*</span>
-        <select id="topic" name="topic" required>
-          <option value="" disabled${values.topic ? '' : ' selected'}>${t.fieldHints[2]}</option>${options}
-        </select>
-      </label>
-      <label for="message">${t.fields[3]} <span aria-hidden="true">*</span>
-        <textarea id="message" name="message" minlength="10" maxlength="4000" rows="4" placeholder="${t.fieldHints[3]}" required>${v('message')}</textarea>
-      </label>
-      <div class="form-submit">
-        <button class="button button-dark" type="submit">${t.submit} ${arrow('right')}</button>
-        <p>${t.formNote}</p>
-      </div>
-      <p class="form-status" role="status" aria-live="polite" tabindex="-1" data-status="${feedback?.code ?? ''}">${feedback ? t.statuses[feedback.code] : ''}</p>
-      ${deliveryReady ? '' : `<p class="delivery-note">${t.deliveryPending}</p>`}
-    </form>`;
-}
-
-export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
+export function renderPage({ lang, origin }) {
   const t = copy[lang];
   const home = lang === 'bg' ? '/' : '/en/';
   const alternate = lang === 'bg' ? '/en/' : '/';
@@ -172,9 +133,9 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=91">
+  <link rel="stylesheet" href="/site.css?v=92">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=18" defer></script>
+  <script src="/site.js?v=19" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>
@@ -237,21 +198,18 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
                 <span class="place-icon ${['pin', 'bag'][index]}" aria-hidden="true"></span>
                 <h3>${title}</h3>
                 <p>${detail}</p>
-                <a class="text-link" href="#contact" data-topic="${index === 0 ? 'venues' : 'shops'}">${action} ${arrowChip('right')}</a>
+                <a class="text-link" href="#contact">${action} ${arrowChip('right')}</a>
               </article>`).join('')}
           </div>
         </div>
       </div>
     </section>
     <section id="contact" class="section contact-section" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div class="contact-copy">
-          ${eyebrow(t.contactLabel)}
-          <h2 id="contact-title">${splitHeading(t.contactTitle)}</h2>
-          <p>${t.contactText}</p>
-          <a class="text-link email-link" href="mailto:${identity.email}">${identity.email} ${arrowChip('diagonal')}</a>
-        </div>
-        ${contactForm(lang, t, deliveryReady, token, feedback)}
+      <div class="container contact-copy">
+        ${eyebrow(t.contactLabel)}
+        <h2 id="contact-title">${splitHeading(t.contactTitle)}</h2>
+        <p>${t.contactText}</p>
+        <a class="text-link email-link" href="mailto:${identity.email}">${identity.email} ${arrowChip('diagonal')}</a>
       </div>
     </section>
     </div>

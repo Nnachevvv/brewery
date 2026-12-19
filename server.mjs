@@ -4,7 +4,7 @@ import { extname, resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { escapeHtml, renderPage } from './page.mjs';
-import { deliveryReady, formToken, receiveContact } from './contact.mjs';
+import { formToken, receiveContact } from './contact.mjs';
 
 const port = Number(process.env.PORT || 3000);
 const host = process.env.HOST || '0.0.0.0';
@@ -52,7 +52,7 @@ function siteOrigin(req) {
 
 function html(res, req, lang, status = 200, feedback) {
   reply(res, status, 'text/html; charset=utf-8', renderPage({
-    lang, origin: siteOrigin(req), deliveryReady, token: formToken(), feedback,
+    lang, origin: siteOrigin(req),
   }), { 'Cache-Control': 'no-store', 'Content-Language': lang });
 }
 
