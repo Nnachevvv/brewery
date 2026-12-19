@@ -20,6 +20,8 @@
   --mint: #cfe8d5;
   --apricot: #fbd5a8;
   --pine: #1f4a3a;
+  --pine-deep: #153629;
+  --gift: #f3dcb0;
   --orange: #e89d22;
   --green-deep: #6a7942;
   --orange-deep: #d4512b;
@@ -195,7 +197,14 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .rail::before { position: absolute; top: 0; bottom: 0; left: 0; width: var(--strip); background: #fff; content: ''; }
 /* "Our Craft Beer": warm cream; only the can disc follows the selected beer. */
 .beers-section { padding-block: clamp(110px, 12vw, 170px) clamp(90px, 10vw, 150px); background: var(--cream); color: var(--ink); }
-.beers-section::before { position: absolute; top: 0; left: 50%; width: 0; height: 0; border-inline: clamp(24px, 3vw, 40px) solid transparent; border-top: clamp(20px, 2.6vw, 34px) solid var(--hero-bg); transform: translateX(-50%); transition: border-top-color .4s ease 1s; content: ''; pointer-events: none; }
+/* Every section opens with a straight edge and a small notch hanging down in the colour of the section above it (--notch). */
+.beers-section::before, .gift-section::before, .find-section::before, .contact-section::before, .site-footer::before { position: absolute; top: 0; left: 50%; width: 0; height: 0; border-inline: clamp(24px, 3vw, 40px) solid transparent; border-top: clamp(20px, 2.6vw, 34px) solid var(--notch); transform: translateX(-50%); transition: border-top-color .4s ease 1s; content: ''; pointer-events: none; }
+.beers-section { --notch: var(--hero-bg); }
+.gift-section { --notch: var(--cream); }
+.find-section { --notch: var(--gift); }
+.contact-section { --notch: var(--pine); }
+.site-footer { --notch: var(--pine-deep); }
+.site-footer::before { left: calc(50% + var(--strip) / 2); }
 .beers-title { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.01em; }
 .section-heading { display: grid; justify-items: start; gap: 18px; margin-bottom: clamp(26px, 3.2vw, 40px); }
 .section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(3rem, 5.35vw, 5.35rem); line-height: .99; letter-spacing: -.029em; }
@@ -214,9 +223,10 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .beer-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
 /* All panels share one grid cell, so the stage is as tall as the taller panel and switching never moves the page. */
 .beer-stage { display: grid; margin-top: clamp(24px, 4vw, 56px); }
-.beer-panel { --panel-bg: var(--mint); --panel-deep: var(--green-deep); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(24px, 5vw, 80px); scroll-margin-top: clamp(190px, 18vw, 280px); }
+.beer-panel { --panel-bg: var(--pine); --panel-deep: var(--green-deep); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(24px, 5vw, 80px); scroll-margin-top: clamp(190px, 18vw, 280px); }
 .beer-panel[data-theme="gold"] { --panel-bg: var(--apricot); --panel-deep: var(--orange-deep); }
-html:not(.js) .beer-panel { padding: clamp(24px, 4vw, 48px); background: var(--panel-bg); }
+html:not(.js) .beer-panel { padding: clamp(24px, 4vw, 48px); background: var(--mint); }
+html:not(.js) .beer-panel[data-theme="gold"] { background: var(--apricot); }
 html:not(.js) .beer-stage { gap: 24px; }
 .js .beer-panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .45s ease, visibility 0s linear .45s; }
 .js .beer-panel.is-active { visibility: visible; opacity: 1; transition: opacity .5s ease .12s, visibility 0s; }
@@ -248,8 +258,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .js .beer-panel.is-active .beer-copy > :nth-child(5) { transition-delay: .4s; }
 
 /* Gift Box: the heading with the logo beside it, the copy under them, and two photos shown side by side (stacked on phones). */
-.gift-section { position: relative; background-color: var(--cream); background-image: radial-gradient(circle at 18% 28%, #ffffff66, transparent 42%), radial-gradient(circle at 82% 72%, #b8864a18, transparent 46%); }
-.gift-section::before { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: #21130f1f; content: ''; }
+.gift-section { position: relative; background-color: var(--gift); background-image: radial-gradient(circle at 18% 28%, #ffffff55, transparent 42%), radial-gradient(circle at 82% 72%, #b8864a18, transparent 46%); }
 /* The logo with a bow on top stands in the white strip, like the beer stickers do. On phones the strip is gone, so it sits beside the heading instead. */
 .gift-mark { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: grid; place-items: center; transform: translateY(-50%); }
 .gift-mark .gift-ribbon { width: calc(var(--strip) - 30px); }
@@ -308,7 +317,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .instagram-icon::after { inset: 2px 2px auto auto; width: 2px; height: 2px; background: currentColor; }
 
 .contact-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(26px, 8vw, 120px); }
-.contact-section { background: var(--pine); color: var(--cream); border-top: 1px solid #fff3da33; }
+.contact-section { background: var(--pine-deep); color: var(--cream); }
 .contact-copy .eyebrow { color: var(--amber); }
 .contact-copy p:not(.eyebrow) { margin-top: 21px; max-width: 370px; color: var(--cream); }
 .email-link { margin-top: 18px; color: var(--cream); overflow-wrap: anywhere; }
@@ -329,7 +338,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .form-status { font-weight: 800; font-size: .88rem; color: var(--rust); }
 .form-status:empty { display: none; }
 .form-status[data-status="sent"] { color: #3b602e; }
-.site-footer { padding-block: 18px; background: var(--ink); color: var(--cream); }
+.site-footer { position: relative; padding-block: calc(clamp(20px, 2.6vw, 34px) + 14px) 18px; background: var(--ink); color: var(--cream); }
 .footer-inner, .footer-links { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .footer-brand { display: flex; align-items: center; gap: 14px; }
 .footer-brand .wordmark img { height: 42px; }
