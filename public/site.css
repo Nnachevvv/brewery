@@ -197,10 +197,10 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .beers-title { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.01em; }
 .section-heading { display: grid; justify-items: start; gap: 18px; margin-bottom: clamp(26px, 3.2vw, 40px); }
 .section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(3rem, 5.35vw, 5.35rem); line-height: .99; letter-spacing: -.029em; }
-.section-heading h2 i { color: var(--pine); }
+.section-heading h2 i { color: var(--amber); }
 .contact-copy h2 em { color: var(--amber); }
 /* Lead text sits directly under the title, tied to it by a rule in the theme colour on a white plate, instead of floating in a side column. */
-.section-heading > p { max-width: 60ch; padding-left: 18px; border-left: 3px solid var(--pine); color: var(--pine); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
+.section-heading > p { max-width: 60ch; padding-left: 18px; border-left: 3px solid var(--amber); color: var(--cream); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
 /* The two can stickers stand in the white sidebar as lifted product elements; the selected one is larger with a deeper shadow. */
 .beer-tabs { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: flex; flex-direction: column; align-items: center; gap: 22px; transform: translateY(-50%); }
 .beer-tab { position: relative; display: grid; place-items: center; width: 100%; padding: 8px 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -278,19 +278,20 @@ html:not(.js) .beer-stage { gap: 24px; }
 
 .find-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(16px, 2.5vw, 28px); }
 .places-grid { display: grid; grid-auto-rows: 1fr; gap: clamp(16px, 2.5vw, 28px); }
-.find-section { background: var(--mint); color: var(--pine); }
-.find-section .eyebrow { color: var(--pine); }
-.place { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 38px); border: 1px solid #1f4a3a33; background: var(--paper); color: var(--pine); }
+.find-section { background: var(--pine); color: var(--cream); }
+.find-section .eyebrow { color: var(--amber); }
+.place { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 38px) 0 clamp(8px, 1.4vw, 16px); border-top: 2px solid #fff3da59; color: var(--cream); }
 .place h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.16; }
-.place p { margin-block: 10px 17px; color: #3d5a4d; font-size: .93rem; }
-.place .text-link { margin-top: auto; color: var(--pine); }
-.place-icon { position: relative; display: block; width: 23px; height: 23px; margin: 4px 0 21px 2px; color: var(--pine); }
+.place p { margin-block: 10px 17px; color: #e6d5bf; font-size: .93rem; }
+.place .text-link { margin-top: auto; color: var(--cream); }
+.place .text-link:hover { color: var(--amber); }
+.place-icon { position: relative; display: block; width: 23px; height: 23px; margin: 4px 0 21px 2px; color: var(--amber); }
 .place-icon::before, .place-icon::after { position: absolute; content: ''; }
 .pin { transform: rotate(-45deg); border: 2px solid; border-radius: 50% 50% 50% 3px; }
 .pin::before { inset: 5px; border: 1.5px solid; border-radius: 50%; }
 .bag { height: 19px; margin-top: 8px; border: 2px solid; border-radius: 3px; }
 .bag::before { inset: -7px 4px auto; height: 10px; border: 2px solid; border-bottom: 0; border-radius: 7px 7px 0 0; }
-.social-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(24px, 4vw, 56px); background: var(--pine); color: var(--cream); }
+.social-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(24px, 4vw, 56px) 0 0; border-top: 2px solid #fff3da59; color: var(--cream); }
 .social-card .button-dark { background: var(--cream); color: var(--pine); }
 .social-card .button-dark:hover { background: #fff; }
 .soon-badge { display: inline-flex; align-items: center; gap: 9px; padding: 6px 13px; border-radius: 999px; background: var(--cream); color: var(--pine); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
@@ -305,7 +306,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .instagram-icon::after { inset: 2px 2px auto auto; width: 2px; height: 2px; background: currentColor; }
 
 .contact-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(26px, 8vw, 120px); }
-.contact-section { background: var(--pine); color: var(--cream); }
+.contact-section { background: var(--pine); color: var(--cream); border-top: 1px solid #fff3da33; }
 .contact-copy .eyebrow { color: var(--amber); }
 .contact-copy p:not(.eyebrow) { margin-top: 21px; max-width: 370px; color: var(--cream); }
 .email-link { margin-top: 18px; color: var(--cream); overflow-wrap: anywhere; }
