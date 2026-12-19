@@ -396,7 +396,9 @@ html:not(.js) .beer-stage { gap: 24px; }
   .beer-copy .button { grid-column: 1 / -1; justify-self: start; }
   .gift-copy { gap: 12px; }
   .gift-mark, .find-mark, .contact-mark { display: none; }
+  .gift-copy h2, .contact-head h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .gift-badge, .find-badge, .contact-badge { display: block; flex: none; margin-top: 18px; }
+  .contact-badge .mark-logo { margin-left: 0; }
 }
 
 @media (max-width: 700px) {
