@@ -64,8 +64,10 @@ function beerStage(lang, t) {
         </div>`;
 }
 
-// The logo with an overlay drawn on top of it, above "BRAVE" (a present bow for Gift Box, a map pin for Locations). It stands in the white strip on wide screens and beside the heading on phones.
-const markedLogo = (overlay) => `<span class="mark-logo"><img src="${identity.heroLogo}" width="512" height="1020" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 100 200" focusable="false">${overlay}</svg></span>`;
+// The logo with an overlay drawn on top of it (a present bow for Gift Box, a map pin for Locations, a headset around it for Contact). It stands in the white strip on wide screens and beside the heading on phones.
+// The overlay is drawn in the logo's own 100x200 box; `wide` also shows the area around the logo (viewBox -30 -50 160 300) for marks that wrap it.
+const markedLogo = (overlay, wide = false) => `<span class="mark-logo${wide ? ' mark-wide' : ''}"><img src="${identity.heroLogo}" width="512" height="1020" alt="" loading="lazy" decoding="async"><svg viewBox="${wide ? '-30 -50 160 300' : '0 0 100 200'}" focusable="false">${overlay}</svg></span>`;
+const headsetLogo = markedLogo('<g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M-14 95C-14-60 114-60 114 95"/><path d="M114 140C114 190 90 215 58 215"/><path d="M98-34 106-48M112-22 126-30M116-6 130-8" stroke-width="5"/></g><g fill="currentColor"><rect x="-24" y="70" width="18" height="72" rx="8"/><rect x="106" y="70" width="18" height="72" rx="8"/><ellipse cx="52" cy="215" rx="11" ry="7"/></g>', true);
 const giftRibbonLogo = markedLogo('<g fill="#d4512b" stroke="#000" stroke-width="2.6" stroke-linejoin="round"><path d="M47 4 33 24 46 19 52 4Z"/><path d="M53 4 67 24 54 19 48 4Z"/><path d="M50 0C38-28 6-24 12-6 16 6 40 6 50 0Z"/><path d="M50 0C62-28 94-24 88-6 84 6 60 6 50 0Z"/><rect x="43" y="-7" width="14" height="15" rx="3.5"/></g>');
 const locationPinLogo = markedLogo('<g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"><path d="M50-2C42-14 32-20 32-30A18 18 0 0 1 68-30C68-20 58-14 50-2Z"/><circle cx="50" cy="-30" r="7"/></g>');
 
@@ -135,7 +137,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=94">
+  <link rel="stylesheet" href="/site.css?v=95">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=19" defer></script>
 </head>
@@ -211,8 +213,12 @@ export function renderPage({ lang, origin }) {
       </div>
     </section>
     <section id="contact" class="section contact-section" aria-labelledby="contact-title">
+      <div class="contact-mark" aria-hidden="true">${headsetLogo}</div>
       <div class="container contact-copy">
-        <h2 id="contact-title">${splitHeading(t.contactTitle)}</h2>
+        <div class="contact-head">
+          <h2 id="contact-title">${splitHeading(t.contactTitle)}</h2>
+          <div class="contact-badge" aria-hidden="true">${headsetLogo}</div>
+        </div>
         <p>${t.contactText}</p>
         <a class="text-link email-link" href="mailto:${identity.email}">${identity.email} ${arrowChip('diagonal')}</a>
       </div>
