@@ -262,18 +262,18 @@ html:not(.js) .beer-stage { gap: 24px; }
 /* The logo with a bow on top stands in the white strip, like the beer stickers do. On phones the strip is gone, so it sits beside the heading instead. */
 .gift-mark, .find-mark, .contact-mark { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: grid; place-items: center; transform: translateY(-50%); }
 .gift-mark .mark-logo, .find-mark .mark-logo { width: calc(var(--strip) - 30px); }
-.contact-mark .mark-logo { width: calc((var(--strip) - 14px) / 1.8); }
+.contact-mark .headset-img { width: calc(var(--strip) - 8px); }
 .mark-logo { position: relative; display: block; }
 .mark-logo img { width: 100%; height: auto; }
 .mark-logo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .gift-badge, .find-badge, .contact-badge { display: none; }
-.mark-wide svg { inset: auto; top: -30%; left: -40%; width: 180%; height: 150%; }
+.headset-img { display: block; height: auto; }
 .gift-layout { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(28px, 4vw, 52px); }
 .gift-copy { display: grid; justify-items: center; gap: 14px; text-align: center; }
 .gift-head { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 22px); margin-bottom: clamp(6px, 1vw, 12px); }
 .gift-copy h2 { font-size: clamp(2rem, 3.3vw, 3.3rem); line-height: .9; letter-spacing: -.02em; white-space: nowrap; }
 .gift-badge .mark-logo, .find-badge .mark-logo { width: 42px; }
-.contact-badge .mark-logo { width: 27px; margin-left: 11px; }
+.contact-badge .headset-img { width: 60px; }
 .gift-copy p { max-width: 52ch; color: var(--ink); font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.65; }
 .gift-copy .gift-lead { padding-top: clamp(14px, 2vw, 22px); border-top: 3px solid var(--ink); }
 .gift-copy .gift-choose { margin-top: 4px; color: var(--ink); font-weight: 800; }
@@ -398,7 +398,7 @@ html:not(.js) .beer-stage { gap: 24px; }
   .gift-mark, .find-mark, .contact-mark { display: none; }
   .gift-copy h2, .find-head h2, .contact-head h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .gift-badge, .find-badge, .contact-badge { display: block; flex: none; margin-top: 18px; }
-  .contact-badge .mark-logo { margin-left: 0; }
+  .contact-badge .headset-img { width: 76px; }
 }
 
 @media (max-width: 700px) {
