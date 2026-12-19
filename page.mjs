@@ -133,7 +133,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=92">
+  <link rel="stylesheet" href="/site.css?v=93">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=19" defer></script>
 </head>
@@ -206,7 +206,6 @@ export function renderPage({ lang, origin }) {
     </section>
     <section id="contact" class="section contact-section" aria-labelledby="contact-title">
       <div class="container contact-copy">
-        ${eyebrow(t.contactLabel)}
         <h2 id="contact-title">${splitHeading(t.contactTitle)}</h2>
         <p>${t.contactText}</p>
         <a class="text-link email-link" href="mailto:${identity.email}">${identity.email} ${arrowChip('diagonal')}</a>

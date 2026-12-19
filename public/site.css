@@ -313,7 +313,6 @@ html:not(.js) .beer-stage { gap: 24px; }
 
 .contact-copy { display: grid; justify-items: center; text-align: center; }
 .contact-section { background: var(--pine-deep); color: var(--cream); }
-.contact-copy .eyebrow { color: var(--amber); }
 .contact-copy p:not(.eyebrow) { margin-top: 21px; max-width: 370px; color: var(--cream); }
 .email-link { margin-top: 18px; color: var(--cream); overflow-wrap: anywhere; }
 .email-link:hover { color: var(--amber); }
