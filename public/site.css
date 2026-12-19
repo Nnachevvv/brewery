@@ -16,6 +16,10 @@
   --edge: clamp(20px, 5.2vw, 82px);
   /* Colours sampled from the can labels and the sticker logos; the hero and the beer section use them as backgrounds. */
   --green: #afb63b;
+  /* Section identities: the hero and the beer panels take soft mint or apricot with the beer; every other section has its own fixed colour. */
+  --mint: #cfe8d5;
+  --apricot: #fbd5a8;
+  --pine: #1f4a3a;
   --orange: #e89d22;
   --green-deep: #6a7942;
   --orange-deep: #d4512b;
@@ -24,10 +28,10 @@
   /* Width of the white strip on the left of the hero and of every section below it. */
   --strip: clamp(68px, 5.6vw, 92px);
 }
-/* The whole page follows the selected beer: site.js sets data-theme on <html> (lime or gold). --theme colours the sections below the hero,
-   --theme-deep is the darker accent for text and icons on light cards. */
-:root { --theme: var(--green); --theme-deep: var(--green-deep); }
-:root[data-theme="gold"] { --theme: var(--orange); --theme-deep: var(--orange-deep); }
+/* site.js sets data-theme on <html> (lime or gold) from the selected beer. --theme is the soft accent (selection, hovers on black),
+   --theme-deep the darker accent; the section backgrounds do not follow it. */
+:root { --theme: var(--mint); --theme-deep: var(--green-deep); }
+:root[data-theme="gold"] { --theme: var(--apricot); --theme-deep: var(--orange-deep); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 85px; }
@@ -46,9 +50,9 @@ figure, p, h1, h2, h3, dl, dd { margin: 0; }
 .skip-link:focus { transform: none; }
 :root { --header-h: 82px; }
 /* Header: transparent over the hero with plain text links, solid black once the hero has scrolled away. */
-.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: transparent; color: #000; transition: background-color .3s ease, color .3s ease; }
+.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: transparent; color: var(--ink); transition: background-color .3s ease, color .3s ease; }
 html:not(.js) .site-header { position: absolute; }
-.site-header.is-solid { background: #000; color: #fff; }
+.site-header.is-solid { background: var(--ink); color: #fff; }
 .header-inner { min-height: var(--header-h); display: flex; align-items: center; gap: 24px; padding-inline: var(--edge); }
 .wordmark { display: inline-flex; gap: 11px; align-items: center; flex: none; }
 .wordmark img { width: auto; height: 56px; filter: invert(1); }
@@ -69,8 +73,8 @@ html:not(.js) .site-header { position: absolute; }
 .social-links a:hover, .social-links a:focus-visible { transform: translateY(-3px) scale(1.1); }
 .social-links a:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; border-radius: 6px; }
 .language { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 13px; border: 2px solid currentColor; font-size: .78rem; font-weight: 800; letter-spacing: .1em; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
-.language:hover { background: #000; border-color: #000; color: #fff; }
-.site-header.is-solid .language:hover { background: #fff; border-color: #fff; color: #000; }
+.language:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.site-header.is-solid .language:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .globe { position: relative; width: 15px; height: 15px; border: 1px solid; border-radius: 50%; }
 .globe::before, .globe::after { position: absolute; content: ''; }
 .globe::before { inset: -1px 3px; border: 1px solid; border-radius: 50%; }
@@ -100,12 +104,12 @@ html:not(.js) .site-header { position: absolute; }
 
 /* Hero: one beer per screen on a flat colour sampled from its can label (green #afb63b, orange #e89d22). To change beer, a cream
    "foam" sheet and then the next colour drip down over the current one (hero-liquid.mjs, site.js) while the next can glides in. */
-.hero { --stage-w: calc(100vw - var(--strip)); --edge-h: calc(var(--stage-w) * .15 + 12px); --drop: cubic-bezier(.55, .05, .25, 1); position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(420px, 100vh, 900px); min-height: clamp(420px, 100svh, 900px); overflow: hidden; background: var(--foam); color: #000; }
+.hero { --stage-w: calc(100vw - var(--strip)); --edge-h: calc(var(--stage-w) * .15 + 12px); --drop: cubic-bezier(.55, .05, .25, 1); position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(420px, 100vh, 900px); min-height: clamp(420px, 100svh, 900px); overflow: hidden; background: var(--foam); color: var(--ink); }
 .hero-stage { position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--strip); right: 0; overflow: hidden; pointer-events: none; }
 .slide-liquids { position: absolute; inset: 0; z-index: 1; }
 .slide-liquids.is-top { z-index: 2; }
-.slide-liquids[data-theme="lime"] { --slide: var(--green); }
-.slide-liquids[data-theme="gold"] { --slide: var(--orange); }
+.slide-liquids[data-theme="lime"] { --slide: var(--mint); }
+.slide-liquids[data-theme="gold"] { --slide: var(--apricot); }
 .liquid { position: absolute; inset: 0; z-index: 1; transform: translate3d(0, calc(-100% - var(--edge-h)), 0); transition: transform 1.1s var(--drop); }
 .liquid-color { z-index: 2; transition-duration: 1.2s; transition-delay: .14s; }
 .liquid.is-in { transform: none; }
@@ -123,8 +127,8 @@ html:not(.js) .site-header { position: absolute; }
 .hero-title .line { display: block; overflow: hidden; padding-block: .05em; margin-block: -.05em; }
 .hero-title .line > span { display: block; }
 /* No underline: the ring is the affordance, and a rule under it made the ring look off the text's line. The small left margin cancels the headline letters' side bearing. */
-.text-link.hero-link { margin: clamp(18px, 2.6vw, 40px) 0 0 .22vw; padding-block: 0; border-bottom: 0; color: #000; pointer-events: auto; }
-.text-link.hero-link:hover { color: #000; }
+.text-link.hero-link { margin: clamp(18px, 2.6vw, 40px) 0 0 .22vw; padding-block: 0; border-bottom: 0; color: var(--ink); pointer-events: auto; }
+.text-link.hero-link:hover { color: var(--ink); }
 /* The arrows flank the can they control: previous on its left, next on its right. */
 .hero-cans { position: absolute; z-index: 1; top: 0; bottom: 0; left: var(--strip); right: 0; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 40px); padding: var(--header-h) 0 clamp(20px, 3vw, 44px) 34%; touch-action: pan-y; }
 .hero-can-stage { display: grid; place-items: center; }
@@ -167,10 +171,10 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .text-link:hover .arrow-chip::before, .text-link:focus-visible .arrow-chip::before { opacity: .15; }
 .text-link:active .arrow-chip { transform: scale(.92); }
 .arrow-chip { transition: transform .2s var(--glide); }
-.arrow-btn { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; color: #000; cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .25s var(--glide); }
+.arrow-btn { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .25s var(--glide); }
 .arrow-btn .arrow { scale: 1.2; }
-.arrow-btn:hover, .arrow-btn:focus-visible { background: #000; color: #fff; }
-.arrow-btn:focus-visible { outline: 3px solid #000; outline-offset: 4px; }
+.arrow-btn:hover, .arrow-btn:focus-visible { background: var(--ink); color: #fff; }
+.arrow-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .arrow-btn:active { transform: scale(.9); }
 .arrow-btn:active .arrow { transform: translateX(7px); }
 .text-link { display: inline-flex; align-items: center; gap: 12px; width: fit-content; padding-block: 2px; border-bottom: 1px solid currentColor; font-size: .86rem; font-weight: 800; transition: color .18s; }
@@ -182,22 +186,21 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .section { padding-block: clamp(70px, 8vw, 116px); }
 /* The page colour waits for the hero's colour to finish dripping down (about 1.3s), so the hero's bottom edge and the page never differ. */
 /* Below the hero, a white strip runs down the left edge of every section (the hero's strip continues); the sections stay coloured. */
-.rail { position: relative; padding-left: var(--strip); background: var(--theme); transition: background-color .4s ease 1s; }
-/* The sections are transparent over the rail's theme colour. Hero and beers share that colour, so a black band closes the hero and a black
-   notch points down from it into the beers section. */
+.rail { position: relative; padding-left: var(--strip); }
+/* Each section has its own background. An espresso band closes the hero and a notch points down from it into the beers section. */
 .rail > section { position: relative; }
 .rail::before { position: absolute; top: 0; bottom: 0; left: 0; width: var(--strip); background: #fff; content: ''; }
 /* "Our Craft Beer": the section colour follows the selected can (green for Easy Breezy, orange for Made to Share). Its top blends in
    from the colour the hero is showing. */
-.beers-section { padding-block: clamp(110px, 12vw, 170px) clamp(90px, 10vw, 150px); border-top: clamp(10px, 1.2vw, 16px) solid #000; color: var(--ink); }
-.beers-section::before { position: absolute; top: 0; left: 50%; width: 0; height: 0; border-inline: clamp(24px, 3vw, 40px) solid transparent; border-top: clamp(20px, 2.6vw, 34px) solid #000; transform: translateX(-50%); content: ''; pointer-events: none; }
+.beers-section { padding-block: clamp(110px, 12vw, 170px) clamp(90px, 10vw, 150px); border-top: clamp(10px, 1.2vw, 16px) solid var(--ink); background: var(--cream); color: var(--ink); }
+.beers-section::before { position: absolute; top: 0; left: 50%; width: 0; height: 0; border-inline: clamp(24px, 3vw, 40px) solid transparent; border-top: clamp(20px, 2.6vw, 34px) solid var(--ink); transform: translateX(-50%); content: ''; pointer-events: none; }
 .beers-title { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.01em; }
 .section-heading { display: grid; justify-items: start; gap: 18px; margin-bottom: clamp(26px, 3.2vw, 40px); }
 .section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(3rem, 5.35vw, 5.35rem); line-height: .99; letter-spacing: -.029em; }
-.section-heading h2 i { color: var(--ink); }
-.contact-copy h2 em { width: fit-content; padding-inline: .14em; background: var(--ink); color: #fff; }
+.section-heading h2 i { color: var(--pine); }
+.contact-copy h2 em { color: var(--amber); }
 /* Lead text sits directly under the title, tied to it by a rule in the theme colour on a white plate, instead of floating in a side column. */
-.section-heading > p { max-width: 60ch; padding-left: 18px; border-left: 3px solid var(--ink); color: var(--ink); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
+.section-heading > p { max-width: 60ch; padding-left: 18px; border-left: 3px solid var(--pine); color: var(--pine); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
 /* The two can stickers stand in the white sidebar as lifted product elements; the selected one is larger with a deeper shadow. */
 .beer-tabs { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: flex; flex-direction: column; align-items: center; gap: 22px; transform: translateY(-50%); }
 .beer-tab { position: relative; display: grid; place-items: center; width: 100%; padding: 8px 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -209,14 +212,14 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .beer-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
 /* All panels share one grid cell, so the stage is as tall as the taller panel and switching never moves the page. */
 .beer-stage { display: grid; margin-top: clamp(24px, 4vw, 56px); }
-.beer-panel { --panel-bg: var(--green); --panel-deep: var(--green-deep); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(24px, 5vw, 80px); scroll-margin-top: clamp(190px, 18vw, 280px); }
-.beer-panel[data-theme="gold"] { --panel-bg: var(--orange); --panel-deep: var(--orange-deep); }
+.beer-panel { --panel-bg: var(--mint); --panel-deep: var(--green-deep); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(24px, 5vw, 80px); scroll-margin-top: clamp(190px, 18vw, 280px); }
+.beer-panel[data-theme="gold"] { --panel-bg: var(--apricot); --panel-deep: var(--orange-deep); }
 html:not(.js) .beer-panel { padding: clamp(24px, 4vw, 48px); background: var(--panel-bg); }
 html:not(.js) .beer-stage { gap: 24px; }
 .js .beer-panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .45s ease, visibility 0s linear .45s; }
 .js .beer-panel.is-active { visibility: visible; opacity: 1; transition: opacity .5s ease .12s, visibility 0s; }
 .beer-can { position: relative; display: grid; place-items: center; }
-.beer-can::before { position: absolute; inset: 8% 4%; background: radial-gradient(ellipse 56% 54% at 50% 52%, #ffffff59, transparent 72%); content: ''; }
+.beer-can::before { position: absolute; top: 50%; left: 50%; width: min(96%, 540px); aspect-ratio: 1; border-radius: 50%; background: var(--panel-bg); transform: translate(-50%, -50%); content: ''; }
 .beer-can img { position: relative; width: auto; height: clamp(300px, 36vw, 580px); filter: drop-shadow(0 26px 22px #2a14084d); }
 .beer-copy { display: grid; justify-items: start; }
 .beer-hashtag { font-size: .82rem; font-weight: 800; letter-spacing: .1em; }
@@ -243,7 +246,8 @@ html:not(.js) .beer-stage { gap: 24px; }
 .js .beer-panel.is-active .beer-copy > :nth-child(5) { transition-delay: .4s; }
 
 /* Gift Box: the heading with the logo beside it, the copy under them, and two photos shown side by side (stacked on phones). */
-.gift-section { position: relative; }
+.gift-section { position: relative; background-color: var(--cream); background-image: repeating-linear-gradient(0deg, #7a4a2009 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, #7a4a2007 0 1px, transparent 1px 5px), radial-gradient(circle at 18% 28%, #ffffff66, transparent 42%), radial-gradient(circle at 82% 72%, #b8864a18, transparent 46%); }
+.gift-section::before { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: #21130f1f; content: ''; }
 /* The logo with a bow on top stands in the white strip, like the beer stickers do. On phones the strip is gone, so it sits beside the heading instead. */
 .gift-mark { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: grid; place-items: center; transform: translateY(-50%); }
 .gift-mark .gift-ribbon { width: calc(var(--strip) - 30px); }
@@ -274,19 +278,23 @@ html:not(.js) .beer-stage { gap: 24px; }
 
 .find-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(16px, 2.5vw, 28px); }
 .places-grid { display: grid; grid-auto-rows: 1fr; gap: clamp(16px, 2.5vw, 28px); }
-.place { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 38px); border: 1px solid var(--line); background: var(--paper); }
+.find-section { background: var(--mint); color: var(--pine); }
+.find-section .eyebrow { color: var(--pine); }
+.place { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 38px); border: 1px solid #1f4a3a33; background: var(--paper); color: var(--pine); }
 .place h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.16; }
-.place p { margin-block: 10px 17px; color: var(--muted); font-size: .93rem; }
-.place .text-link { margin-top: auto; color: var(--rust); }
-.place-icon { position: relative; display: block; width: 23px; height: 23px; margin: 4px 0 21px 2px; color: var(--theme-deep); }
+.place p { margin-block: 10px 17px; color: #3d5a4d; font-size: .93rem; }
+.place .text-link { margin-top: auto; color: var(--pine); }
+.place-icon { position: relative; display: block; width: 23px; height: 23px; margin: 4px 0 21px 2px; color: var(--pine); }
 .place-icon::before, .place-icon::after { position: absolute; content: ''; }
 .pin { transform: rotate(-45deg); border: 2px solid; border-radius: 50% 50% 50% 3px; }
 .pin::before { inset: 5px; border: 1.5px solid; border-radius: 50%; }
 .bag { height: 19px; margin-top: 8px; border: 2px solid; border-radius: 3px; }
 .bag::before { inset: -7px 4px auto; height: 10px; border: 2px solid; border-bottom: 0; border-radius: 7px 7px 0 0; }
-.social-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(24px, 4vw, 56px); border: 2px solid var(--ink); }
-.soon-badge { display: inline-flex; align-items: center; gap: 9px; padding: 6px 13px; border-radius: 999px; background: var(--ink); color: var(--cream); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.soon-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--theme); }
+.social-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(24px, 4vw, 56px); background: var(--pine); color: var(--cream); }
+.social-card .button-dark { background: var(--cream); color: var(--pine); }
+.social-card .button-dark:hover { background: #fff; }
+.soon-badge { display: inline-flex; align-items: center; gap: 9px; padding: 6px 13px; border-radius: 999px; background: var(--cream); color: var(--pine); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.soon-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--orange-deep); }
 .social-card h3 { max-width: 16ch; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1.06; }
 .social-card > p:not(.soon-badge) { max-width: 38ch; font-size: 1rem; line-height: 1.6; }
 .social-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: auto; padding-top: 12px; }
@@ -297,11 +305,12 @@ html:not(.js) .beer-stage { gap: 24px; }
 .instagram-icon::after { inset: 2px 2px auto auto; width: 2px; height: 2px; background: currentColor; }
 
 .contact-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(26px, 8vw, 120px); }
-.contact-copy .eyebrow { color: var(--ink); }
-.contact-copy p:not(.eyebrow) { margin-top: 21px; max-width: 370px; color: var(--ink); }
-.email-link { margin-top: 18px; color: var(--ink); overflow-wrap: anywhere; }
-.email-link:hover { color: #fff; }
-.contact-form { display: grid; align-content: start; gap: 15px; padding: clamp(20px, 3.2vw, 42px); border: 1px solid var(--line); background: var(--paper); }
+.contact-section { background: var(--pine); color: var(--cream); }
+.contact-copy .eyebrow { color: var(--amber); }
+.contact-copy p:not(.eyebrow) { margin-top: 21px; max-width: 370px; color: var(--cream); }
+.email-link { margin-top: 18px; color: var(--cream); overflow-wrap: anywhere; }
+.email-link:hover { color: var(--amber); }
+.contact-form { display: grid; align-content: start; gap: 15px; padding: clamp(20px, 3.2vw, 42px); border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
 .contact-form label { display: block; min-width: 0; font-size: .78rem; font-weight: 800; }
 .contact-form label span { color: var(--rust); }
@@ -317,7 +326,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .form-status { font-weight: 800; font-size: .88rem; color: var(--rust); }
 .form-status:empty { display: none; }
 .form-status[data-status="sent"] { color: #3b602e; }
-.site-footer { padding-block: 18px; background: #000; color: var(--cream); }
+.site-footer { padding-block: 18px; background: var(--ink); color: var(--cream); }
 .footer-inner, .footer-links { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .footer-brand { display: flex; align-items: center; gap: 14px; }
 .footer-brand .wordmark img { height: 42px; }
