@@ -26,6 +26,10 @@
   --hero-now: var(--green);
 }
 :root[data-hero-theme="gold"] { --hero-now: var(--orange); }
+/* The whole page follows the selected beer: site.js sets data-theme on <html> (lime or gold). --theme colours the sections below the hero,
+   --theme-deep is the darker accent for text and icons on light cards. */
+:root { --theme: var(--green); --theme-deep: var(--green-deep); }
+:root[data-theme="gold"] { --theme: var(--orange); --theme-deep: var(--orange-deep); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 85px; }
@@ -36,7 +40,7 @@ button, input, select, textarea { font: inherit; }
 button { color: inherit; }
 figure, p, h1, h2, h3, dl, dd { margin: 0; }
 [hidden] { display: none !important; }
-::selection { background: var(--amber); color: var(--ink); }
+::selection { background: var(--theme); color: var(--ink); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 
 .container { width: min(100% - var(--edge) * 2, 1320px); margin-inline: auto; }
@@ -91,7 +95,7 @@ html:not(.js) .site-header { position: absolute; }
   .js .site-nav a { padding: 13px 0; border-bottom: 1px solid #333; color: #cfc2b1; font: 600 1.15rem/1.25 var(--display); letter-spacing: .05em; }
   .js .site-nav a:last-child { border-bottom: 0; }
   .js .site-nav a::after { display: none; }
-  .js .site-nav a:hover, .js .site-nav a:focus-visible, .js .site-nav a[aria-current] { color: var(--amber); }
+  .js .site-nav a:hover, .js .site-nav a:focus-visible, .js .site-nav a[aria-current] { color: var(--theme); }
   html:not(.js) .header-inner { flex-wrap: wrap; row-gap: 4px; }
   html:not(.js) .site-nav { flex-wrap: wrap; gap: 4px 18px; }
 }
@@ -182,19 +186,16 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .rail { position: relative; padding-left: var(--strip); }
 .rail::before { position: absolute; top: 0; bottom: 0; left: 0; width: var(--strip); background: #fff; content: ''; }
 /* "Our Craft Beer": the section colour follows the selected can (green for Easy Breezy, orange for Made to Share). Its top blends in
-   from the colour the hero is showing and its bottom fades into the cream of the next section. */
-.beers-section { position: relative; padding-block: clamp(110px, 12vw, 170px) clamp(90px, 10vw, 150px); background: var(--foam); color: var(--ink); transition: background-color .9s ease; }
-.beers-section[data-active="lime"] { background-color: var(--green); }
-.beers-section[data-active="gold"] { background-color: var(--orange); }
-.beers-section::before, .beers-section::after { position: absolute; left: 0; right: 0; height: clamp(70px, 10vw, 150px); content: ''; pointer-events: none; }
-.beers-section::before { top: 0; background: linear-gradient(to bottom, var(--hero-now), transparent); }
-.beers-section::after { bottom: 0; background: linear-gradient(to bottom, transparent, var(--foam)); }
+   from the colour the hero is showing. The hop pattern (hop-pattern.webp) is white with the strokes cut out, so the section colour shows through the strokes and cross-fades between green and orange. */
+.beers-section { position: relative; padding-block: clamp(110px, 12vw, 170px) clamp(90px, 10vw, 150px); background: var(--theme) url(/images/hop-pattern.webp) center / cover no-repeat; color: var(--ink); transition: background-color .9s ease; }
+.beers-section::before { position: absolute; top: 0; left: 0; right: 0; height: clamp(70px, 10vw, 150px); background: linear-gradient(to bottom, var(--hero-now), transparent); content: ''; pointer-events: none; }
 .beers-title { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.01em; }
 .section-heading { display: grid; justify-items: start; gap: 18px; margin-bottom: clamp(26px, 3.2vw, 40px); }
 .section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(3rem, 5.35vw, 5.35rem); line-height: .99; letter-spacing: -.029em; }
-.section-heading h2 i, .contact-copy h2 em { color: var(--rust); }
-/* Lead text sits directly under the title, tied to it by a short amber rule, instead of floating in a side column. */
-.section-heading > p { max-width: 60ch; padding-left: 18px; border-left: 3px solid var(--amber); color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
+.section-heading h2 i { color: var(--ink); }
+.contact-copy h2 em { width: fit-content; padding-inline: .14em; background: var(--ink); color: #fff; }
+/* Lead text sits directly under the title, tied to it by a rule in the theme colour on a white plate, instead of floating in a side column. */
+.section-heading > p { max-width: 60ch; padding: 14px 18px; border-left: 4px solid var(--theme); background: #fff; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; transition: border-color .9s ease; }
 /* The two can stickers stand in the white sidebar as lifted product elements; the selected one is larger with a deeper shadow. */
 .beer-tabs { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: flex; flex-direction: column; align-items: center; gap: 22px; transform: translateY(-50%); }
 .beer-tab { position: relative; display: grid; place-items: center; width: 100%; padding: 8px 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -240,7 +241,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .js .beer-panel.is-active .beer-copy > :nth-child(5) { transition-delay: .4s; }
 
 /* Gift Box: the heading with the logo beside it, the copy under them, and two photos shown side by side (stacked on phones). */
-.gift-section { position: relative; background: var(--foam); }
+.gift-section { position: relative; background: var(--theme); transition: background-color .9s ease; }
 /* The logo with a bow on top stands in the white strip, like the beer stickers do. On phones the strip is gone, so it sits beside the heading instead. */
 .gift-mark { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: grid; place-items: center; transform: translateY(-50%); }
 .gift-mark .gift-ribbon { width: calc(var(--strip) - 30px); }
@@ -253,7 +254,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .gift-head { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 22px); margin-bottom: clamp(6px, 1vw, 12px); }
 .gift-copy h2 { font-size: clamp(2.3rem, 3.8vw, 3.8rem); line-height: .9; letter-spacing: -.02em; white-space: nowrap; }
 .gift-badge .gift-ribbon { width: 42px; }
-.gift-copy p { max-width: 34ch; color: var(--muted); font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.65; }
+.gift-copy p { max-width: 34ch; color: var(--ink); font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.65; }
 .gift-copy .gift-lead { padding-top: clamp(14px, 2vw, 22px); border-top: 3px solid var(--ink); }
 .gift-copy .gift-choose { margin-top: 4px; color: var(--ink); font-weight: 800; }
 .gift-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
@@ -269,22 +270,22 @@ html:not(.js) .beer-stage { gap: 24px; }
   .gift-photos { grid-template-columns: minmax(0, 1fr); }
 }
 
-.find-section { background: #f8e8c9; }
+.find-section { background: var(--theme) url(/images/hop-pattern.webp) center / cover no-repeat; transition: background-color .9s ease; }
 .find-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(16px, 2.5vw, 28px); }
 .places-grid { display: grid; grid-auto-rows: 1fr; gap: clamp(16px, 2.5vw, 28px); }
 .place { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 38px); border: 1px solid var(--line); background: var(--paper); }
 .place h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.16; }
 .place p { margin-block: 10px 17px; color: var(--muted); font-size: .93rem; }
 .place .text-link { margin-top: auto; color: var(--rust); }
-.place-icon { position: relative; display: block; width: 23px; height: 23px; margin: 4px 0 21px 2px; color: var(--rust); }
+.place-icon { position: relative; display: block; width: 23px; height: 23px; margin: 4px 0 21px 2px; color: var(--theme-deep); }
 .place-icon::before, .place-icon::after { position: absolute; content: ''; }
 .pin { transform: rotate(-45deg); border: 2px solid; border-radius: 50% 50% 50% 3px; }
 .pin::before { inset: 5px; border: 1.5px solid; border-radius: 50%; }
 .bag { height: 19px; margin-top: 8px; border: 2px solid; border-radius: 3px; }
 .bag::before { inset: -7px 4px auto; height: 10px; border: 2px solid; border-bottom: 0; border-radius: 7px 7px 0 0; }
-.social-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(24px, 4vw, 56px); background: var(--amber); }
+.social-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(24px, 4vw, 56px); border: 2px solid var(--ink); background: var(--theme); transition: background-color .9s ease; }
 .soon-badge { display: inline-flex; align-items: center; gap: 9px; padding: 6px 13px; border-radius: 999px; background: var(--ink); color: var(--cream); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.soon-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+.soon-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--theme); }
 .social-card h3 { max-width: 16ch; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1.06; }
 .social-card > p:not(.soon-badge) { max-width: 38ch; font-size: 1rem; line-height: 1.6; }
 .social-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: auto; padding-top: 12px; }
@@ -294,10 +295,12 @@ html:not(.js) .beer-stage { gap: 24px; }
 .instagram-icon::before { inset: 3px; border: 1px solid; }
 .instagram-icon::after { inset: 2px 2px auto auto; width: 2px; height: 2px; background: currentColor; }
 
-.contact-section { background: var(--cream); }
+.contact-section { background: var(--theme); transition: background-color .9s ease; }
 .contact-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(26px, 8vw, 120px); }
-.contact-copy p:not(.eyebrow) { margin-top: 21px; max-width: 370px; color: var(--muted); }
-.email-link { margin-top: 18px; color: var(--rust); overflow-wrap: anywhere; }
+.contact-copy .eyebrow { color: var(--ink); }
+.contact-copy p:not(.eyebrow) { margin-top: 21px; max-width: 370px; color: var(--ink); }
+.email-link { margin-top: 18px; color: var(--ink); overflow-wrap: anywhere; }
+.email-link:hover { color: #fff; }
 .contact-form { display: grid; align-content: start; gap: 15px; padding: clamp(20px, 3.2vw, 42px); border: 1px solid var(--line); background: var(--paper); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
 .contact-form label { display: block; min-width: 0; font-size: .78rem; font-weight: 800; }
@@ -323,7 +326,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .footer-links a { display: inline-flex; align-items: center; gap: 7px; font-size: .76rem; font-weight: 800; }
 .footer-links svg { width: 18px; height: 18px; flex: none; }
 .footer-links a::before { position: absolute; content: ''; inset: -11px -4px; }
-.footer-links a:hover { color: var(--amber); }
+.footer-links a:hover { color: var(--theme); }
 
 
 @media (max-width: 900px) {
@@ -369,6 +372,8 @@ html:not(.js) .beer-stage { gap: 24px; }
   .hero-social { grid-area: foot; justify-self: start; align-self: center; flex-direction: row; margin-left: -10px; }
   .hero-step { width: 48px; height: 48px; }
   .beers-section { padding-block: 84px 72px; }
+  /* On phones the sections are several screens tall, so `cover` would blow the hops up; use the seamless mirrored tile at a fixed size instead. */
+  .beers-section, .find-section { background-image: url(/images/hop-pattern-tile.webp); background-size: 560px auto; background-repeat: repeat; background-position: center top; }
   .beers-title { font-size: 2rem; }
   .beer-tabs { position: static; width: auto; flex-direction: row; justify-content: flex-start; gap: 18px; margin-top: 4px; transform: none; }
   .beer-tab { width: auto; padding: 8px 8px 10px; }

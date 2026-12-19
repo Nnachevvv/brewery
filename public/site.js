@@ -65,7 +65,8 @@ function setupBeers(section) {
       const on = panel.dataset.beerPanel === id;
       panel.classList.toggle('is-active', on);
       if (on) {
-        section.dataset.active = panel.dataset.theme;
+        // The whole page takes the beer's colour (CSS reads data-theme on <html>).
+        document.documentElement.dataset.theme = panel.dataset.theme;
         // The hero follows a picked beer so the colours stay in step; a change that came from the hero is not echoed back.
         document.documentElement.dataset.beerPick = id;
         if (!fromHero) document.dispatchEvent(new CustomEvent('beerpick', { detail: id }));
