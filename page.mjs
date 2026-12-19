@@ -172,7 +172,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=88">
+  <link rel="stylesheet" href="/site.css?v=90">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=18" defer></script>
 </head>
@@ -218,7 +218,7 @@ export function renderPage({ lang, origin, deliveryReady, token, feedback }) {
     <section id="find-us" class="section find-section" aria-labelledby="find-title">
       <div class="container">
         <div class="section-heading">
-          <div>${eyebrow(t.findLabel)}<h2 id="find-title">${t.findTitle}<i>.</i></h2></div>
+          <div>${eyebrow(t.findLabel)}<h2 id="find-title">${t.findTitle}</h2></div>
           <p>${t.findText}</p>
         </div>
         <div class="find-grid">

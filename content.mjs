@@ -102,7 +102,7 @@ export const copy = {
     giftChoose: 'Изберете своя gift box.',
     askBeer: 'Попитай за наличности',
     findLabel: 'Наличности и събития',
-    findTitle: 'Къде да ни намериш',
+    findTitle: 'Brave Hops ЛОКАЦИИ',
     findText: 'Потвърдени локации и дати ще публикуваме тук. Междувременно се свържи с нас или провери последните ни публикации.',
     places: [
       ['Барове и ресторанти', 'Попитай къде можеш да опиташ BraveHops.', 'Попитай за заведения'],
@@ -158,7 +158,7 @@ export const copy = {
     giftChoose: 'Choose your gift box.',
     askBeer: 'Ask about availability',
     findLabel: 'Availability and events',
-    findTitle: 'Where to find us',
+    findTitle: 'Brave Hops Locations',
     findText: 'We’ll share confirmed venues and dates here. In the meantime, get in touch or check our latest posts.',
     places: [
       ['Bars and restaurants', 'Ask where you can try BraveHops.', 'Ask about venues'],
