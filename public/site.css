@@ -196,7 +196,7 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .rail > section { position: relative; }
 .rail::before { position: absolute; top: 0; bottom: 0; left: 0; width: var(--strip); background: #fff; content: ''; }
 /* "Our Craft Beer": warm cream; only the can disc follows the selected beer. */
-.beers-section { padding-block: clamp(110px, 12vw, 170px) clamp(90px, 10vw, 150px); background: var(--cream); color: var(--ink); }
+.beers-section { padding-block: clamp(64px, 7vw, 100px) clamp(90px, 10vw, 150px); background: var(--cream); color: var(--ink); }
 /* Every section opens with a straight edge and a small notch hanging down in the colour of the section above it (--notch). */
 .beers-section::before, .gift-section::before, .find-section::before, .contact-section::before, .site-footer::before { position: absolute; top: 0; left: 50%; width: 0; height: 0; border-inline: clamp(24px, 3vw, 40px) solid transparent; border-top: clamp(20px, 2.6vw, 34px) solid var(--notch); transform: translateX(-50%); transition: border-top-color .4s ease 1s; content: ''; pointer-events: none; }
 .beers-section { --notch: var(--hero-bg); }
@@ -205,10 +205,10 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .contact-section { --notch: var(--pine); }
 .site-footer { --notch: var(--pine-deep); }
 .site-footer::before { left: calc(50% + var(--strip) / 2); }
-.beers-title { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.01em; text-align: center; }
+.beers-title { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; letter-spacing: -.01em; text-align: center; }
 .section-heading { display: grid; justify-items: center; text-align: center; gap: 18px; margin-bottom: clamp(26px, 3.2vw, 40px); }
 .section-heading .eyebrow { justify-content: center; }
-.section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(3rem, 5.35vw, 5.35rem); line-height: .99; letter-spacing: -.029em; }
+.section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: .99; letter-spacing: -.029em; }
 .contact-copy h2 em { color: var(--amber); }
 /* Lead text sits directly under the title, tied to it by a rule in the theme colour on a white plate, instead of floating in a side column. */
 .section-heading > p { max-width: 60ch; color: var(--cream); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
@@ -237,7 +237,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .beer-hashtag { font-size: .82rem; font-weight: 800; letter-spacing: .1em; }
 .beer-copy h3 { display: grid; margin-top: 14px; line-height: .9; text-transform: uppercase; }
 .beer-style { font-size: clamp(1.3rem, 2.2vw, 2rem); letter-spacing: .04em; line-height: 1.1; }
-.beer-name { margin-top: 6px; font-size: clamp(3.6rem, 8.2vw, 8.6rem); line-height: .86; letter-spacing: -.01em; }
+.beer-name { margin-top: 6px; font-size: clamp(3.1rem, 7vw, 7.3rem); line-height: .86; letter-spacing: -.01em; }
 .beer-name > span { display: block; }
 .beer-description { max-width: 40ch; margin-top: 24px; font-size: clamp(1rem, 1.25vw, 1.15rem); font-weight: 600; line-height: 1.65; }
 .beer-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 30px; padding: 0; list-style: none; }
@@ -269,7 +269,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .gift-layout { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(28px, 4vw, 52px); }
 .gift-copy { display: grid; justify-items: center; gap: 14px; text-align: center; }
 .gift-head { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 22px); margin-bottom: clamp(6px, 1vw, 12px); }
-.gift-copy h2 { font-size: clamp(2.3rem, 3.8vw, 3.8rem); line-height: .9; letter-spacing: -.02em; white-space: nowrap; }
+.gift-copy h2 { font-size: clamp(2rem, 3.3vw, 3.3rem); line-height: .9; letter-spacing: -.02em; white-space: nowrap; }
 .gift-badge .gift-ribbon { width: 42px; }
 .gift-copy p { max-width: 52ch; color: var(--ink); font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.65; }
 .gift-copy .gift-lead { padding-top: clamp(14px, 2vw, 22px); border-top: 3px solid var(--ink); }
@@ -388,9 +388,9 @@ html:not(.js) .beer-stage { gap: 24px; }
   .hero-can img { height: clamp(240px, 62vw, 380px); height: clamp(190px, min(62vw, 56svh), 380px); }
   .hero-social { grid-area: foot; justify-self: start; align-self: center; flex-direction: row; margin-left: -10px; }
   .hero-step { width: 48px; height: 48px; }
-  .beers-section { padding-block: 84px 72px; }
+  .beers-section { padding-block: 52px 72px; }
   /* Phones get the smaller mirrored tile. */
-  .beers-title { font-size: 2rem; }
+  .beers-title { font-size: 1.75rem; }
   .beer-tabs { position: static; width: auto; flex-direction: row; justify-content: center; gap: 18px; margin-top: 4px; transform: none; }
   .beer-tab { width: auto; padding: 8px 8px 10px; }
   .beer-tab img { width: 42px; }
@@ -402,7 +402,7 @@ html:not(.js) .beer-stage { gap: 24px; }
   .beer-hashtag { align-self: end; grid-column: 2; grid-row: 2; font-size: .72rem; }
   .beer-copy h3 { grid-column: 2; grid-row: 3; align-self: start; margin-top: 6px; }
   .beer-style { font-size: 1.15rem; }
-  .beer-name { font-size: clamp(3rem, 14vw, 4.4rem); }
+  .beer-name { font-size: clamp(2.6rem, 12vw, 3.8rem); }
   .beer-description { grid-column: 1 / -1; max-width: none; margin-top: 14px; font-size: .98rem; line-height: 1.55; }
   .beer-facts { grid-column: 1 / -1; margin: 16px 0 18px; }
   .beer-copy .button { grid-column: 1 / -1; justify-self: start; }
