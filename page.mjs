@@ -67,7 +67,7 @@ function beerStage(lang, t) {
 // The logo with an overlay drawn on top of it (a present bow for Gift Box, a map pin for Locations). It stands in the white strip on wide screens and beside the heading on phones.
 const markedLogo = (overlay) => `<span class="mark-logo"><img src="${identity.heroLogo}" width="512" height="1020" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 100 200" focusable="false">${overlay}</svg></span>`;
 // Contact uses a finished picture instead: the logo inside a headset, black ink on a transparent background.
-const headsetLogo = '<img class="headset-img" src="/images/contact-headset.webp" width="320" height="369" alt="" loading="lazy" decoding="async">';
+const headsetLogo = '<img class="headset-img" src="/images/contact-headset-2.webp" width="309" height="357" alt="" loading="lazy" decoding="async">';
 const giftRibbonLogo = markedLogo('<g fill="#d4512b" stroke="#000" stroke-width="2.6" stroke-linejoin="round"><path d="M47 4 33 24 46 19 52 4Z"/><path d="M53 4 67 24 54 19 48 4Z"/><path d="M50 0C38-28 6-24 12-6 16 6 40 6 50 0Z"/><path d="M50 0C62-28 94-24 88-6 84 6 60 6 50 0Z"/><rect x="43" y="-7" width="14" height="15" rx="3.5"/></g>');
 const locationPinLogo = markedLogo('<g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"><path d="M50-2C42-14 32-20 32-30A18 18 0 0 1 68-30C68-20 58-14 50-2Z"/><circle cx="50" cy="-30" r="7"/></g>');
 
@@ -137,7 +137,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=100">
+  <link rel="stylesheet" href="/site.css?v=102">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=19" defer></script>
 </head>

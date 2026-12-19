@@ -273,7 +273,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .gift-head { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 22px); margin-bottom: clamp(6px, 1vw, 12px); }
 .gift-copy h2 { font-size: clamp(2rem, 3.3vw, 3.3rem); line-height: .9; letter-spacing: -.02em; white-space: nowrap; }
 .gift-badge .mark-logo, .find-badge .mark-logo { width: 42px; }
-.contact-badge .headset-img { width: 84px; }
+.contact-badge .headset-img { width: 107px; }
 .gift-copy p { max-width: 52ch; color: var(--ink); font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.65; }
 .gift-copy .gift-lead { padding-top: clamp(14px, 2vw, 22px); border-top: 3px solid var(--ink); }
 .gift-copy .gift-choose { margin-top: 4px; color: var(--ink); font-weight: 800; }
@@ -398,7 +398,7 @@ html:not(.js) .beer-stage { gap: 24px; }
   .gift-mark, .find-mark, .contact-mark { display: none; }
   .gift-copy h2, .find-head h2, .contact-head h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .gift-badge, .find-badge, .contact-badge { display: block; flex: none; margin-top: 18px; }
-  .contact-badge .headset-img { width: 84px; }
+  .contact-badge .headset-img { width: 107px; }
 }
 
 @media (max-width: 700px) {
