@@ -23,7 +23,7 @@ request -> server.mjs (headers, routing)
 - `/` (root): all server modules (`*.mjs`), `README.md`, `package.json`.
 - `public/`: static assets served as-is: `site.css`, `fonts.css`, `site.js`.
 - `public/images/`: `contact-logo.webp` (logo with a phone and an envelope for Contact), transparent can renders `*-can.webp` (hero and beer section), `*-sticker.webp` (the two transparent sticker logos that select a beer), `bravehops-outline.webp` (hero logo: black thick-outline sticker logo on a transparent background, interior and surroundings transparent, so it sits directly on the white hero strip), `favicon.png` (the same logo on a white rounded tile; `identity.logo`, used as favicon, touch icon, footer mark and structured-data logo), `hero-sunlit-1200.webp` (social preview image only)
-- `public/fonts/`: self-hosted Manrope and Oswald `.woff2` (cyrillic / latin-ext / latin subsets), Pacifico (hero headline) and Montserrat 700 (hero sub-headline) `.woff2` (cyrillic / latin subsets), and OFL licenses.
+- `public/fonts/`: self-hosted Manrope and Oswald `.woff2` (cyrillic / latin-ext / latin subsets), Lobster (hero headline) and Montserrat 700 (hero sub-headline) `.woff2` (cyrillic / latin subsets), and OFL licenses.
 
 ## Development Commands
 ```bash
@@ -41,7 +41,7 @@ Environment variables: `PORT` (3000), `HOST` (0.0.0.0, undocumented in README), 
 - Imports: only `node:` built-ins and relative `./x.mjs`. Use global `fetch` / `AbortSignal.timeout`. Do not add dependencies without asking.
 - Errors: a top-level `try/catch` in the request handler logs `error.code || error.name` (never bodies or secrets) and returns 500 if headers are unsent; ENOENT on static reads becomes 404.
 - State: module-level only (`hits` Map with an unref'd cleanup `setInterval`, `formSecret`, `deliveryReady` computed at import). No database, no sessions.
-- Cache busting is manual: bump `?v=` on `site.css` (currently 104), `fonts.css` (currently 4) and `site.js` (currently 19) in `page.mjs` when editing them. Static caching in `server.mjs`: `.woff2` 1 year immutable, images 7 days, everything else 1 hour, so rename an image file when replacing it with a different one. Text responses are gzipped on request (not POST re-renders).
+- Cache busting is manual: bump `?v=` on `site.css` (currently 105), `fonts.css` (currently 5) and `site.js` (currently 19) in `page.mjs` when editing them. Static caching in `server.mjs`: `.woff2` 1 year immutable, images 7 days, everything else 1 hour, so rename an image file when replacing it with a different one. Text responses are gzipped on request (not POST re-renders).
 - Adding a beer: add an entry in `content.mjs` `beers` with `id`, `name` (the beer style), `tagline` (the can name, shown big and split after its first word), `theme` (`gold` or `lime`; a new theme needs colours in `public/site.css`: `--green`/`--orange` style tokens and the `:root[data-theme]`, `.beer-panel[data-theme]` and `.slide-liquids[data-theme]` rules), `image` (can), `sticker` (transparent selector image), `imageAlt`, `description`, and optionally `abv`. `beerFacts` ("Drink local", "Serve cold") and `identity.hashtag` are printed for every beer. Put the images in `public/images/`. The first entry is selected by default and is the first hero slide.
 - Adding a language-dependent string: add to `copy` in `content.mjs` as `{bg, en}`; always provide both.
 
