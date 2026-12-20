@@ -7,7 +7,6 @@ export const identity = {
   untappd: 'https://untappd.com/w/brave-hops/580264',
   logo: '/images/favicon.png',
   heroLogo: '/images/bravehops-outline.webp',
-  headline: ['Brewed by', 'the Brave', 'Hops.'],
   hashtag: '#bravehopsbrewing',
 };
 
@@ -90,6 +89,8 @@ export const copy = {
     description: 'BraveHops Brewing. Крафт бира за моменти без компромиси. Открий бирите и се свържи с нас за наличности, събития и партньорства.',
     nav: ['Нашите бири', 'Подаръчни кутии', 'Къде да ни намериш', 'Контакт'],
     home: 'Начало',
+    heroTitle: ['Наслади се', 'на момента'],
+    heroSub: 'С БЪЛГАРСКА ЖИВА БИРА',
     heroAction: 'Детайли за бирата',
     heroSlider: { previous: 'Предишна бира', next: 'Следваща бира' },
     beersTitle: 'Нашата крафт бира',
@@ -144,6 +145,8 @@ export const copy = {
     description: 'BraveHops Brewing. Craft beer for moments without compromise. Discover our beers and get in touch about availability, events and partnerships.',
     nav: ['Our Beers', 'Gift Boxes', 'Where to Find Us', 'Contact Us'],
     home: 'Home',
+    heroTitle: ['Enjoy', 'the moment'],
+    heroSub: 'WITH BULGARIAN LIVE BEER',
     heroAction: 'Beer details',
     heroSlider: { previous: 'Previous beer', next: 'Next beer' },
     beersTitle: 'Our Craft Beer',

@@ -136,8 +136,8 @@ export function renderPage({ lang, origin }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
-  <link rel="stylesheet" href="/fonts.css?v=3">
-  <link rel="stylesheet" href="/site.css?v=103">
+  <link rel="stylesheet" href="/fonts.css?v=4">
+  <link rel="stylesheet" href="/site.css?v=104">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=19" defer></script>
 </head>
@@ -164,7 +164,8 @@ export function renderPage({ lang, origin }) {
         </ul>
       </div>
       <div class="hero-copy">
-        <h1 class="hero-title" id="hero-title" lang="en">${identity.headline.map((line) => `<span class="line"><span>${line}</span></span>`).join(' ')}</h1>
+        <h1 class="hero-title" id="hero-title" lang="${lang}">${t.heroTitle.map((line) => `<span class="line"><span>${line}</span></span>`).join(' ')}</h1>
+        <p class="hero-sub" lang="${lang}">${t.heroSub}</p>
         <a class="text-link hero-link" href="${heroBeers.length ? `#beer-${escapeHtml(heroBeers[0].id)}` : '#beers'}" data-hero-details>${t.heroAction} ${arrowChip('down')}</a>
       </div>
       <div class="hero-cans">${heroBeers.length > 1 ? `
