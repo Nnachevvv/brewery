@@ -379,13 +379,13 @@ html:not(.js) .beer-stage { gap: 24px; }
     --m-logo: clamp(92px, 12.65svh, 123px);
     --m-gap: clamp(8px, 1.4svh, 14px);
     --m-nav: 44px;
-    --m-can: 45svh;
+    --m-can: 52svh;
   }
   .hero { --stage-w: 100vw; --edge-h: calc(100vw * .3 + 12px); min-height: 100vh; min-height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto; grid-template-areas: "mark" "cans" "title" "sub" "foot"; justify-items: center; align-items: start; padding: var(--m-top) var(--edge) calc(env(safe-area-inset-bottom, 0px) + clamp(14px, 2.4svh, 24px)); }
   .liquid-edge { left: -50%; width: 200%; }
   .hero-strip { display: contents; color: var(--hero-fg); }
   .hero-mark { filter: invert(var(--hero-invert)); transition: filter .1s ease; }
-  .hero-mark { grid-area: mark; justify-self: center; height: var(--m-logo); margin-bottom: calc(var(--m-gap) + var(--m-nav) + clamp(10px, 2.4svh, 24px)); }
+  .hero-mark { grid-area: mark; justify-self: center; height: var(--m-logo); margin-bottom: clamp(12px, 2.6svh, 26px); }
   .hero-copy { display: contents; }
   .hero-title { grid-area: title; margin: clamp(6px, 1.4svh, 16px) 0 0; max-width: none; text-align: center; font-size: clamp(1.8rem, min(9.8vw, 14svh), 3.7rem); }
   .hero-sub { grid-area: sub; margin: clamp(4px, .8svh, 10px) 0 0; text-align: center; font-size: clamp(.7rem, 3.2vw, .9rem); letter-spacing: .14em; }
@@ -401,7 +401,9 @@ html:not(.js) .beer-stage { gap: 24px; }
   .hero-step:hover::before, .hero-step:focus-visible::before { background: var(--hero-fg); }
   /* Header: over the hero it sits under the centred logo as a lightweight row (hamburger left, language right, about 75% wide, no boxes); once solid it is a slim black bar with the wordmark between them. */
   .site-header:not(.is-solid) { position: absolute; }
-  .site-header:not(.is-solid) .header-inner { min-height: 0; padding-top: calc(var(--m-top) + var(--m-logo) + var(--m-gap)); }
+  .site-header:not(.is-solid) .header-inner { min-height: 0; padding-top: calc(var(--m-top) + (var(--m-logo) - var(--m-nav)) / 2); }
+  /* Snapped to a whole pixel (where round() exists) so the bars and the label are drawn on the same pixel rows. */
+  @supports (padding-top: round(down, 1.5px, 1px)) { .site-header:not(.is-solid) .header-inner { padding-top: round(down, calc(var(--m-top) + (var(--m-logo) - var(--m-nav)) / 2), 1px); } }
   .site-header.is-solid .header-inner { min-height: 56px; padding-top: env(safe-area-inset-top, 0px); }
   .js .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0; width: 75%; margin-inline: auto; padding-inline: 0; }
   .js .nav-menu { grid-column: 1; grid-row: 1; justify-self: start; margin-left: 0; }
@@ -418,6 +420,7 @@ html:not(.js) .beer-stage { gap: 24px; }
   .menu-toggle[aria-expanded="true"] .menu-bars::before { top: 7px; transform: rotate(45deg); }
   .menu-toggle[aria-expanded="true"] .menu-bars::after { top: 7px; transform: rotate(-45deg); }
   .js .site-nav { top: calc(100% + 6px); left: 12.5%; right: auto; width: 75%; text-align: center; }
+  .site-header:not(.is-solid) .site-nav { top: calc(var(--m-top) + var(--m-logo) + var(--m-gap)); }
   .js .site-nav a.nav-home { justify-content: center; }
   .beers-section { padding-block: 52px 72px; }
   /* Phones get the smaller mirrored tile. */
@@ -459,14 +462,14 @@ html:not(.js) .beer-stage { gap: 24px; }
 }
 
 /* Short phones give the can less of the height so the whole hero still fits one screen. */
-@media (max-width: 760px) and (max-height: 700px) { :root { --m-can: 39svh; } }
-@media (max-width: 760px) and (max-height: 620px) { :root { --m-can: 33svh; } }
+@media (max-width: 760px) and (max-height: 700px) { :root { --m-can: 46svh; } }
+@media (max-width: 760px) and (max-height: 620px) { :root { --m-can: 40svh; } }
 
 /* Landscape phones: not enough height for a stack, so the hero becomes two columns - logo, menu row, title and links on the left, the can between its arrows on the right. */
 @media (max-width: 760px) and (max-height: 520px) and (orientation: landscape) {
   :root { --m-logo: clamp(52px, 17svh, 70px); --m-gap: 6px; --m-can: 62svh; }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; grid-template-areas: "mark cans" "title cans" "sub cans" "foot cans"; column-gap: 0; }
-  .hero-mark { margin-bottom: calc(var(--m-gap) + var(--m-nav) + 6px); }
+  .hero-mark { margin-bottom: 8px; }
   .hero-title { margin-top: 2px; font-size: clamp(1.5rem, min(4.4vw, 9svh), 2.6rem); }
   .hero-sub { font-size: clamp(.62rem, 2.1vw, .78rem); }
   .hero-cans { align-self: center; }
