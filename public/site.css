@@ -13,7 +13,7 @@
   --line: #dfcdb5;
   --display: Oswald, 'Arial Narrow', sans-serif;
   --body: Manrope, system-ui, sans-serif;
-  --script: Lobster, cursive;
+  --script: Pacifico, cursive;
   --brand: Montserrat, system-ui, sans-serif;
   --edge: clamp(20px, 5.2vw, 82px);
   /* Colours sampled from the can labels and the sticker logos; the hero and the beer section use them as backgrounds. */
@@ -132,7 +132,7 @@ html:not(.js) .site-header { position: absolute; }
 .hero-copy { position: relative; z-index: 2; padding: var(--header-h) var(--edge) 0 calc(var(--strip) + clamp(28px, 5vw, 96px)); pointer-events: none; }
 .hero-title { margin: 0; max-width: 9em; font: 400 clamp(2.2rem, min(5.2vw, 11svh), 6rem)/1.1 var(--script); letter-spacing: 0; text-transform: none; font-synthesis: none; }
 .hero-sub { margin: clamp(8px, 1.2vw, 16px) 0 0; font: 700 clamp(.95rem, 1.5vw, 1.3rem)/1.2 var(--brand); letter-spacing: .08em; color: var(--hero-fg); }
-.hero-title .line { display: block; overflow: hidden; padding-block: .12em; margin-block: -.12em; }
+.hero-title .line { display: block; overflow: hidden; padding-block: .12em .4em; margin-block: -.12em -.4em; }
 .hero-title .line > span { display: block; }
 /* No underline: the ring is the affordance, and a rule under it made the ring look off the text's line. The small left margin cancels the headline letters' side bearing. */
 .text-link.hero-link { margin: clamp(18px, 2.6vw, 40px) 0 0 .22vw; padding-block: 0; border-bottom: 0; color: var(--hero-fg); pointer-events: auto; }

@@ -136,8 +136,8 @@ export function renderPage({ lang, origin }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
-  <link rel="stylesheet" href="/fonts.css?v=5">
-  <link rel="stylesheet" href="/site.css?v=105">
+  <link rel="stylesheet" href="/fonts.css?v=6">
+  <link rel="stylesheet" href="/site.css?v=106">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=19" defer></script>
 </head>
