@@ -130,7 +130,7 @@ html:not(.js) .site-header { position: absolute; }
 .hero-social { flex-direction: column; gap: 2px; }
 /* The copy box spans the whole hero, so it lets clicks through to the cans and arrows underneath; only its link takes them. */
 .hero-copy { position: relative; z-index: 2; padding: var(--header-h) var(--edge) 0 calc(var(--strip) + clamp(28px, 5vw, 96px)); pointer-events: none; }
-.hero-title { margin: 0; max-width: 9em; font: 400 clamp(2.2rem, min(5.2vw, 11svh), 6rem)/1.1 var(--script); letter-spacing: 0; text-transform: none; font-synthesis: none; }
+.hero-title { margin: 0; max-width: 9em; font: 400 clamp(2.4rem, min(6.4vw, 13svh), 7.4rem)/1.1 var(--script); letter-spacing: 0; text-transform: none; font-synthesis: none; }
 .hero-sub { margin: clamp(8px, 1.2vw, 16px) 0 0; font: 700 clamp(.95rem, 1.5vw, 1.3rem)/1.2 var(--brand); letter-spacing: .08em; color: var(--hero-fg); }
 .hero-title .line { display: block; overflow-x: visible; overflow-y: clip; padding-block: .1em .45em; margin-block: -.1em -.45em; }
 .hero-title .line > span { display: block; }
@@ -349,7 +349,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 }
 
 @media (max-width: 1100px) {
-  .hero-title { font-size: clamp(2.0rem, min(5.8vw, 12svh), 5.2rem); }
+  .hero-title { font-size: clamp(2.2rem, min(6vw, 12.5svh), 6rem); }
   .hero-cans { padding-left: 44%; padding-right: clamp(14px, 3vw, 40px); gap: clamp(10px, 1.6vw, 18px); }
   .hero-can img { height: clamp(220px, 54vh, 520px); height: clamp(220px, 54svh, 520px); }
   .hero-step { width: 48px; height: 48px; }
@@ -357,7 +357,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 
 @media (max-width: 900px) {
   :root { --strip: 68px; }
-  .hero-title { font-size: clamp(1.9rem, min(5.4vw, 12svh), 4.6rem); }
+  .hero-title { font-size: clamp(2.1rem, min(5.8vw, 12svh), 5.4rem); }
   .hero-cans { padding-left: 42%; }
 }
 
@@ -370,7 +370,7 @@ html:not(.js) .beer-stage { gap: 24px; }
   .hero-mark { filter: invert(var(--hero-invert)); transition: filter .4s ease .5s; }
   .hero-mark { grid-area: mark; height: clamp(92px, 25vw, 112px); }
   .hero-copy { display: contents; }
-  .hero-title { grid-area: title; margin-top: calc(var(--header-h) - 12px); max-width: none; font-size: clamp(1.9rem, min(11vw, 16svh), 4.2rem); }
+  .hero-title { grid-area: title; margin-top: calc(var(--header-h) - 12px); max-width: none; font-size: clamp(2.2rem, min(12.5vw, 18svh), 4.8rem); }
   .hero-sub { grid-area: sub; margin: 4px 0 0; }
   .text-link.hero-link { grid-area: foot; justify-self: end; align-self: center; position: relative; z-index: 2; margin: 0; }
   .hero-cans { grid-area: cans; position: relative; inset: auto; gap: clamp(8px, 3vw, 20px); padding: 10px 0 0; }
