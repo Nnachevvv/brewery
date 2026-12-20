@@ -265,7 +265,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 /* The logo with a bow on top stands in the white strip, like the beer stickers do. On phones the strip is gone, so it sits beside the heading instead. */
 .gift-mark, .find-mark, .contact-mark { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: grid; place-items: center; transform: translateY(-50%); }
 .gift-mark .mark-logo, .find-mark .mark-logo { width: calc(var(--strip) - 30px); }
-.contact-mark .mark-logo { width: calc((var(--strip) - 30px) * 1.09); }
+.contact-mark .mark-logo { width: calc((var(--strip) - 30px) * 1.16); }
 .mark-logo { position: relative; display: block; }
 .mark-logo img { width: 100%; height: auto; }
 .mark-logo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -275,7 +275,7 @@ html:not(.js) .beer-stage { gap: 24px; }
 .gift-head { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 22px); margin-bottom: clamp(6px, 1vw, 12px); }
 .gift-copy h2 { font-size: clamp(2rem, 3.3vw, 3.3rem); line-height: .9; letter-spacing: -.02em; white-space: nowrap; }
 .gift-badge .mark-logo, .find-badge .mark-logo { width: 42px; }
-.contact-badge .mark-logo { width: 46px; }
+.contact-badge .mark-logo { width: 49px; }
 .gift-copy p { max-width: 52ch; color: var(--ink); font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.65; }
 .gift-copy .gift-lead { padding-top: clamp(14px, 2vw, 22px); border-top: 3px solid var(--ink); }
 .gift-copy .gift-choose { margin-top: 4px; color: var(--ink); font-weight: 800; }
