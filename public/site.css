@@ -363,22 +363,48 @@ html:not(.js) .beer-stage { gap: 24px; }
   .hero-cans { padding-left: 42%; }
 }
 
-/* Phones: no strip. The logo sits top-left beside the headline, the can sits between its two arrows, the social links close the hero. */
+/* Phones: no strip. The hero fills the screen: centred logo, a hamburger / language row under it, the cans as the focus, a smaller centred slogan, then the social links and the scroll cue. */
 @media (max-width: 760px) {
-  :root { --strip: 0px; }
-  .hero { --stage-w: 100vw; --edge-h: calc(100vw * .3 + 12px); min-height: 0; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "mark title" ". sub" "cans cans" "foot foot"; column-gap: 14px; align-items: start; padding: 12px var(--edge) 14px; }
+  :root {
+    --strip: 0px;
+    --m-top: calc(env(safe-area-inset-top, 0px) + clamp(14px, 2.4svh, 24px));
+    --m-logo: clamp(84px, 11.5svh, 112px);
+    --m-gap: clamp(8px, 1.4svh, 14px);
+    --m-nav: 44px;
+  }
+  .hero { --stage-w: 100vw; --edge-h: calc(100vw * .3 + 12px); min-height: 100vh; min-height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto; grid-template-areas: "mark" "cans" "title" "sub" "foot"; justify-items: center; align-items: start; padding: var(--m-top) var(--edge) calc(env(safe-area-inset-bottom, 0px) + clamp(14px, 2.4svh, 24px)); }
   .liquid-edge { left: -50%; width: 200%; }
   .hero-strip { display: contents; color: var(--hero-fg); }
   .hero-mark { filter: invert(var(--hero-invert)); transition: filter .4s ease .5s; }
-  .hero-mark { grid-area: mark; height: clamp(92px, 25vw, 112px); }
+  .hero-mark { grid-area: mark; justify-self: center; height: var(--m-logo); margin-bottom: calc(var(--m-gap) + var(--m-nav) + clamp(10px, 2.4svh, 24px)); }
   .hero-copy { display: contents; }
-  .hero-title { grid-area: title; margin-top: calc(var(--header-h) - 12px); max-width: none; font-size: clamp(2.2rem, min(12.5vw, 18svh), 4.8rem); }
-  .hero-sub { grid-area: sub; margin: 4px 0 0; }
-  .text-link.hero-link { grid-area: foot; justify-self: end; align-self: center; position: relative; z-index: 2; margin: 0; }
-  .hero-cans { grid-area: cans; position: relative; inset: auto; gap: clamp(8px, 3vw, 20px); padding: 10px 0 0; }
-  .hero-can img { height: clamp(240px, 62vw, 380px); height: clamp(190px, min(62vw, 56svh), 380px); }
-  .hero-social { grid-area: foot; justify-self: start; align-self: center; flex-direction: row; margin-left: -10px; }
+  .hero-title { grid-area: title; margin: clamp(6px, 1.4svh, 16px) 0 0; max-width: none; text-align: center; font-size: clamp(1.8rem, min(9.8vw, 14svh), 3.7rem); }
+  .hero-sub { grid-area: sub; margin: clamp(4px, .8svh, 10px) 0 0; text-align: center; font-size: clamp(.7rem, 3.2vw, .9rem); letter-spacing: .14em; }
+  .text-link.hero-link { grid-area: foot; justify-self: end; align-self: center; position: relative; z-index: 2; margin: clamp(14px, 3svh, 30px) 0 0; }
+  .hero-cans { grid-area: cans; align-self: stretch; width: 100%; position: relative; inset: auto; gap: clamp(8px, 3vw, 20px); padding: 0; }
+  .hero-can img { height: clamp(190px, 56vw, 380px); height: clamp(190px, min(45svh, calc((100vw - 2 * var(--edge) - 96px - 2 * clamp(8px, 3vw, 20px)) / .53)), 460px); }
+  .hero-social { grid-area: foot; justify-self: start; align-self: center; flex-direction: row; margin: clamp(14px, 3svh, 30px) 0 0 -10px; }
   .hero-step { width: 48px; height: 48px; }
+  /* Header: over the hero it sits under the centred logo as a lightweight row (hamburger left, language right, about 75% wide, no boxes); once solid it is a slim black bar with the wordmark between them. */
+  .site-header:not(.is-solid) { position: absolute; }
+  .site-header:not(.is-solid) .header-inner { min-height: 0; padding-top: calc(var(--m-top) + var(--m-logo) + var(--m-gap)); }
+  .site-header.is-solid .header-inner { min-height: 56px; padding-top: env(safe-area-inset-top, 0px); }
+  .js .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0; width: 75%; margin-inline: auto; padding-inline: 0; }
+  .js .nav-menu { grid-column: 1; grid-row: 1; justify-self: start; margin-left: 0; }
+  .js .wordmark { grid-column: 2; grid-row: 1; }
+  .wordmark img { height: 38px; }
+  .language { grid-column: 3; grid-row: 1; justify-self: end; justify-content: flex-end; gap: 0; min-width: var(--m-nav); min-height: var(--m-nav); padding: 0; border: 0; background: none; font-size: .85rem; letter-spacing: .14em; }
+  .language:hover, .site-header.is-solid .language:hover { border-color: transparent; background: none; color: inherit; }
+  .globe { display: none; }
+  .js .menu-toggle { position: relative; justify-content: flex-start; gap: 0; width: var(--m-nav); min-height: var(--m-nav); padding: 0; border: 0; }
+  .js .menu-toggle > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .menu-bars { width: 24px; height: 16px; background: linear-gradient(currentColor, currentColor) 0 7px / 100% 2px no-repeat; transition: background-size .2s ease; }
+  .menu-bars::after { top: 14px; }
+  .menu-toggle[aria-expanded="true"] .menu-bars { background-size: 0 2px; }
+  .menu-toggle[aria-expanded="true"] .menu-bars::before { top: 7px; transform: rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] .menu-bars::after { top: 7px; transform: rotate(-45deg); }
+  .js .site-nav { top: calc(100% + 6px); left: 12.5%; right: auto; width: 75%; text-align: center; }
+  .js .site-nav a.nav-home { justify-content: center; }
   .beers-section { padding-block: 52px 72px; }
   /* Phones get the smaller mirrored tile. */
   .beers-title { font-size: 1.75rem; }
