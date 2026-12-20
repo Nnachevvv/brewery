@@ -137,9 +137,9 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=6">
-  <link rel="stylesheet" href="/site.css?v=112">
+  <link rel="stylesheet" href="/site.css?v=118">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=19" defer></script>
+  <script src="/site.js?v=26" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>

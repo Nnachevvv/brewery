@@ -1,6 +1,7 @@
 :root {
   color-scheme: light;
   --ink: #21130f;
+  --menu: #211713;
   --ink-deep: #160c09;
   --cream: #fff3da;
   --paper: #fffaef;
@@ -57,7 +58,7 @@ figure, p, h1, h2, h3, dl, dd { margin: 0; }
 .skip-link:focus { transform: none; }
 :root { --header-h: 82px; }
 /* Header: transparent over the hero with plain text links, solid black once the hero has scrolled away. */
-.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: transparent; color: var(--hero-fg); transition: background-color .3s ease, color .3s ease; }
+.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: transparent; color: var(--hero-fg); transition: background-color .3s ease, color .1s ease; }
 html:not(.js) .site-header { position: absolute; }
 .site-header.is-solid { background: var(--ink); color: #fff; }
 .header-inner { min-height: var(--header-h); display: flex; align-items: center; gap: 24px; padding-inline: var(--edge); }
@@ -94,14 +95,14 @@ html:not(.js) .site-header { position: absolute; }
 .menu-toggle[aria-expanded="true"] .menu-bars::before { top: 4px; transform: rotate(45deg); }
 .menu-toggle[aria-expanded="true"] .menu-bars::after { top: 4px; transform: rotate(-45deg); }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .header-inner { gap: 10px; }
   .js .site-nav a.nav-home { display: flex; }
   .js .nav-menu { position: static; }
   .js .menu-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 2px solid currentColor; background: transparent; color: inherit; font: 800 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
-  .js .site-nav { position: absolute; top: calc(100% + 10px); right: var(--edge); z-index: 2; display: grid; gap: 0; width: min(300px, calc(100vw - var(--edge) * 2)); padding: 10px 24px 14px; background: #000; color: var(--cream); box-shadow: 0 30px 44px -24px #000c; visibility: hidden; opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .24s ease, transform .34s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .34s; }
+  .js .site-nav { position: absolute; top: calc(100% + 10px); right: var(--edge); z-index: 2; display: grid; gap: 0; width: min(300px, calc(100vw - var(--edge) * 2)); padding: 10px 24px 14px; background: var(--menu); color: var(--cream); box-shadow: 0 30px 44px -24px #000c; visibility: hidden; opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .24s ease, transform .34s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .34s; }
   .js .nav-menu.is-open .site-nav { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity .24s ease, transform .4s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
-  .js .site-nav a { padding: 13px 0; border-bottom: 1px solid #333; color: #cfc2b1; font: 600 1.15rem/1.25 var(--display); letter-spacing: .05em; }
+  .js .site-nav a { padding: 13px 0; border-bottom: 1px solid #3b2d26; color: #cfc2b1; font: 600 1.15rem/1.25 var(--display); letter-spacing: .05em; }
   .js .site-nav a:last-child { border-bottom: 0; }
   .js .site-nav a::after { display: none; }
   .js .site-nav a:hover, .js .site-nav a:focus-visible, .js .site-nav a[aria-current] { color: var(--theme); }
@@ -134,6 +135,10 @@ html:not(.js) .site-header { position: absolute; }
 .hero-sub { margin: clamp(8px, 1.2vw, 16px) 0 0; font: 700 clamp(.95rem, 1.5vw, 1.3rem)/1.2 var(--brand); letter-spacing: .08em; color: var(--hero-fg); }
 .hero-title .line { display: block; overflow-x: visible; overflow-y: clip; padding-block: .1em .45em; margin-block: -.1em -.45em; }
 .hero-title .line > span { display: block; }
+/* Each line and the sub-header own their colour (a custom property the slider times against the drip), so none flips before the liquid reaches it. */
+.hero-title .line, .hero-sub { color: var(--hero-fg); transition: color .1s ease; }
+.hero-title .line.is-crossing, .hero-sub.is-crossing, .hero-link.is-crossing, .site-header.is-crossing .language { text-shadow: 0 0 .12em var(--hero-bg), 0 0 .3em var(--hero-bg), 0 0 .5em var(--hero-bg); }
+.hero-social.is-crossing a, .hero-step.is-crossing, .site-header.is-crossing .menu-bars { filter: drop-shadow(0 0 1px var(--hero-bg)) drop-shadow(0 0 3px var(--hero-bg)); }
 /* No underline: the ring is the affordance, and a rule under it made the ring look off the text's line. The small left margin cancels the headline letters' side bearing. */
 .text-link.hero-link { margin: clamp(18px, 2.6vw, 40px) 0 0 .22vw; padding-block: 0; border-bottom: 0; color: var(--hero-fg); pointer-events: auto; }
 .text-link.hero-link:hover { color: var(--hero-fg); }
@@ -147,6 +152,9 @@ html:not(.js) .site-header { position: absolute; }
 .hero-can img { display: block; width: auto; height: clamp(220px, 60vh, 580px); height: clamp(220px, 60svh, 580px); filter: drop-shadow(0 24px 20px #2a140847); transition: transform .5s var(--glide); }
 .hero-can:hover img, .hero-can:focus-visible img { transform: translateY(-10px); }
 .hero-step { position: relative; z-index: 3; }
+/* While the dropdown menu is open the arrows step aside (they would sit on top of it) and fade back when it closes. */
+.hero .hero-step { transition: background-color .2s ease, color .2s ease, transform .25s var(--glide), opacity .24s ease, visibility 0s; }
+.menu-open .hero .hero-step { opacity: 0; visibility: hidden; pointer-events: none; transition: background-color .2s ease, color .2s ease, transform .25s var(--glide), opacity .24s ease, visibility 0s linear .24s; }
 .eyebrow { display: flex; align-items: center; gap: 11px; color: var(--rust); font-size: .73rem; font-weight: 800; line-height: 1.2; letter-spacing: .17em; text-transform: uppercase; }
 .eyebrow span { width: 25px; height: 2px; flex: none; background: currentColor; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; }
@@ -368,23 +376,29 @@ html:not(.js) .beer-stage { gap: 24px; }
   :root {
     --strip: 0px;
     --m-top: calc(env(safe-area-inset-top, 0px) + clamp(14px, 2.4svh, 24px));
-    --m-logo: clamp(84px, 11.5svh, 112px);
+    --m-logo: clamp(92px, 12.65svh, 123px);
     --m-gap: clamp(8px, 1.4svh, 14px);
     --m-nav: 44px;
+    --m-can: 45svh;
   }
   .hero { --stage-w: 100vw; --edge-h: calc(100vw * .3 + 12px); min-height: 100vh; min-height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto; grid-template-areas: "mark" "cans" "title" "sub" "foot"; justify-items: center; align-items: start; padding: var(--m-top) var(--edge) calc(env(safe-area-inset-bottom, 0px) + clamp(14px, 2.4svh, 24px)); }
   .liquid-edge { left: -50%; width: 200%; }
   .hero-strip { display: contents; color: var(--hero-fg); }
-  .hero-mark { filter: invert(var(--hero-invert)); transition: filter .4s ease .5s; }
+  .hero-mark { filter: invert(var(--hero-invert)); transition: filter .1s ease; }
   .hero-mark { grid-area: mark; justify-self: center; height: var(--m-logo); margin-bottom: calc(var(--m-gap) + var(--m-nav) + clamp(10px, 2.4svh, 24px)); }
   .hero-copy { display: contents; }
   .hero-title { grid-area: title; margin: clamp(6px, 1.4svh, 16px) 0 0; max-width: none; text-align: center; font-size: clamp(1.8rem, min(9.8vw, 14svh), 3.7rem); }
   .hero-sub { grid-area: sub; margin: clamp(4px, .8svh, 10px) 0 0; text-align: center; font-size: clamp(.7rem, 3.2vw, .9rem); letter-spacing: .14em; }
   .text-link.hero-link { grid-area: foot; justify-self: end; align-self: center; position: relative; z-index: 2; margin: clamp(14px, 3svh, 30px) 0 0; }
   .hero-cans { grid-area: cans; align-self: stretch; width: 100%; position: relative; inset: auto; gap: clamp(8px, 3vw, 20px); padding: 0; }
-  .hero-can img { height: clamp(190px, 56vw, 380px); height: clamp(190px, min(45svh, calc((100vw - 2 * var(--edge) - 96px - 2 * clamp(8px, 3vw, 20px)) / .53)), 460px); }
-  .hero-social { grid-area: foot; justify-self: start; align-self: center; flex-direction: row; margin: clamp(14px, 3svh, 30px) 0 0 -10px; }
-  .hero-step { width: 48px; height: 48px; }
+  .hero-can img { height: clamp(190px, 56vw, 380px); height: clamp(150px, min(var(--m-can), calc((100vw - 2 * var(--edge) - 88px - 2 * clamp(8px, 3vw, 20px)) / .53)), 460px); }
+  .hero-social { grid-area: foot; justify-self: start; align-self: center; flex-direction: row; margin: clamp(14px, 3svh, 30px) 0 0 -10px; color: var(--hero-fg); transition: color .1s ease; }
+  .hero-social svg { width: 21px; height: 21px; }
+  /* The arrows are 44px touch targets that draw a 40px ring, equally far from the can on both sides. */
+  .hero-step { width: 44px; height: 44px; border: 0; background: none; }
+  .hero-step::before { position: absolute; inset: 2px; border: 2px solid currentColor; border-radius: 50%; background: transparent; content: ''; transition: background-color .2s ease; }
+  .hero-step:hover, .hero-step:focus-visible { background: none; }
+  .hero-step:hover::before, .hero-step:focus-visible::before { background: var(--hero-fg); }
   /* Header: over the hero it sits under the centred logo as a lightweight row (hamburger left, language right, about 75% wide, no boxes); once solid it is a slim black bar with the wordmark between them. */
   .site-header:not(.is-solid) { position: absolute; }
   .site-header:not(.is-solid) .header-inner { min-height: 0; padding-top: calc(var(--m-top) + var(--m-logo) + var(--m-gap)); }
@@ -442,6 +456,41 @@ html:not(.js) .beer-stage { gap: 24px; }
 
 @media (max-width: 350px) {
   .social-card { padding: 16px; }
+}
+
+/* Short phones give the can less of the height so the whole hero still fits one screen. */
+@media (max-width: 760px) and (max-height: 700px) { :root { --m-can: 39svh; } }
+@media (max-width: 760px) and (max-height: 620px) { :root { --m-can: 33svh; } }
+
+/* Landscape phones: not enough height for a stack, so the hero becomes two columns - logo, menu row, title and links on the left, the can between its arrows on the right. */
+@media (max-width: 760px) and (max-height: 520px) and (orientation: landscape) {
+  :root { --m-logo: clamp(52px, 17svh, 70px); --m-gap: 6px; --m-can: 62svh; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; grid-template-areas: "mark cans" "title cans" "sub cans" "foot cans"; column-gap: 0; }
+  .hero-mark { margin-bottom: calc(var(--m-gap) + var(--m-nav) + 6px); }
+  .hero-title { margin-top: 2px; font-size: clamp(1.5rem, min(4.4vw, 9svh), 2.6rem); }
+  .hero-sub { font-size: clamp(.62rem, 2.1vw, .78rem); }
+  .hero-cans { align-self: center; }
+  .hero-can img { height: clamp(130px, min(var(--m-can), calc(((100vw - 2 * var(--edge)) / 2 - 88px - 2 * clamp(8px, 3vw, 20px)) / .53)), 320px); }
+  .hero-social { align-self: end; margin-top: 8px; }
+  .text-link.hero-link { align-self: end; margin-top: 8px; }
+  .site-header:not(.is-solid) .header-inner { width: calc((100% - 2 * var(--edge)) / 2); margin-inline: var(--edge) auto; }
+  .js .site-header:not(.is-solid) .site-nav { left: var(--edge); width: calc((100% - 2 * var(--edge)) / 2); padding-block: 4px 6px; }
+  .js .site-nav a { padding-block: 8px; font-size: 1rem; }
+}
+
+/* Wide but short screens (landscape phones above 760px): fill exactly one screen so the strip's social links are not cut off. */
+@media (min-width: 761px) and (max-height: 480px) {
+  .hero { min-height: 100vh; min-height: 100svh; }
+  .hero-strip { padding-block: 14px 8px; }
+  .hero-mark { height: clamp(72px, 24svh, 104px); }
+  .hero-social a { width: 40px; height: 40px; }
+}
+
+/* Under 360px the social icons and the details link no longer fit side by side: stack them, both centred. */
+@media (max-width: 359px) {
+  .hero { grid-template-rows: auto 1fr auto auto auto auto; grid-template-areas: "mark" "cans" "title" "sub" "social" "foot"; }
+  .hero-social { grid-area: social; justify-self: center; margin: clamp(10px, 2svh, 18px) 0 0; }
+  .text-link.hero-link { grid-area: foot; justify-self: center; margin: 2px 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -10,9 +10,13 @@ let menuOpen = false;
 let lastInput = 'pointer';
 
 function setMenu(open) {
+  if (open === menuOpen) return;
   menuOpen = open;
   menu.setAttribute('aria-expanded', String(open));
   navMenu.classList.toggle('is-open', open);
+  // The hero hides its arrows and holds its timer while the dropdown is open.
+  document.documentElement.classList.toggle('menu-open', open);
+  document.dispatchEvent(new CustomEvent('menutoggle', { detail: open }));
 }
 
 menu.hidden = false;
@@ -36,9 +40,10 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// The language link keeps the chosen beer (?beer=) and the section (#hash) in its address, and remembers where on the page the visitor is.
 const languagePath = language.getAttribute('href');
 function updateAnchor() {
-  language.setAttribute('href', languagePath + location.hash);
+  language.setAttribute('href', languagePath + location.search + location.hash);
   for (const link of navigation.querySelectorAll('a')) {
     if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -46,6 +51,31 @@ function updateAnchor() {
 }
 updateAnchor();
 window.addEventListener('hashchange', updateAnchor);
+
+// Both languages have the same sections in the same order, so the place on the page is stored as a section index plus the offset inside it.
+const pageSections = [...document.querySelectorAll('main section, footer')];
+const scrollKey = 'bravehopsScroll';
+language.addEventListener('click', () => {
+  let index = 0;
+  pageSections.forEach((section, i) => { if (section.getBoundingClientRect().top <= 1) index = i; });
+  const offset = -pageSections[index].getBoundingClientRect().top;
+  try { sessionStorage.setItem(scrollKey, JSON.stringify({ index, offset, top: scrollY, at: Date.now() })); } catch {}
+});
+function restoreScroll() {
+  let saved = null;
+  try {
+    saved = JSON.parse(sessionStorage.getItem(scrollKey));
+    sessionStorage.removeItem(scrollKey);
+  } catch {}
+  if (!saved || Date.now() - saved.at > 15000) return;
+  const place = () => {
+    const section = pageSections[saved.index];
+    const top = section ? section.getBoundingClientRect().top + scrollY + saved.offset : saved.top;
+    scrollTo({ top, behavior: 'instant' });
+  };
+  place();
+  addEventListener('load', place, { once: true });
+}
 
 // "Our Craft Beer": the can stickers in the sidebar swap the can, text and section colour together; without JS both panels simply stack.
 function setupBeers(section) {
@@ -72,6 +102,12 @@ function setupBeers(section) {
         if (!fromHero) document.dispatchEvent(new CustomEvent('beerpick', { detail: id }));
       }
     }
+    // The address always names the beer on show (?beer=), so a reload or the language link opens on the same beer.
+    const url = new URL(location.href);
+    if (id === tabs[0].dataset.beerTab) url.searchParams.delete('beer');
+    else url.searchParams.set('beer', id);
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    updateAnchor();
   }
 
   tabList.setAttribute('role', 'tablist');
@@ -109,7 +145,8 @@ function setupBeers(section) {
   window.addEventListener('hashchange', fromHash);
   // The beer the hero shows is the beer this section opens on.
   document.addEventListener('heropick', (event) => select(event.detail, false, true));
-  select(tabs[0].dataset.beerTab);
+  const requested = new URLSearchParams(location.search).get('beer');
+  select(tabs.some((tab) => tab.dataset.beerTab === requested) ? requested : tabs[0].dataset.beerTab);
   fromHash();
   tabList.hidden = false;
   section.classList.add('is-tabbed');
@@ -150,6 +187,9 @@ function setupHero(section) {
   let busy = true;
   let autoplay = !reduceMotion.matches;
   let held = false;
+  // The timer also waits while the dropdown menu is open; the autoplay choice itself is left alone, so it resumes as it was.
+  let menuHold = false;
+  document.addEventListener('menutoggle', (event) => { menuHold = event.detail; });
   if (indexOf(want) > 0) autoplay = false;
 
   const liquids = (index) => [...sheets[index].querySelectorAll('.liquid')];
@@ -161,11 +201,78 @@ function setupHero(section) {
     for (const element of elements) element.classList.remove('no-anim');
   }
 
+  // Opened on the second beer (a reload or the language link keeps ?beer=): start on it instead of gliding over from the first.
+  const initial = indexOf(want);
+  if (initial > 0) {
+    silently([...cans, ...sheets.flatMap((_, index) => liquids(index))], () => {
+      cans.forEach((can, index) => {
+        can.dataset.side = index === initial ? 'active' : index < initial ? 'before' : 'after';
+        can.setAttribute('aria-hidden', String(index !== initial));
+        can.tabIndex = index === initial ? 0 : -1;
+      });
+      sheets.forEach((sheet, index) => {
+        sheet.classList.toggle('is-top', index === initial);
+        for (const liquid of liquids(index)) liquid.classList.toggle('is-in', index === initial);
+      });
+    });
+    details.setAttribute('href', cans[initial].getAttribute('href'));
+    current = initial;
+  }
+
+  // Foreground colours follow the liquid. Each piece of text, logo, arrow and icon is pinned (as custom properties on itself) and, on every
+  // frame of the drip, takes the colours of whichever sheet has passed its centre: the old beer's colours below the drip, ink on the
+  // cream foam, and the new beer's colours once its colour sheet is over it. Nothing is ever cream on cream or dark on green.
+  const tones = { gold: ['var(--ink)', 'var(--apricot)', '0'], lime: ['var(--cream)', 'var(--pine)', '1'] };
+  const tinted = [header, section.querySelector('.hero-mark'), ...section.querySelectorAll('.hero-title .line'), section.querySelector('.hero-sub'), details, section.querySelector('.hero-social'), ...steps].filter(Boolean);
+  const applied = new Map();
+  const tone = (element, theme) => {
+    if (applied.get(element) === theme) return;
+    applied.set(element, theme);
+    const [fg, bg, invert] = tones[theme] || tones.lime;
+    element.style.setProperty('--hero-fg', fg);
+    element.style.setProperty('--hero-bg', bg);
+    element.style.setProperty('--hero-invert', invert);
+  };
+  let colourFrame = 0;
+  function syncColours(from, to) {
+    cancelAnimationFrame(colourFrame);
+    const fromTheme = sheets[from].dataset.theme;
+    const toTheme = sheets[to].dataset.theme;
+    const foam = sheets[to].querySelector('.liquid-foam .liquid-body');
+    const color = sheets[to].querySelector('.liquid-color .liquid-body');
+    const edge = sheets[to].querySelector('.liquid-edge').getBoundingClientRect().height;
+    // A sheet is solid under a piece once its body, plus the flat top of the drippy edge (about a quarter of it), is below the piece's centre (the piece is half on each colour for about half the time instead of most of it).
+    const covers = (body, y) => body.getBoundingClientRect().bottom + edge * 0.25 >= y;
+    const targets = tinted.map((element) => [element, element === header ? language : element]);
+    const started = performance.now();
+    const frame = (now) => {
+      for (const [element, target] of targets) {
+        const box = target.getBoundingClientRect();
+        const y = box.top + box.height / 2;
+        tone(element, covers(color, y) ? toTheme : covers(foam, y) ? 'gold' : fromTheme);
+        // While a drip front is inside the piece it is half on each colour: a halo in the other tone keeps both halves readable.
+        const front = (body) => { const edgeY = body.getBoundingClientRect().bottom + edge * 0.25; return edgeY > box.top && edgeY < box.bottom; };
+        element.classList.toggle('is-crossing', front(foam) || front(color));
+      }
+      if (now - started < 1800) {
+        colourFrame = requestAnimationFrame(frame);
+      } else {
+        for (const element of tinted) {
+          for (const name of ['--hero-fg', '--hero-bg', '--hero-invert']) element.style.removeProperty(name);
+          element.classList.remove('is-crossing');
+        }
+        applied.clear();
+      }
+    };
+    frame(started);
+  }
+
   function show(to, step) {
     if (busy || to === current) return;
     busy = true;
     const from = current;
     current = to;
+    syncColours(from, to);
     silently([cans[to], ...liquids(to)], () => {
       cans[to].dataset.side = step > 0 ? 'after' : 'before';
       for (const liquid of liquids(to)) liquid.classList.remove('is-in');
@@ -229,7 +336,7 @@ function setupHero(section) {
   section.addEventListener('focusout', () => { held = false; });
   reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) autoplay = false; });
   setInterval(() => {
-    if (autoplay && !held && !busy && !document.hidden && !section.classList.contains('is-paused')) move(1);
+    if (autoplay && !held && !menuHold && !busy && !document.hidden && !section.classList.contains('is-paused')) move(1);
   }, 6500);
 
   document.addEventListener('beerpick', (event) => {
@@ -246,3 +353,6 @@ function setupHero(section) {
 }
 
 if (hero) setupHero(hero);
+
+// After a language switch, return to the section and offset the visitor was reading.
+restoreScroll();
