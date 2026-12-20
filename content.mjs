@@ -146,7 +146,7 @@ export const copy = {
     nav: ['Our Beers', 'Gift Boxes', 'Where to Find Us', 'Contact Us'],
     home: 'Home',
     heroTitle: ['Enjoy', 'the moment'],
-    heroSub: 'WITH BULGARIAN LIVE BEER',
+    heroSub: 'WITH BULGARIAN CRAFT BEER',
     heroAction: 'Beer details',
     heroSlider: { previous: 'Previous beer', next: 'Next beer' },
     beersTitle: 'Our Craft Beer',
