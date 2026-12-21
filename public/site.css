@@ -103,8 +103,9 @@ html:not(.js) .site-header { position: absolute; }
   html:not(.js) .site-nav { flex-wrap: wrap; gap: 4px 18px; }
 }
 
-/* Hero: one static composition on warm peach - headline and button on the left, the two tilted cans on the right, translucent bubbles
-   scattered over the peach (page.mjs). Nothing moves; the section only grows when the screen is too short for the content. */
+/* Hero: one composition on warm peach - headline and button on the left, the two tilted cans on the right, translucent bubbles
+   scattered over the peach (page.mjs) that slowly float upward (animation in the no-preference motion block at the end). The section
+   only grows when the screen is too short for the content. */
 .hero { --title: clamp(2.2rem, min(6.53vw, 10.4svh), 7rem); --can: clamp(220px, min(35vw, 56svh), 640px); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 100vh; min-height: max(100svh, 540px); padding: var(--header-h) calc(var(--edge) * 1.1) 36px calc(var(--strip) + var(--edge)); overflow: hidden; background: var(--peach); color: var(--ink); }
 .hero-bubbles { position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--strip); width: calc(100% - var(--strip)); height: 100%; pointer-events: none; }
 .hero-bubbles-tall { display: none; }
@@ -455,6 +456,19 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 
 @media (prefers-reduced-motion: no-preference) {
   .button[aria-busy="true"]::after { animation: button-spin .8s linear infinite; }
+  .bubble { animation: bubble-float 11s ease-in-out infinite both; animation-delay: -4s; --rise: 90px; --sway: 8px; }
+  .hero-bubbles > svg:nth-of-type(6n+1) > .bubble { animation-duration: 9s; animation-delay: -1s; --rise: 70px; --sway: 6px; }
+  .hero-bubbles > svg:nth-of-type(6n+2) > .bubble { animation-duration: 13s; animation-delay: -8s; --rise: 120px; --sway: -9px; }
+  .hero-bubbles > svg:nth-of-type(6n+3) > .bubble { animation-duration: 10s; animation-delay: -5s; --rise: 85px; --sway: 10px; }
+  .hero-bubbles > svg:nth-of-type(6n+4) > .bubble { animation-duration: 15s; animation-delay: -11s; --rise: 130px; --sway: -7px; }
+  .hero-bubbles > svg:nth-of-type(6n+5) > .bubble { animation-duration: 12s; animation-delay: -2s; --rise: 100px; --sway: 5px; }
+}
+@keyframes bubble-float {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  50% { transform: translate(var(--sway), calc(var(--rise) * -.5)); }
+  85% { opacity: 1; }
+  100% { transform: translate(calc(var(--sway) * -.6), calc(var(--rise) * -1)); opacity: 0; }
 }
 @keyframes button-spin { to { transform: rotate(360deg); } }
 

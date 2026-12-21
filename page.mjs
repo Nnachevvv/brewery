@@ -24,7 +24,8 @@ const heroBeers = beers.slice(0, 2);
 
 // Hero bubbles: translucent rings scattered over the peach area, drawn in an SVG whose sizes are fixed px and positions are percentages,
 // so the sizes stay the same on every screen. The generator is seeded (same page every time) and keeps clear of the `quiet` boxes
-// ([x1, y1, x2, y2] in %) where the headline, sub-headline and button sit. Wide screens and phones get their own set.
+// ([x1, y1, x2, y2] in %) where the headline, sub-headline and button sit. Wide screens and phones get their own set. Each bubble sits in a
+// `.bubble` group that site.css floats upward (six speed/sway variants chosen by position in the set).
 function bubbles(id, count, quiet, seed) {
   let state = seed;
   const random = () => {
@@ -42,7 +43,7 @@ function bubbles(id, count, quiet, seed) {
     if (circles.some((c) => Math.hypot((c.x - x) * 14, (c.y - y) * 9) < 70)) continue;
     circles.push({ x, y, r, opacity });
   }
-  return `<svg class="hero-bubbles hero-bubbles-${id}" aria-hidden="true" focusable="false"><defs><radialGradient id="bubble-${id}" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></radialGradient></defs>${circles.map(({ x, y, r, opacity }) => `<svg x="${x.toFixed(1)}%" y="${y.toFixed(1)}%" width="1" height="1" overflow="visible" opacity="${opacity}"><circle r="${r}" fill="url(#bubble-${id})" stroke="#fff" stroke-opacity=".85"/>${r >= 8 ? `<circle cx="${(-r * 0.38).toFixed(1)}" cy="${(-r * 0.4).toFixed(1)}" r="${(r * 0.14).toFixed(1)}" fill="#fff" fill-opacity=".8"/>` : ''}</svg>`).join('')}</svg>`;
+  return `<svg class="hero-bubbles hero-bubbles-${id}" aria-hidden="true" focusable="false"><defs><radialGradient id="bubble-${id}" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></radialGradient></defs>${circles.map(({ x, y, r, opacity }) => `<svg x="${x.toFixed(1)}%" y="${y.toFixed(1)}%" width="1" height="1" overflow="visible" opacity="${opacity}"><g class="bubble"><circle r="${r}" fill="url(#bubble-${id})" stroke="#fff" stroke-opacity=".85"/>${r >= 8 ? `<circle cx="${(-r * 0.38).toFixed(1)}" cy="${(-r * 0.4).toFixed(1)}" r="${(r * 0.14).toFixed(1)}" fill="#fff" fill-opacity=".8"/>` : ''}</g></svg>`).join('')}</svg>`;
 }
 const heroBubbles = bubbles('wide', 40, [[3, 26, 58, 80]], 7) + bubbles('tall', 30, [[0, 12, 100, 36], [10, 80, 90, 94]], 11);
 
@@ -204,7 +205,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=130">
+  <link rel="stylesheet" href="/site.css?v=131">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=27" defer></script>
 </head>
