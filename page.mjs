@@ -40,12 +40,12 @@ function bubbles(id, count, quiet, seed) {
     const r = radii[Math.floor(random() * random() * radii.length)];
     const opacity = (0.35 + random() * 0.55).toFixed(2);
     if (quiet.some(([x1, y1, x2, y2]) => x > x1 && x < x2 && y > y1 && y < y2)) continue;
-    if (circles.some((c) => Math.hypot((c.x - x) * 14, (c.y - y) * 9) < 70)) continue;
+    if (circles.some((c) => Math.hypot((c.x - x) * 14, (c.y - y) * 9) < 46)) continue;
     circles.push({ x, y, r, opacity });
   }
   return `<svg class="hero-bubbles hero-bubbles-${id}" aria-hidden="true" focusable="false"><defs><radialGradient id="bubble-${id}" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></radialGradient></defs>${circles.map(({ x, y, r, opacity }) => `<svg x="${x.toFixed(1)}%" y="${y.toFixed(1)}%" width="1" height="1" overflow="visible" opacity="${opacity}"><g class="bubble"><circle r="${r}" fill="url(#bubble-${id})" stroke="#fff" stroke-opacity=".85"/>${r >= 8 ? `<circle cx="${(-r * 0.38).toFixed(1)}" cy="${(-r * 0.4).toFixed(1)}" r="${(r * 0.14).toFixed(1)}" fill="#fff" fill-opacity=".8"/>` : ''}</g></svg>`).join('')}</svg>`;
 }
-const heroBubbles = bubbles('wide', 40, [[3, 26, 58, 80]], 7) + bubbles('tall', 30, [[0, 12, 100, 36], [10, 80, 90, 94]], 11);
+const heroBubbles = bubbles('wide', 80, [[3, 26, 58, 80]], 7) + bubbles('tall', 60, [[0, 12, 100, 36], [10, 80, 90, 94]], 11);
 
 const heroCans = (lang) => heroBeers.map((beer, index) => `
           <span class="hero-can hero-can-${index ? 'right' : 'left'}">
@@ -205,7 +205,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=131">
+  <link rel="stylesheet" href="/site.css?v=132">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=27" defer></script>
 </head>

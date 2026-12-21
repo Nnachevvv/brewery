@@ -385,10 +385,11 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 }
 
 /* Phones: the white rail narrows to 48px and the whole hero becomes one centred column on the peach - headline, sub-headline, the two
-   cans side by side, then the button. The rail keeps the logo, the menu button, the language switch and (at the bottom) the social links. */
+   cans side by side, then the button. The rail keeps the logo and (at the bottom) the social links; the menu button and language switch
+   sit in the usual header across the top of the peach. */
 @media (max-width: 760px) {
   :root { --strip: 48px; --bar: 56px; --m-top: clamp(14px, 2.5svh, 22px); --m-logo: clamp(60px, 8.4svh, 71px); }
-  .hero { --title: clamp(1.9rem, 11.5vw, 3.4rem); --can: clamp(150px, min(64vw, 30svh), 340px); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; min-height: max(100svh, 640px); padding: 40px 20px 72px calc(var(--strip) + 20px); text-align: center; }
+  .hero { --title: clamp(1.9rem, 11.5vw, 3.4rem); --can: clamp(150px, min(64vw, 30svh), 340px); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; min-height: max(100svh, 640px); padding: 84px 20px 72px calc(var(--strip) + 20px); text-align: center; }
   .hero-bubbles-wide { display: none; }
   .hero-bubbles-tall { display: block; }
   .hero-strip { padding-block: var(--m-top) calc(env(safe-area-inset-bottom, 0px) + 16px); }
@@ -399,26 +400,20 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   .hero-sub { order: 2; margin-top: 18px; font-size: clamp(.68rem, 3.1vw, .9rem); letter-spacing: .15em; }
   .hero-cans { order: 3; margin-top: clamp(40px, 11svh, 96px); padding-top: 0; }
   .hero-link { order: 4; margin-top: clamp(40px, 9svh, 76px); min-height: 49px; }
-  /* The rail holds the menu button and the language switch under the logo; once the header turns solid it is the usual black bar. */
-  .site-header:not(.is-solid) { position: absolute; right: auto; width: var(--strip); }
-  .js .site-header:not(.is-solid) .header-inner { flex-direction: column; justify-content: flex-start; gap: 4px; min-height: 0; padding: calc(var(--m-top) + var(--m-logo) + 14px) 0 0; }
-  .js .site-header:not(.is-solid) .nav-menu { position: relative; margin-left: 0; }
-  .js .site-header:not(.is-solid) .site-nav { top: 0; left: calc(100% + 6px); right: auto; width: min(300px, calc(100vw - var(--strip) - 16px)); }
+  .site-header:not(.is-solid) { position: absolute; left: var(--strip); }
+  .site-header:not(.is-solid) .header-inner { min-height: 68px; gap: 10px; padding-inline: 14px; padding-top: env(safe-area-inset-top, 0px); }
   .site-header.is-solid .header-inner { min-height: 56px; padding-top: env(safe-area-inset-top, 0px); }
   .js .site-header.is-solid .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0; width: 75%; margin-inline: auto; padding-inline: 0; }
   .js .site-header.is-solid .nav-menu { grid-column: 1; grid-row: 1; justify-self: start; margin-left: 0; }
   .js .site-header.is-solid .wordmark { grid-column: 2; grid-row: 1; }
   .js .site-header.is-solid .language { grid-column: 3; grid-row: 1; justify-self: end; }
   .wordmark img { height: 38px; }
-  .language { flex-direction: column; justify-content: center; gap: 2px; width: var(--strip); min-height: 52px; padding: 0; border: 0; background: none; font-size: .78rem; letter-spacing: .08em; }
-  .language:hover, .site-header.is-solid .language:hover { border-color: transparent; background: none; color: inherit; }
-  .site-header.is-solid .language { width: auto; min-width: 44px; flex-direction: row; align-items: center; justify-content: flex-end; font-size: .85rem; letter-spacing: .14em; }
+  /* Over the hero the header is the desktop one (bordered Menu button and language switch on the right of the peach); once solid it is the compact bar. */
+  .site-header.is-solid .language { width: auto; min-width: 44px; padding: 0; border: 0; justify-content: flex-end; font-size: .85rem; letter-spacing: .14em; }
+  .site-header.is-solid .language:hover { border-color: transparent; background: none; color: inherit; }
   .site-header.is-solid .globe { display: none; }
-  .globe { width: 18px; height: 18px; }
-  .globe::after { inset: 7px 0 auto; }
-  .js .menu-toggle { position: relative; justify-content: center; gap: 0; width: var(--strip); min-height: 44px; padding: 0; border: 0; }
-  .site-header.is-solid .menu-toggle { justify-content: flex-start; width: 44px; }
-  .js .menu-toggle > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .js .site-header.is-solid .menu-toggle { position: relative; justify-content: flex-start; gap: 0; width: 44px; padding: 0; border: 0; }
+  .js .site-header.is-solid .menu-toggle > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .menu-bars { width: 24px; height: 16px; }
   .menu-bars::before, .menu-bars::after { transition: top .25s ease, transform .3s var(--glide), opacity .2s ease; }
   .menu-bars::before { top: 0; box-shadow: 0 7px 0 currentColor; }
@@ -428,7 +423,7 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   .js .site-header.is-solid .site-nav { top: calc(100% + 6px); left: 12.5%; right: auto; width: 75%; text-align: center; }
   .js .site-nav a.nav-home { justify-content: center; }
   html:not(.js) .site-header:not(.is-solid) { left: var(--strip); right: 0; width: auto; }
-  html:not(.js) .hero { padding-top: 150px; }
+  html:not(.js) .hero { padding-top: 110px; }
   .gift-copy { gap: 12px; }
   .gift-mark, .find-mark, .contact-mark { display: none; }
   .gift-copy h2, .find-head h2, .contact-head h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
