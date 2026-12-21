@@ -275,7 +275,8 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 /* Gift Box: the heading with the logo beside it, the copy under them, and two photos shown side by side (stacked on phones). */
 .gift-section { position: relative; background: var(--peach); }
 /* The logo with a bow on top stands in the white strip, like the beer stickers do (also on phones, where the strip is 48px wide). */
-.gift-mark, .find-mark, .contact-mark { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: grid; place-items: center; transform: translateY(-50%); }
+.gift-mark, .find-mark, .contact-mark { position: absolute; z-index: 2; top: clamp(70px, 8vw, 116px); right: 100%; width: var(--strip); display: grid; place-items: center; }
+.find-mark, .contact-mark { top: calc(clamp(70px, 8vw, 116px) + 12px); }
 .gift-mark .mark-logo, .find-mark .mark-logo { width: calc(var(--strip) - 30px); }
 .contact-mark .mark-logo { width: calc((var(--strip) - 30px) * 1.16); }
 .mark-logo { position: relative; display: block; }
@@ -417,7 +418,7 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   html:not(.js) .hero { padding-top: 110px; }
   .gift-copy { gap: 12px; }
   /* The section mark stands in the white rail at the start of each section, level with its heading (top padding 70px, 58px under 700px). */
-  .gift-mark, .find-mark, .contact-mark { top: 70px; transform: none; }
+  .gift-mark, .find-mark, .contact-mark { top: 70px; }
   .find-mark, .contact-mark { top: 82px; }
   .gift-mark .mark-logo, .find-mark .mark-logo { width: 32px; }
   .contact-mark .mark-logo { width: 36px; }

@@ -204,7 +204,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=137">
+  <link rel="stylesheet" href="/site.css?v=138">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=27" defer></script>
 </head>
