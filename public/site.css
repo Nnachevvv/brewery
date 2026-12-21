@@ -420,7 +420,9 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   html:not(.js) .site-header:not(.is-solid) { left: var(--strip); right: 0; width: auto; }
   html:not(.js) .hero { padding-top: 110px; }
   .gift-copy { gap: 12px; }
-  /* Like on desktop: the section mark stands in the white rail beside the section and the heading is shown. */
+  /* The section mark stands in the white rail at the start of each section, level with its heading (top padding 70px, 58px under 700px). */
+  .gift-mark, .find-mark, .contact-mark { top: 70px; transform: none; }
+  .find-mark, .contact-mark { top: 82px; }
   .gift-mark .mark-logo, .find-mark .mark-logo { width: 32px; }
   .contact-mark .mark-logo { width: 36px; }
   .gift-copy h2, .find-head h2, .contact-head h2 { font-size: clamp(1.7rem, 8.4vw, 2.4rem); white-space: normal; text-align: center; }
@@ -430,6 +432,8 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   .button { min-height: 47px; padding: 9px 13px; gap: 10px; font-size: .79rem; }
   .text-link { font-size: .79rem; }
   .section { padding-block: 58px; }
+  .gift-mark { top: 58px; }
+  .find-mark, .contact-mark { top: 70px; }
   .section-heading { margin-bottom: 23px; gap: 14px; }
   .find-grid { grid-template-columns: 1fr; }
   .place-icon { margin-bottom: 15px; }
