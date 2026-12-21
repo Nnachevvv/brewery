@@ -14,21 +14,17 @@
   --line: #dfcdb5;
   --display: Oswald, 'Arial Narrow', sans-serif;
   --body: Manrope, system-ui, sans-serif;
-  --script: Pacifico, cursive;
-  --brand: Montserrat, system-ui, sans-serif;
   --edge: clamp(20px, 5.2vw, 82px);
-  /* Colours sampled from the can labels and the sticker logos; the hero and the beer section use them as backgrounds. */
-  --green: #afb63b;
-  /* Section identities: the hero and the beer panels take soft mint or apricot with the beer; every other section has its own fixed colour. */
+  /* Section identities: the hero is peach, the beer selector sheet cream, every other section has its own fixed colour. */
   --mint: #cfe8d5;
   --apricot: #fbd5a8;
   --pine: #1f4a3a;
   --pine-deep: #153629;
   --gift: #f3dcb0;
-  --orange: #e89d22;
   --green-deep: #6a7942;
   --orange-deep: #d4512b;
-  --foam: #fff1d0;
+  --peach: #fbd5ac;
+  --sheet: #fff4dd;
   --glide: cubic-bezier(.2, .8, .2, 1);
   /* Width of the white strip on the left of the hero and of every section below it. */
   --strip: clamp(68px, 5.6vw, 92px);
@@ -36,13 +32,10 @@
 /* site.js sets data-theme on <html> (lime or gold) from the selected beer. --theme is the soft accent (selection, hovers on black),
    --theme-deep the darker accent; the section backgrounds do not follow it. */
 :root { --theme: var(--mint); --theme-deep: var(--green-deep); }
-/* The hero's own colours: deep pine with cream text for Easy Breezy, light apricot with espresso text for Made to Share. */
-:root { --hero-fg: var(--cream); --hero-bg: var(--pine); --hero-invert: 1; }
-:root[data-theme="gold"] { --hero-fg: var(--ink); --hero-bg: var(--apricot); --hero-invert: 0; }
 :root[data-theme="gold"] { --theme: var(--apricot); --theme-deep: var(--orange-deep); }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--scroll-pad); }
 body { margin: 0; background: var(--cream); color: var(--ink); font: 500 1rem/1.65 var(--body); }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -56,9 +49,9 @@ figure, p, h1, h2, h3, dl, dd { margin: 0; }
 .container { width: min(100% - var(--edge) * 2, 1320px); margin-inline: auto; }
 .skip-link { position: fixed; top: 10px; left: 10px; z-index: 20; transform: translateY(-180%); padding: 10px 16px; background: var(--amber); color: var(--ink); }
 .skip-link:focus { transform: none; }
-:root { --header-h: 82px; }
+:root { --header-h: 82px; --bar: 82px; --scroll-pad: 85px; }
 /* Header: transparent over the hero with plain text links, solid black once the hero has scrolled away. */
-.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: transparent; color: var(--hero-fg); transition: background-color .3s ease, color .1s ease; }
+.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: transparent; color: var(--ink); transition: background-color .3s ease, color .1s ease; }
 html:not(.js) .site-header { position: absolute; }
 .site-header.is-solid { background: var(--ink); color: #fff; }
 .header-inner { min-height: var(--header-h); display: flex; align-items: center; gap: 24px; padding-inline: var(--edge); }
@@ -70,8 +63,8 @@ html:not(.js) .site-header { position: absolute; }
 .nav-menu { position: relative; display: flex; align-items: center; margin-left: auto; }
 .site-nav { display: flex; align-items: center; gap: clamp(22px, 3.2vw, 48px); }
 .site-nav a { position: relative; padding-block: 12px; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-.site-nav a::after { position: absolute; content: ''; left: 0; right: 0; bottom: 6px; height: 2px; background: currentColor; transition: height .2s ease; }
-.site-nav a:hover::after, .site-nav a:focus-visible::after, .site-nav a[aria-current]::after { height: 4px; }
+.site-nav a::after { position: absolute; content: ''; left: 0; right: 0; bottom: 6px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s var(--glide); }
+.site-nav a:hover::after, .site-nav a:focus-visible::after, .site-nav a[aria-current]::after { transform: none; }
 .site-nav a.nav-home { display: inline-flex; align-items: center; gap: 8px; }
 .nav-home svg { width: 17px; height: 17px; flex: none; }
 /* Social links: 44px touch targets that take their colour from the parent. */
@@ -110,51 +103,33 @@ html:not(.js) .site-header { position: absolute; }
   html:not(.js) .site-nav { flex-wrap: wrap; gap: 4px 18px; }
 }
 
-/* Hero: one beer per screen on a flat colour sampled from its can label (green #afb63b, orange #e89d22). To change beer, a cream
-   "foam" sheet and then the next colour drip down over the current one (hero-liquid.mjs, site.js) while the next can glides in. */
-.hero { --stage-w: calc(100vw - var(--strip)); --edge-h: calc(var(--stage-w) * .15 + 12px); --drop: cubic-bezier(.55, .05, .25, 1); position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(420px, 100vh, 900px); min-height: clamp(420px, 100svh, 900px); overflow: hidden; background: var(--foam); color: var(--hero-fg); transition: color .4s ease .5s; }
-.hero-stage { position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--strip); right: 0; overflow: hidden; pointer-events: none; }
-.slide-liquids { position: absolute; inset: 0; z-index: 1; }
-.slide-liquids.is-top { z-index: 2; }
-.slide-liquids[data-theme="lime"] { --slide: var(--pine); }
-.slide-liquids[data-theme="gold"] { --slide: var(--apricot); }
-.liquid { position: absolute; inset: 0; z-index: 1; transform: translate3d(0, calc(-100% - var(--edge-h)), 0); transition: transform 1.1s var(--drop); }
-.liquid-color { z-index: 2; transition-duration: 1.2s; transition-delay: .14s; }
-.liquid.is-in { transform: none; }
-.liquid-body { position: absolute; inset: 0 0 -1px; background: var(--slide); }
-.liquid-edge { position: absolute; top: 100%; left: 0; width: 100%; height: var(--edge-h); margin-top: -1px; fill: var(--slide); }
-.liquid-foam .liquid-body { background: var(--foam); }
-.liquid-foam .liquid-edge { fill: var(--foam); }
-.no-anim { transition: none !important; }
-.hero-strip { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: var(--strip); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-block: clamp(20px, 2.6vw, 36px) clamp(14px, 2vw, 28px); background: #fff; color: var(--ink); }
+/* Hero: one static composition on warm peach - headline and button on the left, the two tilted cans on the right, translucent bubbles
+   scattered over the peach (page.mjs). Nothing moves; the section only grows when the screen is too short for the content. */
+.hero { --title: clamp(2.2rem, min(6.53vw, 10.4svh), 7rem); --can: clamp(220px, min(35vw, 56svh), 640px); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 100vh; min-height: max(100svh, 540px); padding: var(--header-h) calc(var(--edge) * 1.1) 36px calc(var(--strip) + var(--edge)); overflow: hidden; background: var(--peach); color: var(--ink); }
+.hero-bubbles { position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--strip); width: calc(100% - var(--strip)); height: 100%; pointer-events: none; }
+.hero-bubbles-tall { display: none; }
+.hero-strip { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: var(--strip); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-block: clamp(20px, 2.6vw, 34px) clamp(14px, 2vw, 24px); background: #fff; color: var(--ink); }
 .hero-mark { width: auto; height: clamp(104px, 8.2vw, 128px); }
 .hero-social { flex-direction: column; gap: 2px; }
-/* The copy box spans the whole hero, so it lets clicks through to the cans and arrows underneath; only its link takes them. */
-.hero-copy { position: relative; z-index: 2; padding: var(--header-h) var(--edge) 0 calc(var(--strip) + clamp(28px, 5vw, 96px)); pointer-events: none; }
-.hero-title { margin: 0; max-width: 9em; font: 400 clamp(2.4rem, min(6.4vw, 13svh), 7.4rem)/1.1 var(--script); letter-spacing: 0; text-transform: none; font-synthesis: none; }
-.hero-sub { margin: clamp(8px, 1.2vw, 16px) 0 0; font: 700 clamp(.95rem, 1.5vw, 1.3rem)/1.2 var(--brand); letter-spacing: .08em; color: var(--hero-fg); }
-.hero-title .line { display: block; overflow-x: visible; overflow-y: clip; padding-block: .1em .45em; margin-block: -.1em -.45em; }
-.hero-title .line > span { display: block; }
-/* Each line and the sub-header own their colour (a custom property the slider times against the drip), so none flips before the liquid reaches it. */
-.hero-title .line, .hero-sub { color: var(--hero-fg); transition: color .1s ease; }
-.hero-title .line.is-crossing, .hero-sub.is-crossing, .hero-link.is-crossing, .site-header.is-crossing .language { text-shadow: 0 0 .12em var(--hero-bg), 0 0 .3em var(--hero-bg), 0 0 .5em var(--hero-bg); }
-.hero-social.is-crossing a, .hero-step.is-crossing, .site-header.is-crossing .menu-bars { filter: drop-shadow(0 0 1px var(--hero-bg)) drop-shadow(0 0 3px var(--hero-bg)); }
-/* No underline: the ring is the affordance, and a rule under it made the ring look off the text's line. The small left margin cancels the headline letters' side bearing. */
-.text-link.hero-link { margin: clamp(18px, 2.6vw, 40px) 0 0 .22vw; padding-block: 0; border-bottom: 0; color: var(--hero-fg); pointer-events: auto; }
-.text-link.hero-link:hover { color: var(--hero-fg); }
-/* The arrows flank the can they control: previous on its left, next on its right. */
-.hero-cans { position: absolute; z-index: 1; top: 0; bottom: 0; left: var(--strip); right: 0; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 40px); padding: var(--header-h) 0 clamp(20px, 3vw, 44px) 34%; touch-action: pan-y; }
-.hero-can-stage { display: grid; place-items: center; }
-.hero-can { position: relative; grid-area: 1 / 1; display: block; transition: transform 1.05s var(--glide) .15s, opacity .5s ease .15s, visibility 0s; }
-.hero-can[data-side="before"], .hero-can[data-side="after"] { visibility: hidden; opacity: 0; transition: transform 1.05s var(--glide), opacity .5s ease, visibility 0s linear 1.05s; }
-.hero-can[data-side="before"] { transform: translate3d(-60vw, 0, 0) rotate(-9deg); }
-.hero-can[data-side="after"] { transform: translate3d(60vw, 0, 0) rotate(9deg); }
-.hero-can img { display: block; width: auto; height: clamp(220px, 60vh, 580px); height: clamp(220px, 60svh, 580px); filter: drop-shadow(0 24px 20px #2a140847); transition: transform .5s var(--glide); }
-.hero-can:hover img, .hero-can:focus-visible img { transform: translateY(-10px); }
-.hero-step { position: relative; z-index: 3; }
-/* While the dropdown menu is open the arrows step aside (they would sit on top of it) and fade back when it closes. */
-.hero .hero-step { transition: background-color .2s ease, color .2s ease, transform .25s var(--glide), opacity .24s ease, visibility 0s; }
-.menu-open .hero .hero-step { opacity: 0; visibility: hidden; pointer-events: none; transition: background-color .2s ease, color .2s ease, transform .25s var(--glide), opacity .24s ease, visibility 0s linear .24s; }
+.hero-copy { position: relative; z-index: 2; min-width: 0; }
+.hero-title { margin: 0; font: 700 var(--title)/1.07 Lora, Georgia, serif; letter-spacing: -.02em; text-transform: none; font-synthesis: none; }
+.hero-line { display: block; white-space: nowrap; font-style: normal; }
+em.hero-line { font-style: italic; }
+.hero-sub { margin: calc(var(--title) * .4) 0 0; font: 700 clamp(.78rem, 1.1vw, 1.1rem)/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+.hero-link { display: inline-flex; align-items: center; gap: clamp(18px, 2vw, 28px); min-height: 55px; margin-top: calc(var(--title) * .6); padding: 0 24px; border-radius: 4px; background: var(--ink); color: var(--cream); font: 700 clamp(.9rem, 1.1vw, 1.05rem)/1 var(--body); letter-spacing: -.01em; transition: background-color .2s ease, transform .2s var(--glide); }
+.hero-link:hover { background: #3a2119; }
+.hero-link:active { transform: translateY(1px); }
+.hero-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.hero-arrow { width: 24px; height: 24px; flex: none; transition: transform .22s var(--glide); }
+.hero-link:hover .hero-arrow, .hero-link:focus-visible .hero-arrow { transform: translateY(3px); }
+.hero-cans { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; padding-top: calc(var(--can) * .03); }
+.hero-can { position: relative; display: block; }
+.hero-can + .hero-can { margin-left: calc(var(--can) * -.015); margin-top: calc(var(--can) * .09); }
+.hero-can img { width: auto; height: var(--can); filter: drop-shadow(calc(var(--can) * .014) calc(var(--can) * .028) calc(var(--can) * .04) rgba(67, 35, 12, .22)); }
+.hero-can-left img { transform: rotate(-5deg); }
+.hero-can-right img { transform: rotate(5deg); }
+/* A soft pool of shadow under each can; it stays level while the can tilts. */
+.hero-can::after { position: absolute; z-index: -1; left: -6%; right: -14%; bottom: -3%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(78, 38, 12, .4), rgba(78, 38, 12, .16) 55%, transparent); filter: blur(5px); content: ''; }
 .eyebrow { display: flex; align-items: center; gap: 11px; color: var(--rust); font-size: .73rem; font-weight: 800; line-height: 1.2; letter-spacing: .17em; text-transform: uppercase; }
 .eyebrow span { width: 25px; height: 2px; flex: none; background: currentColor; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; }
@@ -171,8 +146,8 @@ h2 em, h2 i { color: var(--amber); font-style: normal; }
 .button:disabled { opacity: .7; cursor: wait; }
 .button[aria-busy="true"] .arrow { display: none; }
 .button[aria-busy="true"]::after { content: ''; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; }
-/* One arrow for the whole site: a drawn line with a head (18 x 14, 2px stroke). Text links ring it (.arrow-chip); stand-alone
-   controls use .arrow-btn. Arrows nudge forward on hover and focus, sink on press, and always follow the text colour. */
+/* One arrow for the whole site: a drawn line with a head (18 x 14, 2px stroke). Text links ring it (.arrow-chip).
+   Arrows nudge forward on hover and focus, sink on press, and always follow the text colour. */
 .arrow { position: relative; display: inline-block; width: 18px; height: 14px; flex: none; transition: transform .22s var(--glide); }
 .arrow::before, .arrow::after { position: absolute; content: ''; }
 .arrow::before { top: 6px; left: 1px; width: 15px; border-top: 2px solid; }
@@ -187,12 +162,6 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .text-link:hover .arrow-chip::before, .text-link:focus-visible .arrow-chip::before { opacity: .15; }
 .text-link:active .arrow-chip { transform: scale(.92); }
 .arrow-chip { transition: transform .2s var(--glide); }
-.arrow-btn { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; color: var(--hero-fg); cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .25s var(--glide); }
-.arrow-btn .arrow { scale: 1.2; }
-.arrow-btn:hover, .arrow-btn:focus-visible { background: var(--hero-fg); color: var(--hero-bg); }
-.arrow-btn:focus-visible { outline: 3px solid var(--hero-fg); outline-offset: 4px; }
-.arrow-btn:active { transform: scale(.9); }
-.arrow-btn:active .arrow { transform: translateX(7px); }
 .text-link { display: inline-flex; align-items: center; gap: 12px; width: fit-content; padding-block: 2px; border-bottom: 1px solid currentColor; font-size: .86rem; font-weight: 800; transition: color .18s; }
 .text-link:hover { color: var(--rust); }
 .text-link, .footer-links a { position: relative; }
@@ -200,73 +169,109 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .text-link::before { position: absolute; content: ''; inset: -10px -4px; }
 
 .section { padding-block: clamp(70px, 8vw, 116px); }
-/* The page colour waits for the hero's colour to finish dripping down (about 1.3s), so the hero's bottom edge and the page never differ. */
 /* Below the hero, a white strip runs down the left edge of every section (the hero's strip continues); the sections stay coloured. */
 .rail { position: relative; padding-left: var(--strip); }
-/* Each section has its own background. The hero ends in a straight edge with a small notch in its own colour hanging down into the beers section. */
+/* Each section has its own background; the hero and the beer selector meet in a straight edge. */
 .rail > section { position: relative; }
 .rail::before { position: absolute; top: 0; bottom: 0; left: 0; width: var(--strip); background: #fff; content: ''; }
-/* "Our Craft Beer": warm cream; only the can disc follows the selected beer. */
-.beers-section { padding-block: clamp(64px, 7vw, 100px) clamp(90px, 10vw, 150px); background: var(--cream); color: var(--ink); }
 /* Every section opens with a straight edge and a small notch hanging down in the colour of the section above it (--notch). */
-.beers-section::before, .gift-section::before, .find-section::before, .contact-section::before, .site-footer::before { position: absolute; top: 0; left: 50%; width: 0; height: 0; border-inline: clamp(24px, 3vw, 40px) solid transparent; border-top: clamp(20px, 2.6vw, 34px) solid var(--notch); transform: translateX(-50%); transition: border-top-color .4s ease 1s; content: ''; pointer-events: none; }
-.beers-section { --notch: var(--hero-bg); }
-.gift-section { --notch: var(--cream); }
+.gift-section::before, .find-section::before, .contact-section::before, .site-footer::before { position: absolute; top: 0; left: 50%; width: 0; height: 0; border-inline: clamp(24px, 3vw, 40px) solid transparent; border-top: clamp(20px, 2.6vw, 34px) solid var(--notch); transform: translateX(-50%); transition: border-top-color .4s ease 1s; content: ''; pointer-events: none; }
+.gift-section { --notch: var(--sheet); }
 .find-section { --notch: var(--gift); }
 .contact-section { --notch: var(--pine); }
 .site-footer { --notch: var(--pine-deep); }
 .site-footer::before { left: calc(50% + var(--strip) / 2); }
-.beers-title { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; letter-spacing: -.01em; text-align: center; }
 .section-heading { display: grid; justify-items: center; text-align: center; gap: 18px; margin-bottom: clamp(26px, 3.2vw, 40px); }
 .section-heading .eyebrow { justify-content: center; }
 .section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: .99; letter-spacing: -.029em; }
 .contact-copy h2 em { color: var(--amber); }
 /* Lead text sits directly under the title, tied to it by a rule in the theme colour on a white plate, instead of floating in a side column. */
 .section-heading > p { max-width: 60ch; color: var(--cream); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
-/* The two can stickers stand in the white sidebar as lifted product elements; the selected one is larger with a deeper shadow. */
-.beer-tabs { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: flex; flex-direction: column; align-items: center; gap: 22px; transform: translateY(-50%); }
-.beer-tab { position: relative; display: grid; place-items: center; width: 100%; padding: 8px 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.beer-tab img { width: calc(var(--strip) - 22px); height: auto; opacity: .72; filter: saturate(.7) drop-shadow(0 3px 4px rgba(0, 0, 0, .14)); transform: scale(.88); transition: filter .4s ease, opacity .4s ease, transform .45s var(--glide); }
-.beer-tab:hover img { opacity: 1; filter: saturate(1) drop-shadow(0 6px 8px rgba(0, 0, 0, .2)); transform: translateY(-3px) scale(.94); }
-.beer-tab[aria-selected="true"] img { opacity: 1; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .24)); transform: scale(1.14); }
-.beer-tab[aria-selected="true"]:hover img { transform: translateY(-3px) scale(1.14); }
-.beer-tab:active img, .beer-tab[aria-selected="true"]:active img { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .2)); transform: translateY(0) scale(.92); transition-duration: .12s; }
-.beer-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
-/* All panels share one grid cell, so the stage is as tall as the taller panel and switching never moves the page. */
-.beer-stage { display: grid; margin-top: clamp(24px, 4vw, 56px); }
-.beer-panel { --panel-bg: var(--pine); --panel-deep: var(--green-deep); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(24px, 5vw, 80px); scroll-margin-top: clamp(190px, 18vw, 280px); }
-.beer-panel[data-theme="gold"] { --panel-bg: var(--apricot); --panel-deep: var(--orange-deep); }
-html:not(.js) .beer-panel { padding: clamp(24px, 4vw, 48px); background: var(--mint); }
-html:not(.js) .beer-panel[data-theme="gold"] { background: var(--apricot); }
-html:not(.js) .beer-stage { gap: 24px; }
-.js .beer-panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .45s ease, visibility 0s linear .45s; }
-.js .beer-panel.is-active { visibility: visible; opacity: 1; transition: opacity .5s ease .12s, visibility 0s; }
-.beer-can { position: relative; display: grid; place-items: center; }
-.beer-can::before { position: absolute; top: 50%; left: 50%; width: min(96%, 540px); aspect-ratio: 1; border-radius: 50%; background: var(--panel-bg); transform: translate(-50%, -50%); content: ''; }
-.beer-can img { position: relative; width: auto; height: clamp(300px, 36vw, 580px); filter: drop-shadow(0 26px 22px #2a14084d); }
-.beer-copy { display: grid; justify-items: start; }
-.beer-hashtag { font-size: .82rem; font-weight: 800; letter-spacing: .1em; }
-.beer-copy h3 { display: grid; margin-top: 14px; line-height: .9; text-transform: uppercase; }
-.beer-style { font-size: clamp(1.3rem, 2.2vw, 2rem); letter-spacing: .04em; line-height: 1.1; }
-.beer-name { margin-top: 6px; font-size: clamp(3.1rem, 7vw, 7.3rem); line-height: .86; letter-spacing: -.01em; }
-.beer-name > span { display: block; }
-.beer-description { max-width: 40ch; margin-top: 24px; font-size: clamp(1rem, 1.25vw, 1.15rem); font-weight: 600; line-height: 1.65; }
-.beer-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 30px; padding: 0; list-style: none; }
-.beer-facts li { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 6px 14px; border: 2px solid var(--ink); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.beer-facts .beer-abv { border-color: #fff; background: #fff; }
-.beer-abv strong { color: var(--panel-deep); font: 700 1.55rem/1 var(--display); letter-spacing: 0; }
-.beer-empty { margin-top: 36px; }
-.beer-empty h3 { font-size: 2rem; }
-/* Switching: the new can glides in from the sidebar side while the text blocks follow one after another. */
-.js .beer-can img { opacity: 0; transform: translate3d(-95%, 0, 0) rotate(-8deg); transition: transform .8s var(--glide), opacity .45s ease; }
-.js .beer-panel.is-active .beer-can img { opacity: 1; transform: none; transition-delay: .12s; }
-.js .beer-copy > * { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .6s var(--glide); }
-.js .beer-panel.is-active .beer-copy > * { opacity: 1; transform: none; }
-.js .beer-panel.is-active .beer-copy > :nth-child(1) { transition-delay: .16s; }
-.js .beer-panel.is-active .beer-copy > :nth-child(2) { transition-delay: .22s; }
-.js .beer-panel.is-active .beer-copy > :nth-child(3) { transition-delay: .28s; }
-.js .beer-panel.is-active .beer-copy > :nth-child(4) { transition-delay: .34s; }
-.js .beer-panel.is-active .beer-copy > :nth-child(5) { transition-delay: .4s; }
+/* "Нашите бири": one plain pastel circle behind a can and its glass on the left, the beer's name, style, info tabs and button on the right.
+   The beer pair, the heading and each info text are stacked in single grid cells (data-state: active / before / after), so the section
+   keeps one size and a switch is only an opacity and offset change that site.js sets from the selected beer. Sizes are in px at the
+   1440 x 750 reference and shrink with their container (cqw). */
+.beers-section { --accent: #225240; --disc: #e5eac2; --center: 50%; --pad: clamp(40px, 6.6vw, 95px); --box: min(560px, 41vw); display: grid; grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); align-items: center; padding-block: var(--pad); background: var(--sheet); color: var(--ink); scroll-margin-top: calc(var(--bar) - var(--scroll-pad)); }
+.beers-section[data-theme="gold"], .beers-section [data-theme="gold"] { --accent: #aa401f; --disc: #ffdcb7; }
+.beers-section [data-theme="lime"] { --accent: #225240; --disc: #e5eac2; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The two logo stickers stand in the white rail, green above orange; the selected one is larger with a thin accent bar at the page edge. */
+.beer-picker { position: absolute; z-index: 2; top: var(--center); right: 100%; width: var(--strip); display: flex; flex-direction: column; align-items: center; gap: calc(var(--strip) * .76); transform: translateY(-50%); }
+.beer-pick { position: relative; display: grid; place-items: center; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.beer-pick img { width: calc(var(--strip) * .55); height: auto; opacity: .58; transform: scale(1); transition: transform .45s var(--glide), opacity .4s ease, filter .4s ease; }
+.beer-pick:hover img { opacity: .85; }
+.beer-pick[aria-pressed="true"] img { opacity: 1; transform: scale(1.28); filter: drop-shadow(0 5px 6px rgba(68, 45, 21, .22)); }
+.beer-pick::before { position: absolute; top: 50%; left: 0; width: 3.5px; height: calc(var(--strip) * .55 * 1.99 * .66); border-radius: 1.3px; background: var(--accent); opacity: 0; transform: translateY(-50%); transition: opacity .4s ease; content: ''; }
+.beer-pick[aria-pressed="true"]::before { opacity: 1; }
+.beer-pick:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 10px; }
+.beer-step { position: absolute; z-index: 2; top: var(--center); display: grid; place-items: center; width: 74px; height: 80px; padding: 0; border: 0; border-radius: 40px; background: none; color: #755e45; cursor: pointer; transform: translateY(-50%); transition: background-color .2s ease; -webkit-tap-highlight-color: transparent; }
+.beer-step-prev { left: max(0px, calc(3.8vw - 37px)); }
+.beer-step-next { right: max(0px, calc(3.8vw - 37px)); }
+.beer-step svg { width: 24px; height: 40px; }
+.beer-step:hover { background: #21130f0f; }
+.beer-step:active { background: #21130f1c; }
+.beer-step:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+/* The product box is the 560-unit square of the reference; every piece sits at the percentage of its mockup coordinates. */
+.beer-visual { display: grid; place-items: center; touch-action: pan-y pinch-zoom; }
+.beer-box { position: relative; width: var(--box); aspect-ratio: 1; container-type: inline-size; }
+.beer-box::before { position: absolute; left: 50.2%; top: 95.7%; width: 100.7%; height: 10.7%; background: radial-gradient(closest-side, rgba(61, 29, 4, .19), rgba(73, 34, 10, .053) 63%, transparent); transform: translate(-50%, -50%); content: ''; }
+.beer-disc { position: absolute; left: 50.36%; top: 50%; width: 88.57%; aspect-ratio: 1; border-radius: 50%; background: var(--disc); translate: -50% -50%; transition: background-color .4s ease .19s; }
+.beer-product { --k: 0; position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .29s ease-in, visibility 0s linear .29s; }
+.beer-product[data-state="active"] { opacity: 1; visibility: visible; transition: opacity .44s cubic-bezier(.2, .7, .2, 1) .31s, visibility 0s linear .31s; }
+.beer-product[data-state="before"] { --k: -1; }
+.beer-product[data-state="after"] { --k: 1; }
+.beer-can, .beer-glass { position: absolute; width: auto; max-width: none; translate: -50% -50%; transition: transform .29s ease-in; }
+.beer-product[data-state="active"] :is(.beer-can, .beer-glass) { transition: transform .44s cubic-bezier(.2, .7, .2, 1) .31s; }
+.beer-can { left: 35.54%; top: 48.57%; height: 88.04%; filter: drop-shadow(1.07cqw 2.14cqw 3.93cqw rgba(67, 35, 12, .19)); transform: translateX(calc(var(--k) * 9.46cqw)) rotate(calc(var(--k) * 6.6deg)); }
+.beer-glass { left: 71.43%; top: 57.5%; height: 80%; transform: translate(calc(var(--k) * 8.21cqw), calc(var(--k) * 1.6cqw)); }
+.beer-shadow { position: absolute; border-radius: 50%; translate: -50% -50%; }
+.beer-shadow-can { left: 35.36%; top: 92.5%; width: 55.7%; height: 6.1%; background: radial-gradient(closest-side, rgba(61, 29, 4, .47), rgba(73, 34, 10, .13) 63%, transparent); }
+.beer-shadow-glass { left: 71.43%; top: 92.5%; width: 36%; height: 4.3%; background: radial-gradient(closest-side, rgba(61, 29, 4, .46), rgba(73, 34, 10, .13) 63%, transparent); }
+/* Right column: its width is about the 534px tabs of the reference and everything inside scales with it. */
+.beer-info { container-type: inline-size; width: 100%; max-width: 560px; justify-self: center; margin-right: calc((100vw - var(--strip)) * .085); }
+.beer-headings, .info-panels, .info-panel { display: grid; }
+.beer-heading, .info-panel, .info-beer { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .29s ease-in, transform .29s ease-in, visibility 0s linear .29s; }
+.beer-heading[data-state="active"], .info-beer[data-state="active"] { opacity: 1; visibility: visible; transition: opacity .44s cubic-bezier(.2, .7, .2, 1) .31s, transform .44s cubic-bezier(.2, .7, .2, 1) .31s, visibility 0s linear .31s; }
+.info-panel[data-state="active"] { opacity: 1; visibility: visible; transition: opacity .216s ease-out .184s, visibility 0s linear .184s; }
+.info-panel { transition: opacity .184s ease-in, visibility 0s linear .184s; }
+.info-beer { transform: translateY(10px); }
+.info-beer[data-state="active"] { transform: none; }
+.beer-heading { justify-items: center; text-align: center; }
+.beer-name { --name: min(15.5cqw, 83px); display: flex; align-items: center; justify-content: center; gap: .23em; margin: 0; color: var(--accent); font: 700 var(--name)/1 var(--display); letter-spacing: -.025em; white-space: nowrap; }
+.beer-name.is-long { --name: min(14cqw, 75px); }
+.beer-name::before, .beer-name::after { flex: none; width: .29em; height: .057em; margin-top: .22em; border-radius: .03em; background: currentColor; content: ''; }
+.beer-style { margin: 0; padding-top: .55em; font: 700 clamp(12px, 3.35cqw, 18px)/1.2 var(--body); letter-spacing: .142em; }
+.info-tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(20px, 9.3cqw, 50px); border-radius: 999px; background: #ebddbf; }
+.info-tabs::before { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--accent); transition: transform .4s cubic-bezier(.45, 0, .2, 1), background-color .4s ease .19s; content: ''; }
+.info-tabs[data-selected="facts"]::before { transform: translateX(100%); }
+.info-tab { position: relative; min-height: clamp(46px, 10.84cqw, 58px); padding: 0 8px; border: 0; border-radius: 999px; background: none; color: var(--ink); font: 700 clamp(12.4px, 3.08cqw, 16.5px)/1.2 var(--body); letter-spacing: -.012em; cursor: pointer; transition: color .4s ease; -webkit-tap-highlight-color: transparent; }
+.info-tab[aria-selected="true"] { color: #fffaec; }
+.info-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.info-panels { margin-top: clamp(22px, 10.4cqw, 56px); }
+.info-panel[data-state="inactive"] .info-beer { transform: translateY(10px); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
+.fact { display: grid; grid-template: "icon value" auto "icon label" auto / auto 1fr; align-content: center; column-gap: clamp(10px, 3.9cqw, 21px); min-height: clamp(70px, 17.6cqw, 94px); padding-left: 2.8cqw; border: 0 solid #dfccaa; }
+.fact:nth-child(2n) { padding-left: 4.9cqw; }
+.fact:nth-child(odd) { border-right-width: 1.2px; }
+.fact:nth-child(-n+2) { border-bottom-width: 1.2px; }
+.fact-icon { grid-area: icon; align-self: center; width: clamp(30px, 10.3cqw, 55px); height: auto; color: var(--accent); }
+.fact dd { grid-area: value; align-self: end; margin: 0; font: 700 clamp(18px, 5.6cqw, 30px)/1.1 var(--body); letter-spacing: -.034em; }
+.fact dt { grid-area: label; align-self: start; color: #6a5543; font: 400 clamp(12.5px, 3.1cqw, 16.7px)/1.4 var(--body); letter-spacing: -.005em; }
+.info-beer { display: grid; justify-items: center; align-content: start; text-align: center; }
+.info-beer:has(.facts) { display: block; text-align: left; }
+.info-text { max-width: 100%; margin: 0; font: 400 clamp(14px, 3.74cqw, 20px)/1.6 var(--body); letter-spacing: -.005em; text-wrap: balance; }
+.info-rule { width: min(100%, 69.5cqw); height: 1.4px; margin: clamp(14px, 5.9cqw, 32px) 0 clamp(14px, 5.2cqw, 28px); border: 0; background: #dfccaa; }
+.info-pairing { margin: 0; color: var(--accent); font: italic 700 clamp(15px, 3.9cqw, 21px)/1.4 Lora, Georgia, serif; letter-spacing: -.02em; }
+.beer-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(100%, 286px); min-height: 56px; margin: clamp(30px, 9.7cqw, 52px) auto 0; padding: 0 26px; border-radius: 4px; background: var(--ink); color: var(--cream); font: 700 16px/1.2 var(--body); letter-spacing: -.0125em; transition: background-color .2s ease; }
+.beer-cta:hover { background: #3a2119; }
+.beer-cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.cta-arrow { width: 16px; height: 16px; flex: none; transition: transform .22s var(--glide); }
+.beer-cta:hover .cta-arrow, .beer-cta:focus-visible .cta-arrow { transform: translate(2px, -2px); }
+/* Without JS only the first beer and its facts are shown. */
+html:not(.js) .beer-product:not([data-state="active"]), html:not(.js) .beer-heading:not([data-state="active"]), html:not(.js) .info-beer:not([data-state="active"]) { display: none; }
+html:not(.js) .info-panels { display: block; }
+html:not(.js) .info-panel { display: block; opacity: 1; visibility: visible; margin-bottom: 20px; }
+html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 
 /* Gift Box: the heading with the logo beside it, the copy under them, and two photos shown side by side (stacked on phones). */
 .gift-section { position: relative; background-color: var(--gift); background-image: radial-gradient(circle at 18% 28%, #ffffff55, transparent 42%), radial-gradient(circle at 82% 72%, #b8864a18, transparent 46%); }
@@ -345,101 +350,84 @@ html:not(.js) .beer-stage { gap: 24px; }
 
 
 @media (max-width: 900px) {
-  :root { --header-h: 68px; }
-  html { scroll-padding-top: 70px; }
+  :root { --header-h: 68px; --bar: 68px; --scroll-pad: 70px; --strip: 68px; }
+  html { scroll-padding-top: var(--scroll-pad); }
   .wordmark img { height: 43px; }
   .wordmark strong { font-size: 1.15rem; }
   .wordmark small { font-size: .52rem; }
+  /* The selector stacks: product pair between the chevrons on top, the beer's text under it. The rail stickers sit beside the product. */
+  .beers-section { --box: min(calc((100vw - var(--strip)) * .84), 440px); --top: clamp(24px, 11vw, 43px); --center: calc(var(--top) + var(--box) / 2); grid-template-columns: minmax(0, 1fr); align-items: start; padding-block: var(--top) clamp(36px, 12vw, 48px); row-gap: clamp(22px, 7.7vw, 30px); }
+  .beer-picker { gap: clamp(30px, 11vw, 45px); }
+  .beer-pick img { width: calc(var(--strip) * .6); }
+  .beer-pick::before { height: calc(var(--strip) * .6 * 1.99 * .66); width: 2.5px; }
+  .beer-step { width: 44px; height: 64px; }
+  .beer-step-prev { left: 1px; }
+  .beer-step-next { right: 1px; }
+  .beer-step svg { width: 16px; height: 27px; }
+  .beer-info { margin-inline: auto; padding-inline: 16px; max-width: 560px; width: 100%; }
+  .beer-info { box-sizing: border-box; }
+  .beer-name { --name: 14.2cqw; }
+  .beer-name.is-long { --name: 12.3cqw; }
+  .beer-style { font-size: 12px; letter-spacing: .158em; padding-top: .6em; }
+  .info-tabs { margin-top: 25px; }
+  .info-tab { min-height: 46px; padding-inline: 4px; font-size: clamp(10.8px, 3.62cqw, 12.4px); }
+  .info-panels { margin-top: 26px; }
+  .fact { min-height: 85px; column-gap: 8px; padding-left: 5px; }
+  .fact:nth-child(2n) { padding-left: 14px; }
+  .fact-icon { width: 32px; }
+  .fact dd { font-size: 17.2px; letter-spacing: -.032em; }
+  .fact dt { font-size: 12.7px; }
+  .info-text { font-size: 15px; line-height: 1.5; }
+  .info-rule { width: min(100%, 240px); margin-block: 20px 19px; }
+  .info-pairing { font-size: 15px; }
+  .beer-cta { width: min(100%, 282px); min-height: 51px; margin-top: 46px; }
 }
 
-@media (max-width: 800px) {
-}
-@media (max-width: 1500px) {
-  .hero-cans { padding-left: 38%; }
-}
-
-@media (max-width: 1100px) {
-  .hero-title { font-size: clamp(2.2rem, min(6vw, 12.5svh), 6rem); }
-  .hero-cans { padding-left: 44%; padding-right: clamp(14px, 3vw, 40px); gap: clamp(10px, 1.6vw, 18px); }
-  .hero-can img { height: clamp(220px, 54vh, 520px); height: clamp(220px, 54svh, 520px); }
-  .hero-step { width: 48px; height: 48px; }
-}
-
-@media (max-width: 900px) {
-  :root { --strip: 68px; }
-  .hero-title { font-size: clamp(2.1rem, min(5.8vw, 12svh), 5.4rem); }
-  .hero-cans { padding-left: 42%; }
-}
-
-/* Phones: no strip. The hero fills the screen: centred logo, a hamburger / language row under it, the cans as the focus, a smaller centred slogan, then the social links and the scroll cue. */
+/* Phones: the white rail narrows to 48px and the whole hero becomes one centred column on the peach - headline, sub-headline, the two
+   cans side by side, then the button. The rail keeps the logo, the menu button, the language switch and (at the bottom) the social links. */
 @media (max-width: 760px) {
-  :root {
-    --strip: 0px;
-    --m-top: calc(env(safe-area-inset-top, 0px) + clamp(14px, 2.4svh, 24px));
-    --m-logo: clamp(92px, 12.65svh, 123px);
-    --m-gap: clamp(8px, 1.4svh, 14px);
-    --m-nav: 44px;
-    --m-can: 52svh;
-  }
-  .hero { --stage-w: 100vw; --edge-h: calc(100vw * .3 + 12px); min-height: 100vh; min-height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto; grid-template-areas: "mark" "cans" "title" "sub" "foot"; justify-items: center; align-items: start; padding: var(--m-top) var(--edge) calc(env(safe-area-inset-bottom, 0px) + clamp(14px, 2.4svh, 24px)); }
-  .liquid-edge { left: -50%; width: 200%; }
-  .hero-strip { display: contents; color: var(--hero-fg); }
-  .hero-mark { filter: invert(var(--hero-invert)); transition: filter .1s ease; }
-  .hero-mark { grid-area: mark; justify-self: center; height: var(--m-logo); margin-bottom: clamp(12px, 2.6svh, 26px); }
+  :root { --strip: 48px; --bar: 56px; --m-top: clamp(14px, 2.5svh, 22px); --m-logo: clamp(60px, 8.4svh, 71px); }
+  .hero { --title: clamp(1.9rem, 11.5vw, 3.4rem); --can: clamp(150px, min(64vw, 30svh), 340px); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; min-height: max(100svh, 640px); padding: 40px 20px 72px calc(var(--strip) + 20px); text-align: center; }
+  .hero-bubbles-wide { display: none; }
+  .hero-bubbles-tall { display: block; }
+  .hero-strip { padding-block: var(--m-top) calc(env(safe-area-inset-bottom, 0px) + 16px); }
+  .hero-mark { height: var(--m-logo); }
+  .hero-social svg { width: 22px; height: 22px; }
   .hero-copy { display: contents; }
-  .hero-title { grid-area: title; margin: clamp(6px, 1.4svh, 16px) 0 0; max-width: none; text-align: center; font-size: clamp(1.8rem, min(9.8vw, 14svh), 3.7rem); }
-  .hero-sub { grid-area: sub; margin: clamp(4px, .8svh, 10px) 0 0; text-align: center; font-size: clamp(.7rem, 3.2vw, .9rem); letter-spacing: .14em; }
-  .text-link.hero-link { grid-area: foot; justify-self: end; align-self: center; position: relative; z-index: 2; margin: clamp(14px, 3svh, 30px) 0 0; }
-  .hero-cans { grid-area: cans; align-self: stretch; width: 100%; position: relative; inset: auto; gap: clamp(8px, 3vw, 20px); padding: 0; }
-  .hero-can img { height: clamp(190px, 56vw, 380px); height: clamp(150px, min(var(--m-can), calc((100vw - 2 * var(--edge) - 88px - 2 * clamp(8px, 3vw, 20px)) / .53)), 460px); }
-  .hero-social { grid-area: foot; justify-self: start; align-self: center; flex-direction: row; margin: clamp(14px, 3svh, 30px) 0 0 -10px; color: var(--hero-fg); transition: color .1s ease; }
-  .hero-social svg { width: 21px; height: 21px; }
-  /* The arrows are 44px touch targets that draw a 40px ring, equally far from the can on both sides. */
-  .hero-step { width: 44px; height: 44px; border: 0; background: none; }
-  .hero-step::before { position: absolute; inset: 2px; border: 2px solid currentColor; border-radius: 50%; background: transparent; content: ''; transition: background-color .2s ease; }
-  .hero-step:hover, .hero-step:focus-visible { background: none; }
-  .hero-step:hover::before, .hero-step:focus-visible::before { background: var(--hero-fg); }
-  /* Header: over the hero it sits under the centred logo as a lightweight row (hamburger left, language right, about 75% wide, no boxes); once solid it is a slim black bar with the wordmark between them. */
-  .site-header:not(.is-solid) { position: absolute; }
-  .site-header:not(.is-solid) .header-inner { min-height: 0; padding-top: calc(var(--m-top) + (var(--m-logo) - var(--m-nav)) / 2); }
-  /* Snapped to a whole pixel (where round() exists) so the bars and the label are drawn on the same pixel rows. */
-  @supports (padding-top: round(down, 1.5px, 1px)) { .site-header:not(.is-solid) .header-inner { padding-top: round(down, calc(var(--m-top) + (var(--m-logo) - var(--m-nav)) / 2), 1px); } }
+  .hero-title { order: 1; }
+  .hero-sub { order: 2; margin-top: 18px; font-size: clamp(.68rem, 3.1vw, .9rem); letter-spacing: .15em; }
+  .hero-cans { order: 3; margin-top: clamp(40px, 11svh, 96px); padding-top: 0; }
+  .hero-link { order: 4; margin-top: clamp(40px, 9svh, 76px); min-height: 49px; }
+  /* The rail holds the menu button and the language switch under the logo; once the header turns solid it is the usual black bar. */
+  .site-header:not(.is-solid) { position: absolute; right: auto; width: var(--strip); }
+  .js .site-header:not(.is-solid) .header-inner { flex-direction: column; justify-content: flex-start; gap: 4px; min-height: 0; padding: calc(var(--m-top) + var(--m-logo) + 14px) 0 0; }
+  .js .site-header:not(.is-solid) .nav-menu { position: relative; margin-left: 0; }
+  .js .site-header:not(.is-solid) .site-nav { top: 0; left: calc(100% + 6px); right: auto; width: min(300px, calc(100vw - var(--strip) - 16px)); }
   .site-header.is-solid .header-inner { min-height: 56px; padding-top: env(safe-area-inset-top, 0px); }
-  .js .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0; width: 75%; margin-inline: auto; padding-inline: 0; }
-  .js .nav-menu { grid-column: 1; grid-row: 1; justify-self: start; margin-left: 0; }
-  .js .wordmark { grid-column: 2; grid-row: 1; }
+  .js .site-header.is-solid .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0; width: 75%; margin-inline: auto; padding-inline: 0; }
+  .js .site-header.is-solid .nav-menu { grid-column: 1; grid-row: 1; justify-self: start; margin-left: 0; }
+  .js .site-header.is-solid .wordmark { grid-column: 2; grid-row: 1; }
+  .js .site-header.is-solid .language { grid-column: 3; grid-row: 1; justify-self: end; }
   .wordmark img { height: 38px; }
-  .language { grid-column: 3; grid-row: 1; justify-self: end; justify-content: flex-end; gap: 0; min-width: var(--m-nav); min-height: var(--m-nav); padding: 0; border: 0; background: none; font-size: .85rem; letter-spacing: .14em; }
+  .language { flex-direction: column; justify-content: center; gap: 2px; width: var(--strip); min-height: 52px; padding: 0; border: 0; background: none; font-size: .78rem; letter-spacing: .08em; }
   .language:hover, .site-header.is-solid .language:hover { border-color: transparent; background: none; color: inherit; }
-  .globe { display: none; }
-  .js .menu-toggle { position: relative; justify-content: flex-start; gap: 0; width: var(--m-nav); min-height: var(--m-nav); padding: 0; border: 0; }
+  .site-header.is-solid .language { width: auto; min-width: 44px; flex-direction: row; align-items: center; justify-content: flex-end; font-size: .85rem; letter-spacing: .14em; }
+  .site-header.is-solid .globe { display: none; }
+  .globe { width: 18px; height: 18px; }
+  .globe::after { inset: 7px 0 auto; }
+  .js .menu-toggle { position: relative; justify-content: center; gap: 0; width: var(--strip); min-height: 44px; padding: 0; border: 0; }
+  .site-header.is-solid .menu-toggle { justify-content: flex-start; width: 44px; }
   .js .menu-toggle > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .menu-bars { width: 24px; height: 16px; background: linear-gradient(currentColor, currentColor) 0 7px / 100% 2px no-repeat; transition: background-size .2s ease; }
+  .menu-bars { width: 24px; height: 16px; }
+  .menu-bars::before, .menu-bars::after { transition: top .25s ease, transform .3s var(--glide), opacity .2s ease; }
+  .menu-bars::before { top: 0; box-shadow: 0 7px 0 currentColor; }
   .menu-bars::after { top: 14px; }
-  .menu-toggle[aria-expanded="true"] .menu-bars { background-size: 0 2px; }
-  .menu-toggle[aria-expanded="true"] .menu-bars::before { top: 7px; transform: rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] .menu-bars::before { top: 7px; box-shadow: none; transform: rotate(45deg); }
   .menu-toggle[aria-expanded="true"] .menu-bars::after { top: 7px; transform: rotate(-45deg); }
-  .js .site-nav { top: calc(100% + 6px); left: 12.5%; right: auto; width: 75%; text-align: center; }
-  .site-header:not(.is-solid) .site-nav { top: calc(var(--m-top) + var(--m-logo) + var(--m-gap)); }
+  .js .site-header.is-solid .site-nav { top: calc(100% + 6px); left: 12.5%; right: auto; width: 75%; text-align: center; }
   .js .site-nav a.nav-home { justify-content: center; }
-  .beers-section { padding-block: 52px 72px; }
-  /* Phones get the smaller mirrored tile. */
-  .beers-title { font-size: 1.75rem; }
-  .beer-tabs { position: static; width: auto; flex-direction: row; justify-content: center; gap: 18px; margin-top: 4px; transform: none; }
-  .beer-tab { width: auto; padding: 8px 8px 10px; }
-  .beer-tab img { width: 42px; }
-  .beer-stage { margin-top: 6px; }
-  .beer-panel { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; align-items: start; column-gap: 18px; row-gap: 0; scroll-margin-top: 150px; }
-  .beer-can { grid-row: 1 / 5; align-self: center; }
-  .beer-can img { height: clamp(210px, 58vw, 260px); }
-  .beer-copy { display: contents; }
-  .beer-hashtag { align-self: end; grid-column: 2; grid-row: 2; font-size: .72rem; }
-  .beer-copy h3 { grid-column: 2; grid-row: 3; align-self: start; margin-top: 6px; }
-  .beer-style { font-size: 1.15rem; }
-  .beer-name { font-size: clamp(2.6rem, 12vw, 3.8rem); }
-  .beer-description { grid-column: 1 / -1; max-width: none; margin-top: 14px; font-size: .98rem; line-height: 1.55; }
-  .beer-facts { grid-column: 1 / -1; margin: 16px 0 18px; }
-  .beer-copy .button { grid-column: 1 / -1; justify-self: start; }
+  html:not(.js) .site-header:not(.is-solid) { left: var(--strip); right: 0; width: auto; }
+  html:not(.js) .hero { padding-top: 150px; }
   .gift-copy { gap: 12px; }
   .gift-mark, .find-mark, .contact-mark { display: none; }
   .gift-copy h2, .find-head h2, .contact-head h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -461,67 +449,13 @@ html:not(.js) .beer-stage { gap: 24px; }
   .social-card { padding: 16px; }
 }
 
-/* Short phones give the can less of the height so the whole hero still fits one screen. */
-@media (max-width: 760px) and (max-height: 700px) { :root { --m-can: 46svh; } }
-@media (max-width: 760px) and (max-height: 620px) { :root { --m-can: 40svh; } }
-
-/* Landscape phones: not enough height for a stack, so the hero becomes two columns - logo, menu row, title and links on the left, the can between its arrows on the right. */
-@media (max-width: 760px) and (max-height: 520px) and (orientation: landscape) {
-  :root { --m-logo: clamp(52px, 17svh, 70px); --m-gap: 6px; --m-can: 62svh; }
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; grid-template-areas: "mark cans" "title cans" "sub cans" "foot cans"; column-gap: 0; }
-  .hero-mark { margin-bottom: 8px; }
-  .hero-title { margin-top: 2px; font-size: clamp(1.5rem, min(4.4vw, 9svh), 2.6rem); }
-  .hero-sub { font-size: clamp(.62rem, 2.1vw, .78rem); }
-  .hero-cans { align-self: center; }
-  .hero-can img { height: clamp(130px, min(var(--m-can), calc(((100vw - 2 * var(--edge)) / 2 - 88px - 2 * clamp(8px, 3vw, 20px)) / .53)), 320px); }
-  .hero-social { align-self: end; margin-top: 8px; }
-  .text-link.hero-link { align-self: end; margin-top: 8px; }
-  .site-header:not(.is-solid) .header-inner { width: calc((100% - 2 * var(--edge)) / 2); margin-inline: var(--edge) auto; }
-  .js .site-header:not(.is-solid) .site-nav { left: var(--edge); width: calc((100% - 2 * var(--edge)) / 2); padding-block: 4px 6px; }
-  .js .site-nav a { padding-block: 8px; font-size: 1rem; }
-}
-
-/* Wide but short screens (landscape phones above 760px): fill exactly one screen so the strip's social links are not cut off. */
-@media (min-width: 761px) and (max-height: 480px) {
-  .hero { min-height: 100vh; min-height: 100svh; }
-  .hero-strip { padding-block: 14px 8px; }
-  .hero-mark { height: clamp(72px, 24svh, 104px); }
-  .hero-social a { width: 40px; height: 40px; }
-}
-
-/* Under 360px the social icons and the details link no longer fit side by side: stack them, both centred. */
-@media (max-width: 359px) {
-  .hero { grid-template-rows: auto 1fr auto auto auto auto; grid-template-areas: "mark" "cans" "title" "sub" "social" "foot"; }
-  .hero-social { grid-area: social; justify-self: center; margin: clamp(10px, 2svh, 18px) 0 0; }
-  .text-link.hero-link { grid-area: foot; justify-self: center; margin: 2px 0 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; transition-delay: 0s !important; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .button[aria-busy="true"]::after { animation: button-spin .8s linear infinite; }
-  .hero.is-intro .liquid.is-in { animation: liquid-drop 1.1s var(--drop) both; }
-  .hero.is-intro .liquid-color.is-in { animation-duration: 1.2s; animation-delay: .14s; }
-  .hero-mark { animation: hero-rise .9s var(--glide) .6s both; }
-  .hero-title .line > span { animation: line-rise 1s var(--glide) both; }
-  .hero-title .line:nth-child(1) > span { animation-delay: .7s; }
-  .hero-title .line:nth-child(2) > span { animation-delay: .82s; }
-  .hero-title .line:nth-child(3) > span { animation-delay: .94s; }
-  .hero-link, .hero-step { animation: hero-rise .9s var(--glide) 1.2s both; }
-  .hero-sub { animation: hero-rise .9s var(--glide) 1s both; }
-  .hero-social li { animation: hero-rise .8s var(--glide) both; }
-  .hero-social li:nth-child(1) { animation-delay: 1.3s; }
-  .hero-social li:nth-child(2) { animation-delay: 1.37s; }
-  .hero-social li:nth-child(3) { animation-delay: 1.44s; }
-  .hero.is-intro .hero-can[data-side="active"] { animation: can-in 1.2s var(--glide) .8s both; }
-  .hero-can[data-side="active"] img { animation: can-float 6s ease-in-out 2s infinite alternate; }
-  .hero.is-paused .hero-can img { animation-play-state: paused; }
 }
 @keyframes button-spin { to { transform: rotate(360deg); } }
-@keyframes hero-rise { from { opacity: 0; transform: translateY(20px); } }
-@keyframes line-rise { from { transform: translateY(105%); } }
-@keyframes liquid-drop { from { transform: translate3d(0, calc(-100% - var(--edge-h)), 0); } }
-@keyframes can-in { from { opacity: 0; transform: translate3d(0, 80px, 0) scale(.94); } }
-@keyframes can-float { from { translate: 0 0; } to { translate: 0 -10px; } }
+
+.no-motion, .no-motion *, .no-motion *::before, .no-motion *::after { transition: none !important; }

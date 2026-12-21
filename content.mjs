@@ -7,11 +7,12 @@ export const identity = {
   untappd: 'https://untappd.com/w/brave-hops/580264',
   logo: '/images/favicon.png',
   heroLogo: '/images/bravehops-outline.webp',
-  hashtag: '#bravehopsbrewing',
 };
 
-// The two cans. `tagline` is the can name (shown big, split after the first word); `name` is the beer style. Theme `lime` or `gold`
-// picks the colour of the hero slide and of the beer section (site.css). `sticker` is the transparent logo that selects the beer.
+// The two cans. `tagline` is the can name (shown big); `name` is the beer style. `theme` (`lime` or `gold`) picks the accent and circle
+// colours of the beer selector (site.css). `sticker` is the transparent logo that selects the beer, `glass` the branded glass poured
+// with that beer's own liquid colour (same silhouette and position for every beer). `abv`, `aroma`, `bitterness` and `finish` are the four
+// facts; `description` and `pairing` are the "Basic information" tab.
 export const beers = [
   {
     id: 'session-ale',
@@ -20,14 +21,26 @@ export const beers = [
     theme: 'lime',
     image: '/images/session-ale-can.webp',
     sticker: '/images/easy-breezy-sticker.webp',
+    glass: '/images/glass-easy-breezy.webp',
     imageAlt: {
       bg: 'Кен BraveHops Session Ale с яркозелен етикет',
       en: 'Bright green BraveHops Session Ale can',
     },
+    glassAlt: {
+      bg: 'Чаша BraveHops със светла, сламеножълта бира',
+      en: 'BraveHops glass filled with light, straw-gold beer',
+    },
     abv: { bg: '4,2%', en: '4.2%' },
+    aroma: { bg: 'Цитрусов', en: 'Citrus' },
+    bitterness: { bg: 'Лека', en: 'Light' },
+    finish: { bg: 'Чист', en: 'Clean' },
     description: {
-      bg: 'Свеж Session Ale с нежни плодови и цитрусови аромати, мек малцов характер и фина хмелова горчивина. Балансирана и освежаваща, с леко и чисто усещане, което остава приятно до последната глътка.',
-      en: 'A fresh Session Ale with delicate fruit and citrus aromas, a mellow malt character and a subtle hop bitterness. Balanced and refreshing, with a light, clean feel that stays pleasant to the last sip.',
+      bg: 'Лек ейл с цитрусови и плодови нотки. Мекият малц и нежната хмелова горчивина оставят свеж вкус след всяка глътка.',
+      en: 'A light ale with citrus and fruity notes. Soft malt and a gentle hop bitterness leave a fresh taste after every sip.',
+    },
+    pairing: {
+      bg: 'Опитай с риба или свежа салата.',
+      en: 'Try it with fish or a fresh salad.',
     },
   },
   {
@@ -37,20 +50,29 @@ export const beers = [
     theme: 'gold',
     image: '/images/golden-pale-ale-can.webp',
     sticker: '/images/made-to-share-sticker.webp',
+    glass: '/images/glass-made-to-share.webp',
     imageAlt: {
       bg: 'Кен BraveHops Golden Pale Ale с жълто-оранжев етикет',
       en: 'Yellow and orange BraveHops Golden Pale Ale can',
     },
+    glassAlt: {
+      bg: 'Чаша BraveHops с богата, медено златиста бира',
+      en: 'BraveHops glass filled with rich, honey-gold beer',
+    },
     abv: '5%',
+    aroma: { bg: 'Плодов', en: 'Fruity' },
+    bitterness: { bg: 'Приятна', en: 'Pleasant' },
+    finish: { bg: 'Чист', en: 'Clean' },
     description: {
-      bg: 'Добре балансиран Pale Ale, в който мекотата на малца среща свежестта на хмела. Златист цвят, плодов аромат и приятна горчивина се събират в пивка бира с чист финал.',
-      en: 'A well-balanced Pale Ale where the mellowness of the malt meets the freshness of the hops. Golden colour, fruity aroma and pleasant bitterness come together in an easy-drinking beer with a clean finish.',
+      bg: 'Златист ейл с плодов аромат и мек малц. Свежият хмел допълва вкуса с приятна горчивина и чист финал.',
+      en: 'A golden ale with a fruity aroma and soft malt. Fresh hops round out the taste with a pleasant bitterness and a clean finish.',
+    },
+    pairing: {
+      bg: 'Опитай с бургер или пица.',
+      en: 'Try it with a burger or pizza.',
     },
   },
 ];
-
-// Printed on both cans next to the strength (the strength itself is `abv` above).
-export const beerFacts = ['Drink local', 'Serve cold'];
 
 // Gift boxes: the photos shown side by side in the Gift Box section (the copy is in `copy`). Entry shape:
 // { id, image: '/images/<file>.webp', width, height, alt: { bg, en } } (width/height are the image's pixels).
@@ -91,17 +113,18 @@ export const copy = {
     home: 'Начало',
     heroTitle: ['Наслади се', 'на момента'],
     heroSub: 'С БЪЛГАРСКА ЖИВА БИРА',
-    heroAction: 'Детайли за бирата',
-    heroSlider: { previous: 'Предишна бира', next: 'Следваща бира' },
-    beersTitle: 'Нашата крафт бира',
+    heroAction: 'Виж бирите',
+    beersTitle: 'Нашите бири',
     beersTabs: 'Избери бира',
-    beerPendingTitle: 'Очаквай нашите бири.',
-    beerPendingText: 'Тук ще публикуваме потвърдените бири на BraveHops и подробности за всяка от тях.',
+    beerNav: { previous: 'Предишна бира', next: 'Следваща бира' },
+    infoTabs: 'Информация за бирата',
+    infoTabNames: ['Основна информация', 'Характеристики'],
+    factLabels: { abv: 'Алкохол', aroma: 'Аромат', bitterness: 'Горчивина', finish: 'Финал' },
     giftTitle: 'GIFT BOX',
     giftLead: 'Подаръчни кутии, създадени да зарадват Вас, Вашето семейство и приятели.',
     giftContents: 'Всяка кутия съдържа селекция крафт бира, брандирани чаши и брандирана отварачка за бира.',
     giftChoose: 'Изберете своя gift box.',
-    askBeer: 'Попитай за наличности',
+    askBeer: 'Попитай за наличност',
     findTitle: 'Brave Hops ЛОКАЦИИ',
     findText: 'Потвърдени локации и дати ще публикуваме тук. Междувременно се свържи с нас или провери последните ни публикации.',
     places: [
@@ -147,12 +170,13 @@ export const copy = {
     home: 'Home',
     heroTitle: ['Enjoy', 'the moment'],
     heroSub: 'WITH BULGARIAN CRAFT BEER',
-    heroAction: 'Beer details',
-    heroSlider: { previous: 'Previous beer', next: 'Next beer' },
-    beersTitle: 'Our Craft Beer',
+    heroAction: 'See our beers',
+    beersTitle: 'Our Beers',
     beersTabs: 'Choose a beer',
-    beerPendingTitle: 'Meet our beers soon.',
-    beerPendingText: 'This is where you’ll find confirmed BraveHops beers and the details behind each brew.',
+    beerNav: { previous: 'Previous beer', next: 'Next beer' },
+    infoTabs: 'Beer information',
+    infoTabNames: ['Basic information', 'Characteristics'],
+    factLabels: { abv: 'Alcohol', aroma: 'Aroma', bitterness: 'Bitterness', finish: 'Finish' },
     giftTitle: 'GIFT BOX',
     giftLead: 'Gift boxes made to delight you, your family and your friends.',
     giftContents: 'Each box contains a selection of craft beer, branded glasses and a branded beer opener.',

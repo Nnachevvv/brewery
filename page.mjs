@@ -1,5 +1,4 @@
-import { beerFacts, beers, copy, giftBoxes, identity, sectionIds } from './content.mjs';
-import { heroLiquid } from './hero-liquid.mjs';
+import { beers, copy, giftBoxes, identity, sectionIds } from './content.mjs';
 import { socialIcon } from './social-icons.mjs';
 
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -17,51 +16,119 @@ const logo = (home) => `
     <img src="${identity.heroLogo}" width="512" height="1020" alt="">
   </a>`;
 const homeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M3.5 11.2 12 4l8.5 7.2V20h-5.6v-5.4H9.1V20H3.5z"/></svg>';
+const heroArrow = '<svg class="hero-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3V20M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const splitHeading = ([first, second]) => `<span>${first}</span><em>${second}</em>`;
 const localize = (value, lang) => (typeof value === 'object' && value !== null ? value[lang] : value);
 
 const heroBeers = beers.slice(0, 2);
 
-function heroCans(lang) {
-  return heroBeers.map((beer, index) => `
-          <a class="hero-can" href="#beer-${escapeHtml(beer.id)}" data-hero-can data-side="${index ? 'after' : 'active'}"${index ? ' aria-hidden="true" tabindex="-1"' : ''}>
-            <img src="${escapeHtml(beer.image)}" width="672" height="1300" alt="${escapeHtml(localize(beer.imageAlt, lang) || localize(beer.name, lang) || '')}" decoding="async"${index ? '' : ' fetchpriority="high"'}>
-          </a>`).join('');
+// Hero bubbles: translucent rings scattered over the peach area, drawn in an SVG whose sizes are fixed px and positions are percentages,
+// so the sizes stay the same on every screen. The generator is seeded (same page every time) and keeps clear of the `quiet` boxes
+// ([x1, y1, x2, y2] in %) where the headline, sub-headline and button sit. Wide screens and phones get their own set.
+function bubbles(id, count, quiet, seed) {
+  let state = seed;
+  const random = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+  const radii = [3, 4, 5, 6, 8, 10, 13, 17, 22];
+  const circles = [];
+  for (let tries = 0; circles.length < count && tries < 2000; tries++) {
+    const x = 1 + random() * 98;
+    const y = 1 + random() * 98;
+    const r = radii[Math.floor(random() * random() * radii.length)];
+    const opacity = (0.35 + random() * 0.55).toFixed(2);
+    if (quiet.some(([x1, y1, x2, y2]) => x > x1 && x < x2 && y > y1 && y < y2)) continue;
+    if (circles.some((c) => Math.hypot((c.x - x) * 14, (c.y - y) * 9) < 70)) continue;
+    circles.push({ x, y, r, opacity });
+  }
+  return `<svg class="hero-bubbles hero-bubbles-${id}" aria-hidden="true" focusable="false"><defs><radialGradient id="bubble-${id}" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></radialGradient></defs>${circles.map(({ x, y, r, opacity }) => `<svg x="${x.toFixed(1)}%" y="${y.toFixed(1)}%" width="1" height="1" overflow="visible" opacity="${opacity}"><circle r="${r}" fill="url(#bubble-${id})" stroke="#fff" stroke-opacity=".85"/>${r >= 8 ? `<circle cx="${(-r * 0.38).toFixed(1)}" cy="${(-r * 0.4).toFixed(1)}" r="${(r * 0.14).toFixed(1)}" fill="#fff" fill-opacity=".8"/>` : ''}</svg>`).join('')}</svg>`;
 }
+const heroBubbles = bubbles('wide', 40, [[3, 26, 58, 80]], 7) + bubbles('tall', 30, [[0, 12, 100, 36], [10, 80, 90, 94]], 11);
 
-// The two can stickers stacked in the white sidebar (a row on phones). The page script turns them into the beer selector.
-const beerTabs = (t) => `
-        <div class="beer-tabs" data-beer-tabs aria-label="${t.beersTabs}" hidden>${beers.map((beer) => `
-          <button type="button" class="beer-tab" data-beer-tab="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}" lang="en" aria-label="${escapeHtml(beer.tagline)}">
-            <img src="${escapeHtml(beer.sticker)}" width="240" height="477" alt="" decoding="async">
-          </button>`).join('')}
-        </div>`;
+const heroCans = (lang) => heroBeers.map((beer, index) => `
+          <span class="hero-can hero-can-${index ? 'right' : 'left'}">
+            <img src="${escapeHtml(beer.image)}" width="${index ? 693 : 672}" height="1300" alt="${escapeHtml(localize(beer.imageAlt, lang) || localize(beer.name, lang) || '')}" decoding="async" fetchpriority="high">
+          </span>`).join('');
 
-function beerStage(lang, t) {
-  if (!beers.length) return `<div class="beer-empty"><h3>${t.beerPendingTitle}</h3><p>${t.beerPendingText}</p></div>`;
+// The line icons of the four facts (drawn in a 60 x 70 box, stroked in the beer's accent colour).
+const iconPaths = {
+  abv: '<path d="M-17 -13 L-12 20 Q0 25 12 20 L17 -13 M-17 -13 Q-23 -22 -12 -24 Q-6 -33 3 -26 Q14 -29 15 -21 Q24 -17 17 -12 Q13 -9 6 -11 L6 -2 Q2 3 -1 -1 L-1 -12 Q-11 -9 -17 -13 M-7 -4 L-6 13 M1 5 L1 14 M8 4 L7 13" stroke-width="2.6"/>',
+  aromaCitrus: '<g transform="translate(0 2) scale(.9)" stroke-width="2.65"><circle r="22"/><circle r="16.8" stroke-width="2.28"/><path stroke-width="2.28" d="M3 0H16M2.1 2.1 11.3 11.3M0 3V16M-2.1 2.1-11.3 11.3M-3 0H-16M-2.1-2.1-11.3-11.3M0-3V-16M2.1-2.1 11.3-11.3"/><path d="M-3 -22 Q-7 -37 -23 -33 Q-21 -23 -3 -22Z M-4 -21 Q-1 -31 5 -33"/></g>',
+  aromaFruit: '<path d="M-1 -11 Q-19 -22 -21 -3 Q-20 11 -10 19 Q-5 23 0 20 Q9 23 13 17 Q23 4 19 -8 Q15 -19 0 -11 M-1 -11 Q0 -21 -6 -25 M0 -16 Q3 -30 16 -28 Q14 -17 0 -16 M-13 1 Q-12 7 -9 10" stroke-width="2.7"/>',
+  bitterness: '<path d="M0 -19 Q-3 -28 6 -29 M-1 -19 Q-13 -21 -16 -6 Q-9 -5 -1 -11 Q5 -5 16 -6 Q13 -21 -1 -19 Z M-13 -5 Q-19 1 -16 8 Q-7 7 0 0 Q7 7 16 8 Q20 0 13 -5 M-12 8 Q-12 16 -9 19 Q-3 17 0 12 Q4 18 10 19 Q13 15 12 8 M-8 19 Q-4 24 0 26 Q6 23 8 19 M0 -10 L0 0 M0 12 L0 9" stroke-width="2.55"/>',
+  finish: '<path d="M-19 6 Q-21 -1 -14 -10 L0 -28 L14 -10 Q21 0 19 6 A19 19 0 0 1 -19 6 M-11 5 Q-11 12 -5 14" stroke-width="2.6"/><path transform="translate(16 -18) scale(.61)" fill="currentColor" stroke="none" d="M0 -16 Q1 -1 12 0 Q1 1 0 16 Q-1 1 -12 0 Q-1 -1 0 -16"/>',
+};
+const factIcon = (path) => `<svg class="fact-icon" viewBox="-30 -40 60 70" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${path}</g></svg>`;
+const chevron = (direction) => `<svg viewBox="-12 -20 24 40" aria-hidden="true" focusable="false"><path d="${direction < 0 ? 'M7 -16 L-9 0 L7 16' : 'M-7 -16 L9 0 L-7 16'}" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const arrowNE = '<svg class="cta-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 15 15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const state = (index, active) => (index === active ? 'active' : index < active ? 'before' : 'after');
 
-  const panels = beers.map((beer, index) => {
-    const abv = localize(beer.abv, lang);
-    const lines = [beer.tagline.split(' ')[0], beer.tagline.split(' ').slice(1).join(' ')].filter(Boolean);
+// "Нашите бири": product pairs (a can and its glass) and headings stacked in one grid cell each, the stickers in the white rail,
+// a chevron on each side and the info tabs. site.js only changes data-state / data-beer / aria-*; the stacking keeps the layout fixed.
+function beerSelector(lang, t) {
+  const first = 0;
+  const startTab = 1;
+  const factRows = (beer) => [
+    ['abv', factIcon(iconPaths.abv), localize(beer.abv, lang)],
+    ['aroma', factIcon(beer.theme === 'gold' ? iconPaths.aromaFruit : iconPaths.aromaCitrus), localize(beer.aroma, lang)],
+    ['bitterness', factIcon(iconPaths.bitterness), localize(beer.bitterness, lang)],
+    ['finish', factIcon(iconPaths.finish), localize(beer.finish, lang)],
+  ];
 
-    return `
-          <article class="beer-panel${index ? '' : ' is-active'}" id="beer-${escapeHtml(beer.id)}" data-beer-panel="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}">
-            <div class="beer-can">
-              <img src="${escapeHtml(beer.image)}" width="672" height="1300" alt="${escapeHtml(localize(beer.imageAlt, lang) || localize(beer.name, lang))}" loading="lazy" decoding="async">
-            </div>
-            <div class="beer-copy">
-              <p class="beer-hashtag" lang="en">${identity.hashtag}</p>
-              <h3 lang="en"><span class="beer-style">${escapeHtml(localize(beer.name, lang))}</span> <span class="beer-name">${lines.map((line) => `<span>${escapeHtml(line)}</span>`).join(' ')}</span></h3>
-              <p class="beer-description">${escapeHtml(localize(beer.description, lang))}</p>
-              <ul class="beer-facts">${abv ? `<li class="beer-abv"><strong>${escapeHtml(abv)}</strong> <span lang="en">Alc. by vol</span></li>` : ''}${beerFacts.map((fact) => `<li lang="en">${escapeHtml(fact)}</li>`).join('')}</ul>
-              <a class="button button-dark" href="#contact">${t.askBeer} ${arrow()}</a>
-            </div>
-          </article>`;
-  }).join('');
+  const products = beers.map((beer, index) => `
+            <div class="beer-product" id="beer-${escapeHtml(beer.id)}" data-beer-product="${escapeHtml(beer.id)}" data-state="${state(index, first)}">
+              <span class="beer-shadow beer-shadow-can" aria-hidden="true"></span>
+              <span class="beer-shadow beer-shadow-glass" aria-hidden="true"></span>
+              <img class="beer-can" src="${escapeHtml(beer.image)}" width="${index ? 693 : 672}" height="1300" alt="${escapeHtml(localize(beer.imageAlt, lang) || localize(beer.name, lang))}" decoding="async">
+              <img class="beer-glass" src="${escapeHtml(beer.glass)}" width="560" height="1400" alt="${escapeHtml(localize(beer.glassAlt, lang) || '')}" decoding="async">
+            </div>`).join('');
+
+  const headings = beers.map((beer, index) => `
+            <div class="beer-heading" data-beer-heading="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}" data-state="${state(index, first)}">
+              <h3 class="beer-name${beer.tagline.length > 11 ? ' is-long' : ''}" lang="en">${escapeHtml(beer.tagline.toUpperCase())}</h3>
+              <p class="beer-style" lang="en">${escapeHtml(localize(beer.name, lang).toUpperCase())}</p>
+            </div>`).join('');
+
+  const panel = (key, content) => `
+            <div class="info-panel" id="info-panel-${key}" role="tabpanel" aria-labelledby="info-tab-${key}" data-info-panel="${key}" data-state="${key === 'facts' ? 'active' : 'inactive'}">${beers.map((beer, index) => `
+              <div class="info-beer" data-info-beer="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}" data-state="${state(index, first)}">${content(beer)}
+              </div>`).join('')}
+            </div>`;
+
+  const panels = panel('info', (beer) => `
+                <p class="info-text">${escapeHtml(localize(beer.description, lang))}</p>
+                <hr class="info-rule">
+                <p class="info-pairing">${escapeHtml(localize(beer.pairing, lang))}</p>`)
+    + panel('facts', (beer) => `
+                <dl class="facts">${factRows(beer).map(([key, icon, value]) => `
+                  <div class="fact">${icon}<dt>${t.factLabels[key]}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}
+                </dl>`);
 
   return `
-        <div class="beer-stage">${panels}
-        </div>`;
+      <div class="beer-picker" role="group" aria-label="${t.beersTabs}" data-beer-picker hidden>${beers.map((beer, index) => `
+        <button type="button" class="beer-pick" data-beer-pick="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}" aria-pressed="${index === first}" lang="en" aria-label="${escapeHtml(beer.tagline)}">
+          <img src="${escapeHtml(beer.sticker)}" width="240" height="477" alt="" decoding="async">
+        </button>`).join('')}
+      </div>
+      <button type="button" class="beer-step beer-step-prev" data-beer-step="-1" aria-label="${t.beerNav.previous}" hidden>${chevron(-1)}</button>
+      <button type="button" class="beer-step beer-step-next" data-beer-step="1" aria-label="${t.beerNav.next}" hidden>${chevron(1)}</button>
+      <div class="beer-visual" data-beer-visual>
+        <div class="beer-box">
+          <span class="beer-disc" aria-hidden="true"></span>${products}
+        </div>
+      </div>
+      <div class="beer-info">
+        <div class="beer-headings">${headings}
+        </div>
+        <div class="info-tabs" role="tablist" aria-label="${t.infoTabs}" data-info-tabs data-selected="facts" hidden>${['info', 'facts'].map((key, index) => `
+          <button type="button" class="info-tab" id="info-tab-${key}" role="tab" data-info-tab="${key}" aria-controls="info-panel-${key}" aria-selected="${index === startTab}" tabindex="${index === startTab ? 0 : -1}">${t.infoTabNames[index]}</button>`).join('')}
+        </div>
+        <div class="info-panels">${panels}
+        </div>
+        <a class="beer-cta" href="#contact"><span>${t.askBeer}</span>${arrowNE}</a>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-beer-status></p>`;
 }
 
 // The logo with an overlay drawn on top of it (a present bow for Gift Box, a map pin for Locations). It stands in the white strip on wide screens and beside the heading on phones.
@@ -136,10 +203,10 @@ export function renderPage({ lang, origin }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
-  <link rel="stylesheet" href="/fonts.css?v=6">
-  <link rel="stylesheet" href="/site.css?v=121">
+  <link rel="stylesheet" href="/fonts.css?v=7">
+  <link rel="stylesheet" href="/site.css?v=130">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=26" defer></script>
+  <script src="/site.js?v=27" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>
@@ -154,9 +221,8 @@ export function renderPage({ lang, origin }) {
     </div>
   </header>
   <main id="main">
-    <section class="hero is-intro" aria-labelledby="hero-title">
-      <div class="hero-stage" aria-hidden="true">${heroBeers.map((beer, index) => heroLiquid(index, beer.theme, index === 0)).join('')}
-      </div>
+    <section class="hero" aria-labelledby="hero-title">
+      ${heroBubbles}
       <div class="hero-strip">
         <img class="hero-mark" src="${identity.heroLogo}" width="512" height="1020" alt="${identity.name}" fetchpriority="high">
         <ul class="social-links hero-social" aria-label="${t.social}">${['instagram', 'facebook', 'untappd'].map((name) => `
@@ -164,22 +230,16 @@ export function renderPage({ lang, origin }) {
         </ul>
       </div>
       <div class="hero-copy">
-        <h1 class="hero-title" id="hero-title" lang="${lang}">${t.heroTitle.map((line) => `<span class="line"><span>${line}</span></span>`).join(' ')}</h1>
+        <h1 class="hero-title" id="hero-title" lang="${lang}"><span class="hero-line">${t.heroTitle[0]}</span> <em class="hero-line">${t.heroTitle[1]}</em></h1>
         <p class="hero-sub" lang="${lang}">${t.heroSub}</p>
-        <a class="text-link hero-link" href="${heroBeers.length ? `#beer-${escapeHtml(heroBeers[0].id)}` : '#beers'}" data-hero-details>${t.heroAction} ${arrowChip('down')}</a>
+        <a class="hero-link" href="#beers">${t.heroAction} ${heroArrow}</a>
       </div>
-      <div class="hero-cans">${heroBeers.length > 1 ? `
-        <button type="button" class="arrow-btn hero-step" data-hero-step="-1" aria-label="${t.heroSlider.previous}" hidden>${arrow('left')}</button>` : ''}
-        <div class="hero-can-stage">${heroCans(lang)}
-        </div>${heroBeers.length > 1 ? `
-        <button type="button" class="arrow-btn hero-step" data-hero-step="1" aria-label="${t.heroSlider.next}" hidden>${arrow('right')}</button>` : ''}
+      <div class="hero-cans">${heroCans(lang)}
       </div>
     </section>
     <div class="rail">
-    <section id="beers" class="section beers-section" aria-labelledby="beers-title" data-beers>
-      <div class="container">
-        <h2 id="beers-title" class="beers-title">${t.beersTitle}</h2>${beers.length ? beerTabs(t) : ''}${beerStage(lang, t)}
-      </div>
+    <section id="beers" class="section beers-section" aria-labelledby="beers-title" data-beers data-theme="${escapeHtml(beers[0].theme)}">
+      <h2 id="beers-title" class="sr-only">${t.beersTitle}</h2>${beerSelector(lang, t)}
     </section>${giftSection(lang, t)}
     <section id="find-us" class="section find-section" aria-labelledby="find-title">
       <div class="find-mark" aria-hidden="true">${locationPinLogo}</div>
