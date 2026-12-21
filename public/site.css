@@ -15,12 +15,9 @@
   --display: Oswald, 'Arial Narrow', sans-serif;
   --body: Manrope, system-ui, sans-serif;
   --edge: clamp(20px, 5.2vw, 82px);
-  /* Section identities: the hero is peach, the beer selector sheet cream, every other section has its own fixed colour. */
+  /* Section identities: the hero is peach, the beer selector sheet cream, the sections below alternate peach and cream (Gift Box peach, Locations cream, Contact peach), the footer is espresso. */
   --mint: #cfe8d5;
   --apricot: #fbd5a8;
-  --pine: #1f4a3a;
-  --pine-deep: #153629;
-  --gift: #f3dcb0;
   --green-deep: #6a7942;
   --orange-deep: #d4512b;
   --peach: #fbd5ac;
@@ -176,18 +173,19 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .rail > section { position: relative; }
 .rail::before { position: absolute; top: 0; bottom: 0; left: 0; width: var(--strip); background: #fff; content: ''; }
 /* Every section opens with a straight edge and a small notch hanging down in the colour of the section above it (--notch). */
-.gift-section::before, .find-section::before, .contact-section::before, .site-footer::before { position: absolute; top: 0; left: 50%; width: 0; height: 0; border-inline: clamp(24px, 3vw, 40px) solid transparent; border-top: clamp(20px, 2.6vw, 34px) solid var(--notch); transform: translateX(-50%); transition: border-top-color .4s ease 1s; content: ''; pointer-events: none; }
+.beers-section::before, .gift-section::before, .find-section::before, .contact-section::before, .site-footer::before { position: absolute; top: 0; left: 50%; width: 0; height: 0; border-inline: clamp(24px, 3vw, 40px) solid transparent; border-top: clamp(20px, 2.6vw, 34px) solid var(--notch); transform: translateX(-50%); transition: border-top-color .4s ease 1s; content: ''; pointer-events: none; }
+.beers-section { --notch: var(--peach); }
 .gift-section { --notch: var(--sheet); }
-.find-section { --notch: var(--gift); }
-.contact-section { --notch: var(--pine); }
-.site-footer { --notch: var(--pine-deep); }
+.find-section { --notch: var(--peach); }
+.contact-section { --notch: var(--sheet); }
+.site-footer { --notch: var(--peach); }
 .site-footer::before { left: calc(50% + var(--strip) / 2); }
 .section-heading { display: grid; justify-items: center; text-align: center; gap: 18px; margin-bottom: clamp(26px, 3.2vw, 40px); }
 .section-heading .eyebrow { justify-content: center; }
 .section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: .99; letter-spacing: -.029em; }
-.contact-copy h2 em { color: var(--amber); }
+.contact-copy h2 em { color: var(--orange-deep); }
 /* Lead text sits directly under the title, tied to it by a rule in the theme colour on a white plate, instead of floating in a side column. */
-.section-heading > p { max-width: 60ch; color: var(--cream); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
+.section-heading > p { max-width: 60ch; color: var(--ink); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
 /* "Нашите бири": one plain pastel circle behind a can and its glass on the left, the beer's name, style, info tabs and button on the right.
    The beer pair, the heading and each info text are stacked in single grid cells (data-state: active / before / after), so the section
    keeps one size and a switch is only an opacity and offset change that site.js sets from the selected beer. Sizes are in px at the
@@ -275,7 +273,7 @@ html:not(.js) .info-panel { display: block; opacity: 1; visibility: visible; mar
 html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 
 /* Gift Box: the heading with the logo beside it, the copy under them, and two photos shown side by side (stacked on phones). */
-.gift-section { position: relative; background-color: var(--gift); background-image: radial-gradient(circle at 18% 28%, #ffffff55, transparent 42%), radial-gradient(circle at 82% 72%, #b8864a18, transparent 46%); }
+.gift-section { position: relative; background: var(--peach); }
 /* The logo with a bow on top stands in the white strip, like the beer stickers do (also on phones, where the strip is 48px wide). */
 .gift-mark, .find-mark, .contact-mark { position: absolute; z-index: 2; top: 50%; right: 100%; width: var(--strip); display: grid; place-items: center; transform: translateY(-50%); }
 .gift-mark .mark-logo, .find-mark .mark-logo { width: calc(var(--strip) - 30px); }
@@ -300,24 +298,22 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 
 .find-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(16px, 2.5vw, 28px); }
 .places-grid { display: grid; grid-auto-rows: 1fr; gap: clamp(16px, 2.5vw, 28px); }
-.find-section { background: var(--pine); color: var(--cream); }
+.find-section { background: var(--sheet); color: var(--ink); }
 .find-head, .contact-head { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 22px); }
 .find-mark, .contact-mark { color: #000; }
-.place { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 38px) 0 clamp(8px, 1.4vw, 16px); border-top: 2px solid #fff3da59; color: var(--cream); }
+.place { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 38px) 0 clamp(8px, 1.4vw, 16px); border-top: 2px solid var(--ink); color: var(--ink); }
 .place h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.16; }
-.place p { margin-block: 10px 17px; color: #e6d5bf; font-size: .93rem; }
-.place .text-link { margin-top: auto; color: var(--cream); }
-.place .text-link:hover { color: var(--amber); }
-.place-icon { position: relative; display: block; width: 23px; height: 23px; margin: 4px 0 21px 2px; color: var(--amber); }
+.place p { margin-block: 10px 17px; color: var(--muted); font-size: .93rem; }
+.place .text-link { margin-top: auto; color: var(--ink); }
+.place .text-link:hover { color: var(--orange-deep); }
+.place-icon { position: relative; display: block; width: 23px; height: 23px; margin: 4px 0 21px 2px; color: var(--orange-deep); }
 .place-icon::before, .place-icon::after { position: absolute; content: ''; }
 .pin { transform: rotate(-45deg); border: 2px solid; border-radius: 50% 50% 50% 3px; }
 .pin::before { inset: 5px; border: 1.5px solid; border-radius: 50%; }
 .bag { height: 19px; margin-top: 8px; border: 2px solid; border-radius: 3px; }
 .bag::before { inset: -7px 4px auto; height: 10px; border: 2px solid; border-bottom: 0; border-radius: 7px 7px 0 0; }
-.social-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(24px, 4vw, 56px) 0 0; border-top: 2px solid #fff3da59; color: var(--cream); }
-.social-card .button-dark { background: var(--cream); color: var(--pine); }
-.social-card .button-dark:hover { background: #fff; }
-.soon-badge { display: inline-flex; align-items: center; gap: 9px; padding: 6px 13px; border-radius: 999px; background: var(--cream); color: var(--pine); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.social-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(24px, 4vw, 56px) 0 0; border-top: 2px solid var(--ink); color: var(--ink); }
+.soon-badge { display: inline-flex; align-items: center; gap: 9px; padding: 6px 13px; border-radius: 999px; background: var(--ink); color: var(--cream); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .soon-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--orange-deep); }
 .social-card h3 { max-width: 16ch; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1.06; }
 .social-card > p:not(.soon-badge) { max-width: 38ch; font-size: 1rem; line-height: 1.6; }
@@ -329,10 +325,10 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .instagram-icon::after { inset: 2px 2px auto auto; width: 2px; height: 2px; background: currentColor; }
 
 .contact-copy { display: grid; justify-items: center; text-align: center; }
-.contact-section { background: var(--pine-deep); color: var(--cream); }
-.contact-copy p:not(.eyebrow) { margin-top: 21px; max-width: 370px; color: var(--cream); }
-.email-link { margin-top: 18px; color: var(--cream); overflow-wrap: anywhere; }
-.email-link:hover { color: var(--amber); }
+.contact-section { background: var(--peach); color: var(--ink); }
+.contact-copy p:not(.eyebrow) { margin-top: 21px; max-width: 370px; color: var(--ink); }
+.email-link { margin-top: 18px; color: var(--ink); overflow-wrap: anywhere; }
+.email-link:hover { color: var(--orange-deep); }
 .site-footer { position: relative; padding-block: calc(clamp(20px, 2.6vw, 34px) + 14px) 18px; background: var(--ink); color: var(--cream); }
 .footer-inner, .footer-links { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .footer-brand { display: flex; align-items: center; gap: 14px; }
