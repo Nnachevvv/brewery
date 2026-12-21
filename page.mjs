@@ -153,7 +153,6 @@ function giftSection(lang, t) {
         <div class="gift-copy">
           <div class="gift-head">
             <h2 id="gift-title" lang="en">${t.giftTitle}</h2>
-            <div class="gift-badge" aria-hidden="true">${giftRibbonLogo}</div>
           </div>
           <p class="gift-lead">${t.giftLead}</p>
           <p>${t.giftContents}</p>
@@ -205,7 +204,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=132">
+  <link rel="stylesheet" href="/site.css?v=133">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=27" defer></script>
 </head>
@@ -248,7 +247,6 @@ export function renderPage({ lang, origin }) {
         <div class="section-heading">
           <div class="find-head">
             <h2 id="find-title">${t.findTitle}</h2>
-            <div class="find-badge" aria-hidden="true">${locationPinLogo}</div>
           </div>
           <p>${t.findText}</p>
         </div>
@@ -279,7 +277,6 @@ export function renderPage({ lang, origin }) {
       <div class="container contact-copy">
         <div class="contact-head">
           <h2 id="contact-title">${splitHeading(t.contactTitle)}</h2>
-          <div class="contact-badge" aria-hidden="true">${contactLogo}</div>
         </div>
         <p>${t.contactText}</p>
         <a class="text-link email-link" href="mailto:${identity.email}">${identity.email} ${arrowChip('diagonal')}</a>
