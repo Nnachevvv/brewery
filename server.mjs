@@ -16,6 +16,7 @@ const mime = {
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
   '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
 };
@@ -23,6 +24,7 @@ const imageCache = 'public, max-age=604800';
 const cacheControl = {
   '.woff2': 'public, max-age=31536000, immutable',
   '.webp': imageCache,
+  '.svg': imageCache,
   '.jpg': imageCache,
   '.png': imageCache,
 };

@@ -74,31 +74,6 @@ export const beers = [
   },
 ];
 
-// Gift boxes: the photos shown side by side in the Gift Box section (the copy is in `copy`). Entry shape:
-// { id, image: '/images/<file>.webp', width, height, alt: { bg, en } } (width/height are the image's pixels).
-export const giftBoxes = [
-  {
-    id: 'gift-box-set',
-    image: '/images/gift-box-set.webp',
-    width: 1200,
-    height: 1600,
-    alt: {
-      bg: 'Подаръчна кутия BraveHops с чаша, отварачка и две кутийки бира: Golden Pale Ale и Session Ale',
-      en: 'BraveHops gift box with a glass, a bottle opener and two cans of beer: Golden Pale Ale and Session Ale',
-    },
-  },
-  {
-    id: 'gift-box-photo',
-    image: '/images/gift-box-photo.webp',
-    width: 1200,
-    height: 1600,
-    alt: {
-      bg: 'Телефон снима подаръчната кутия BraveHops с бирите Golden Pale Ale и Session Ale до коледна елха',
-      en: 'A phone photographing the BraveHops gift box with the Golden Pale Ale and Session Ale cans beside a Christmas tree',
-    },
-  },
-];
-
 export const copy = {
   bg: {
     skip: 'Към съдържанието',
@@ -120,10 +95,11 @@ export const copy = {
     infoTabs: 'Информация за бирата',
     infoTabNames: ['Основна информация', 'Характеристики'],
     factLabels: { abv: 'Алкохол', aroma: 'Аромат', bitterness: 'Горчивина', finish: 'Финал' },
-    giftTitle: 'GIFT BOX',
-    giftLead: 'Подаръчни кутии, създадени да зарадват Вас, Вашето семейство и приятели.',
-    giftContents: 'Всяка кутия съдържа селекция крафт бира, брандирани чаши и брандирана отварачка за бира.',
-    giftChoose: 'Изберете своя gift box.',
+    giftEyebrow: 'GIFT BOX',
+    giftHeadline: ['Подари повод', 'за наздраве.'],
+    giftDescription: ['Избери кутия с 2 или 4 крафт бири –', 'Easy Breezy и Made to Share.'],
+    giftContents: ['2 или 4 бири', 'Чаша', 'Отварачка'],
+    giftImageAlt: 'Подаръчна кутия Brave Hops с Easy Breezy, Made to Share, чаша и златиста отварачка.',
     askBeer: 'Попитай за наличност',
     findTitle: 'Brave Hops ЛОКАЦИИ',
     findText: 'Потвърдени локации и дати ще публикуваме тук. Междувременно се свържи с нас или провери последните ни публикации.',
@@ -177,10 +153,11 @@ export const copy = {
     infoTabs: 'Beer information',
     infoTabNames: ['Basic information', 'Characteristics'],
     factLabels: { abv: 'Alcohol', aroma: 'Aroma', bitterness: 'Bitterness', finish: 'Finish' },
-    giftTitle: 'GIFT BOX',
-    giftLead: 'Gift boxes made to delight you, your family and your friends.',
-    giftContents: 'Each box contains a selection of craft beer, branded glasses and a branded beer opener.',
-    giftChoose: 'Choose your gift box.',
+    giftEyebrow: 'GIFT BOX',
+    giftHeadline: ['Give a reason', 'to say cheers.'],
+    giftDescription: ['Choose a box of 2 or 4 craft beers –', 'Easy Breezy and Made to Share.'],
+    giftContents: ['2 or 4 beers', 'Glass', 'Bottle opener'],
+    giftImageAlt: 'Brave Hops gift box with Easy Breezy, Made to Share, a glass and a gold bottle opener.',
     askBeer: 'Ask about availability',
     findTitle: 'Brave Hops Locations',
     findText: 'We’ll share confirmed venues and dates here. In the meantime, get in touch or check our latest posts.',

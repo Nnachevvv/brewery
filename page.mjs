@@ -1,4 +1,4 @@
-import { beers, copy, giftBoxes, identity, sectionIds } from './content.mjs';
+import { beers, copy, identity, sectionIds } from './content.mjs';
 import { socialIcon } from './social-icons.mjs';
 
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -139,27 +139,31 @@ const contactLogo = '<span class="mark-logo"><img src="/images/contact-logo-ring
 const giftRibbonLogo = markedLogo('<g fill="#d4512b" stroke="#000" stroke-width="2.6" stroke-linejoin="round"><path d="M47 4 33 24 46 19 52 4Z"/><path d="M53 4 67 24 54 19 48 4Z"/><path d="M50 0C38-28 6-24 12-6 16 6 40 6 50 0Z"/><path d="M50 0C62-28 94-24 88-6 84 6 60 6 50 0Z"/><rect x="43" y="-7" width="14" height="15" rx="3.5"/></g>');
 const locationPinLogo = markedLogo('<g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"><path d="M50-2C42-14 32-20 32-30A18 18 0 0 1 68-30C68-20 58-14 50-2Z"/><circle cx="50" cy="-30" r="7"/></g>');
 
-// Informational only: the heading with the logo beside it (phones), the copy under them, and two photos shown side by side.
+// Gift Box: the eyebrow and headline, one product picture, the description, what the box holds and a link to the contact section. Informational only.
+const giftIcons = ['gift-beers', 'gift-glass', 'gift-opener'];
+
 function giftSection(lang, t) {
-  const photos = giftBoxes.map((box) => `
-          <figure class="gift-photo">
-            <img src="${escapeHtml(box.image)}" width="${Number(box.width)}" height="${Number(box.height)}" alt="${escapeHtml(localize(box.alt, lang) || '')}" loading="lazy" decoding="async">
-          </figure>`).join('');
+  const items = giftIcons.map((icon, index) => `
+            <li><img src="/images/${icon}.svg" width="72" height="56" alt="" loading="lazy" decoding="async"><span>${t.giftContents[index]}</span></li>`).join('');
 
   return `
     <section id="gift-boxes" class="section gift-section" aria-labelledby="gift-title">
       <div class="gift-mark" aria-hidden="true">${giftRibbonLogo}</div>
       <div class="container gift-layout">
-        <div class="gift-copy">
-          <div class="gift-head">
-            <h2 id="gift-title" lang="en">${t.giftTitle}</h2>
-          </div>
-          <p class="gift-lead">${t.giftLead}</p>
-          <p>${t.giftContents}</p>
-          <p class="gift-choose">${t.giftChoose}</p>
-        </div>${photos ? `
-        <div class="gift-photos">${photos}
-        </div>` : ''}
+        <div class="gift-head">
+          <p class="gift-eyebrow" lang="en">${t.giftEyebrow}</p>
+          <h2 id="gift-title"><span class="gift-line">${t.giftHeadline[0]}</span> <span class="gift-line gift-line-em">${t.giftHeadline[1]}</span></h2>
+        </div>
+        <picture class="gift-art">
+          <source media="(max-width: 900px)" srcset="/images/gift-box-mobile-cans.webp" width="1020" height="852">
+          <img src="/images/gift-box-desktop-cans.webp" width="1536" height="1216" alt="${escapeHtml(t.giftImageAlt)}" loading="lazy" decoding="async">
+        </picture>
+        <div class="gift-body">
+          <p class="gift-desc"><span>${t.giftDescription[0]}</span> <span>${t.giftDescription[1]}</span></p>
+          <ul class="gift-items">${items}
+          </ul>
+          <a class="gift-cta" href="#contact"><span>${t.askBeer}</span>${arrowNE}</a>
+        </div>
       </div>
     </section>`;
 }
@@ -204,7 +208,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=138">
+  <link rel="stylesheet" href="/site.css?v=141">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=27" defer></script>
 </head>
