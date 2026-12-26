@@ -75,6 +75,7 @@ export const beers = [
       en: 'Fresh notes of **lime, citrus, white peach and light tropical fruit**.',
     },
     color: { bg: 'Златист цвят', en: 'Golden colour' },
+    taste: { bg: 'Приятен, лек и мек.', en: 'Pleasant, light and soft.' },
   },
 ];
 
