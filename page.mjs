@@ -216,7 +216,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=143">
+  <link rel="stylesheet" href="/site.css?v=144">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=28" defer></script>
 </head>
@@ -257,6 +257,7 @@ export function renderPage({ lang, origin }) {
       <div class="find-mark" aria-hidden="true">${locationPinLogo}</div>
       <div class="container">
         <div class="section-heading">
+          <p class="gift-eyebrow section-eyebrow" lang="en">${t.findEyebrow}</p>
           <div class="find-head">
             <h2 id="find-title">${t.findTitle}</h2>
           </div>
@@ -287,6 +288,7 @@ export function renderPage({ lang, origin }) {
     <section id="contact" class="section contact-section" aria-labelledby="contact-title">
       <div class="contact-mark" aria-hidden="true">${contactLogo}</div>
       <div class="container contact-copy">
+        <p class="gift-eyebrow section-eyebrow" lang="en">${t.contactEyebrow}</p>
         <div class="contact-head">
           <h2 id="contact-title">${splitHeading(t.contactTitle)}</h2>
         </div>

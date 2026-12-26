@@ -106,6 +106,7 @@ export const copy = {
     giftContents: ['2 или 4 бири', 'Чаша', 'Отварачка'],
     giftImageAlt: 'Подаръчна кутия Brave Hops с Easy Breezy, Made to Share, чаша и златиста отварачка.',
     askBeer: 'Попитай за наличност',
+    findEyebrow: 'LOCATIONS',
     findTitle: 'Brave Hops ЛОКАЦИИ',
     findText: 'Потвърдени локации и дати ще публикуваме тук. Междувременно се свържи с нас или провери последните ни публикации.',
     places: [
@@ -117,6 +118,7 @@ export const copy = {
     socialTitle: 'Първите дати ще обявим в Instagram.',
     socialText: 'Последвай BraveHops за новини, бири и срещи на живо.',
     socialAction: 'Последвай ни',
+    contactEyebrow: 'CONTACTS',
     contactTitle: ['За връзка', 'с нас.'],
     contactText: 'Имаш въпрос за нашите бири? Искаш да предложиш BraveHops в твоя бар, ресторант или магазин? Пиши ни.',
     deliveryPending: 'Изпращането през формата предстои да бъде активирано. Дотогава ни пиши директно по имейл.',
@@ -165,6 +167,7 @@ export const copy = {
     giftContents: ['2 or 4 beers', 'Glass', 'Bottle opener'],
     giftImageAlt: 'Brave Hops gift box with Easy Breezy, Made to Share, a glass and a gold bottle opener.',
     askBeer: 'Ask about availability',
+    findEyebrow: 'LOCATIONS',
     findTitle: 'Brave Hops Locations',
     findText: 'We’ll share confirmed venues and dates here. In the meantime, get in touch or check our latest posts.',
     places: [
@@ -176,6 +179,7 @@ export const copy = {
     socialTitle: 'First dates will land on Instagram.',
     socialText: 'Follow BraveHops for beer news and chances to meet up in person.',
     socialAction: 'Follow us',
+    contactEyebrow: 'CONTACTS',
     contactTitle: ['Contact', 'us.'],
     contactText: 'Have a question about our beers? Want to serve BraveHops in your bar, restaurant or shop? Drop us a line.',
     deliveryPending: 'Form delivery is awaiting activation. In the meantime, you can email us directly.',

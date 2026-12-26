@@ -296,6 +296,10 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .gift-eyebrow { display: flex; align-items: center; gap: 22px; margin: 0 0 clamp(18px, 2.2vw, 30px); color: #9e3c20; font: 700 clamp(12px, 1vw, 14.5px)/1 var(--body); letter-spacing: .17em; text-transform: uppercase; }
 .gift-eyebrow::before, .gift-eyebrow::after { width: 34px; height: 2px; background: currentColor; content: ''; }
 .gift-eyebrow::after { display: none; }
+.section-eyebrow { justify-content: center; gap: 18px; margin-bottom: 0; }
+.section-eyebrow::after { display: block; }
+.section-heading > p.section-eyebrow { max-width: none; margin: 0; color: #9e3c20; font: 700 clamp(12px, 1vw, 14.5px)/1 var(--body); }
+.contact-copy > p.section-eyebrow { max-width: none; margin: 0 0 10px; color: #9e3c20; }
 .gift-head h2 { margin: 0; font: 700 clamp(2.4rem, 5.28vw, 4.75rem)/1.066 Lora, Georgia, serif; letter-spacing: -.02em; text-transform: none; font-synthesis: none; }
 .gift-line { display: block; }
 .gift-line-em { color: #9e3c20; font-style: italic; }
