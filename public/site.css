@@ -253,6 +253,7 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .fact:nth-child(2n) { padding-left: 4.9cqw; }
 .fact:nth-child(odd) { border-right-width: 1.2px; }
 .fact:nth-child(-n+2) { border-bottom-width: 1.2px; }
+.fact:last-child:nth-child(odd) { grid-column: 1 / -1; border-right-width: 0; }
 .fact-icon { grid-area: icon; align-self: center; width: clamp(30px, 10.3cqw, 55px); height: auto; color: var(--accent); }
 .fact-icon text { font: 700 13px/1 var(--display); }
 .fact-bar { grid-area: bar; align-self: center; width: min(100%, 26cqw); height: clamp(4px, 1.1cqw, 6px); margin: .5em 0 .3em; }
