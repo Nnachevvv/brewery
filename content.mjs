@@ -11,8 +11,9 @@ export const identity = {
 
 // The two cans. `tagline` is the can name (shown big); `name` is the beer style. `theme` (`lime` or `gold`) picks the accent and circle
 // colours of the beer selector (site.css). `sticker` is the transparent logo that selects the beer, `glass` the branded glass poured
-// with that beer's own liquid colour (same silhouette and position for every beer). `abv`, `aroma`, `bitterness` and `finish` are the four
-// facts; `description` and `pairing` are the "Basic information" tab.
+// with that beer's own liquid colour (same silhouette and position for every beer). `days` (fermentation and maturation), `ibu` (a number),
+// `abv` and `plato` are the four facts of the "Basic information" tab; `quality`, `aroma`, `color` and `taste` are the "Characteristics" tab
+// (`taste` is optional; a missing item is left out). `**text**` in these strings is shown in bold.
 export const beers = [
   {
     id: 'session-ale',
@@ -30,18 +31,20 @@ export const beers = [
       bg: 'Чаша BraveHops със светла, сламеножълта бира',
       en: 'BraveHops glass filled with light, straw-gold beer',
     },
+    days: { bg: '30 дни', en: '30 days' },
+    ibu: 25,
     abv: { bg: '4,2%', en: '4.2%' },
-    aroma: { bg: 'Цитрусов', en: 'Citrus' },
-    bitterness: { bg: 'Лека', en: 'Light' },
-    finish: { bg: 'Чист', en: 'Clean' },
-    description: {
-      bg: 'Лек ейл с цитрусови и плодови нотки. Мекият малц и нежната хмелова горчивина оставят свеж вкус след всяка глътка.',
-      en: 'A light ale with citrus and fruity notes. Soft malt and a gentle hop bitterness leave a fresh taste after every sip.',
+    plato: { bg: '10,5 P', en: '10.5 P' },
+    quality: {
+      bg: 'Меко тяло, изградено върху деликатна малцова основа с лека сладост.',
+      en: 'A soft body built on a delicate malt base with a light sweetness.',
     },
-    pairing: {
-      bg: 'Опитай с риба или свежа салата.',
-      en: 'Try it with fish or a fresh salad.',
+    aroma: {
+      bg: 'Ярък цитрусов аромат с нотки на **грейпфрут, лимон и лека флоралност**.',
+      en: 'A bright citrus aroma with notes of **grapefruit, lemon and a light floral touch**.',
     },
+    color: { bg: 'Светъл златист цвят', en: 'Light golden colour' },
+    taste: { bg: 'Чист, балансиран и освежаващ.', en: 'Clean, balanced and refreshing.' },
   },
   {
     id: 'golden-pale-ale',
@@ -59,18 +62,19 @@ export const beers = [
       bg: 'Чаша BraveHops с богата, медено златиста бира',
       en: 'BraveHops glass filled with rich, honey-gold beer',
     },
+    days: { bg: '30 дни', en: '30 days' },
+    ibu: 35,
     abv: '5%',
-    aroma: { bg: 'Плодов', en: 'Fruity' },
-    bitterness: { bg: 'Приятна', en: 'Pleasant' },
-    finish: { bg: 'Чист', en: 'Clean' },
-    description: {
-      bg: 'Златист ейл с плодов аромат и мек малц. Свежият хмел допълва вкуса с приятна горчивина и чист финал.',
-      en: 'A golden ale with a fruity aroma and soft malt. Fresh hops round out the taste with a pleasant bitterness and a clean finish.',
+    plato: { bg: '12 P', en: '12 P' },
+    quality: {
+      bg: 'Приятно меко и леко хлебно-малцово усещане.',
+      en: 'A pleasantly soft, lightly bready malt character.',
     },
-    pairing: {
-      bg: 'Опитай с бургер или пица.',
-      en: 'Try it with a burger or pizza.',
+    aroma: {
+      bg: 'Свежи нюанси на **лайм, цитруси, бяла праскова и леки тропически плодове**.',
+      en: 'Fresh notes of **lime, citrus, white peach and light tropical fruit**.',
     },
+    color: { bg: 'Златист цвят', en: 'Golden colour' },
   },
 ];
 
@@ -94,7 +98,8 @@ export const copy = {
     beerNav: { previous: 'Предишна бира', next: 'Следваща бира' },
     infoTabs: 'Информация за бирата',
     infoTabNames: ['Основна информация', 'Характеристики'],
-    factLabels: { abv: 'Алкохол', aroma: 'Аромат', bitterness: 'Горчивина', finish: 'Финал' },
+    factLabels: { days: 'ферментация и съзряване', ibu: 'горчивина', abv: 'алкохол', plato: 'плато градус' },
+    traitLabels: { quality: 'Вкусови качества', aroma: 'Аромат', color: 'Цвят', taste: 'Вкус' },
     giftEyebrow: 'GIFT BOX',
     giftHeadline: ['Подари повод', 'за наздраве.'],
     giftDescription: ['Избери кутия с 2 или 4 крафт бири –', 'Easy Breezy и Made to Share.'],
@@ -152,7 +157,8 @@ export const copy = {
     beerNav: { previous: 'Previous beer', next: 'Next beer' },
     infoTabs: 'Beer information',
     infoTabNames: ['Basic information', 'Characteristics'],
-    factLabels: { abv: 'Alcohol', aroma: 'Aroma', bitterness: 'Bitterness', finish: 'Finish' },
+    factLabels: { days: 'fermentation and maturation', ibu: 'bitterness', abv: 'alcohol', plato: 'degrees Plato' },
+    traitLabels: { quality: 'Taste qualities', aroma: 'Aroma', color: 'Colour', taste: 'Taste' },
     giftEyebrow: 'GIFT BOX',
     giftHeadline: ['Give a reason', 'to say cheers.'],
     giftDescription: ['Choose a box of 2 or 4 craft beers –', 'Easy Breezy and Made to Share.'],

@@ -52,15 +52,22 @@ const heroCans = (lang) => heroBeers.map((beer, index) => `
             <img src="${escapeHtml(beer.image)}" width="${index ? 693 : 672}" height="1300" alt="${escapeHtml(localize(beer.imageAlt, lang) || localize(beer.name, lang) || '')}" decoding="async" fetchpriority="high">
           </span>`).join('');
 
-// The line icons of the four facts (drawn in a 60 x 70 box, stroked in the beer's accent colour).
+// The line icons of the facts and characteristics (drawn in a 60 x 70 box, stroked in the beer's accent colour).
 const iconPaths = {
-  abv: '<path d="M-17 -13 L-12 20 Q0 25 12 20 L17 -13 M-17 -13 Q-23 -22 -12 -24 Q-6 -33 3 -26 Q14 -29 15 -21 Q24 -17 17 -12 Q13 -9 6 -11 L6 -2 Q2 3 -1 -1 L-1 -12 Q-11 -9 -17 -13 M-7 -4 L-6 13 M1 5 L1 14 M8 4 L7 13" stroke-width="2.6"/>',
-  aromaCitrus: '<g transform="translate(0 2) scale(.9)" stroke-width="2.65"><circle r="22"/><circle r="16.8" stroke-width="2.28"/><path stroke-width="2.28" d="M3 0H16M2.1 2.1 11.3 11.3M0 3V16M-2.1 2.1-11.3 11.3M-3 0H-16M-2.1-2.1-11.3-11.3M0-3V-16M2.1-2.1 11.3-11.3"/><path d="M-3 -22 Q-7 -37 -23 -33 Q-21 -23 -3 -22Z M-4 -21 Q-1 -31 5 -33"/></g>',
-  aromaFruit: '<path d="M-1 -11 Q-19 -22 -21 -3 Q-20 11 -10 19 Q-5 23 0 20 Q9 23 13 17 Q23 4 19 -8 Q15 -19 0 -11 M-1 -11 Q0 -21 -6 -25 M0 -16 Q3 -30 16 -28 Q14 -17 0 -16 M-13 1 Q-12 7 -9 10" stroke-width="2.7"/>',
-  bitterness: '<path d="M0 -19 Q-3 -28 6 -29 M-1 -19 Q-13 -21 -16 -6 Q-9 -5 -1 -11 Q5 -5 16 -6 Q13 -21 -1 -19 Z M-13 -5 Q-19 1 -16 8 Q-7 7 0 0 Q7 7 16 8 Q20 0 13 -5 M-12 8 Q-12 16 -9 19 Q-3 17 0 12 Q4 18 10 19 Q13 15 12 8 M-8 19 Q-4 24 0 26 Q6 23 8 19 M0 -10 L0 0 M0 12 L0 9" stroke-width="2.55"/>',
-  finish: '<path d="M-19 6 Q-21 -1 -14 -10 L0 -28 L14 -10 Q21 0 19 6 A19 19 0 0 1 -19 6 M-11 5 Q-11 12 -5 14" stroke-width="2.6"/><path transform="translate(16 -18) scale(.61)" fill="currentColor" stroke="none" d="M0 -16 Q1 -1 12 0 Q1 1 0 16 Q-1 1 -12 0 Q-1 -1 0 -16"/>',
+  days: '<path d="M-11 -21 Q-11 -26 -6 -27 Q0 -32 6 -27 Q11 -26 11 -21 V-4 H-11 Z M-11 -4 L-3 12 Q0 15 3 12 L11 -4 M-12 -1 L-14 18 M12 -1 L14 18 M-13 3 L-4 14 M13 3 L4 14 M-18 19 H-10 M10 19 H18" stroke-width="2.6"/>',
+  ibu: '<path d="M0 -19 Q-3 -28 6 -29 M-1 -19 Q-13 -21 -16 -6 Q-9 -5 -1 -11 Q5 -5 16 -6 Q13 -21 -1 -19 Z M-13 -5 Q-19 1 -16 8 Q-7 7 0 0 Q7 7 16 8 Q20 0 13 -5 M-12 8 Q-12 16 -9 19 Q-3 17 0 12 Q4 18 10 19 Q13 15 12 8 M-8 19 Q-4 24 0 26 Q6 23 8 19 M0 -10 L0 0 M0 12 L0 9" stroke-width="2.55"/>',
+  abv: '<path d="M-14 1 H14" stroke-width="2.4"/><text x="-15" y="-7" textLength="30" lengthAdjust="spacing" fill="currentColor" stroke="none">ALC</text><text x="-15" y="21" textLength="30" lengthAdjust="spacing" fill="currentColor" stroke="none">VOL</text>',
+  plato: '<path d="M0 -29 Q-8 -22 0 -15 Q8 -22 0 -29 M0 -13 Q-14 -14 -13 -26 Q-2 -25 0 -13 M0 -13 Q14 -14 13 -26 Q2 -25 0 -13 M0 -2 Q-14 -3 -13 -15 Q-2 -14 0 -2 M0 -2 Q14 -3 13 -15 Q2 -14 0 -2 M0 9 Q-14 8 -13 -4 Q-2 -3 0 9 M0 9 Q14 8 13 -4 Q2 -3 0 9 M0 -13 V28" stroke-width="2.5"/>',
+  quality: '<path d="M-10 -23 Q-11 -6 0 -2 Q11 -6 10 -23 Z M-10 -23 Q-12 -30 -5 -30 Q-2 -35 3 -31 Q10 -32 10 -23 M-10 -15 H10 M0 -2 V19 M-9 21 H9" stroke-width="2.6"/>',
+  aroma: '<path d="M-6 -29 Q-8 -10 -17 5 Q-21 13 -13 15 Q-3 17 3 15 Q15 16 16 8 Q16 2 11 3 Q7 4 8 9 M-5 8 Q-1 11 3 9" stroke-width="2.6"/>',
+  color: '<path d="M-24 6 Q0 -18 24 6 Q0 30 -24 6 Z M-17 -10 L-12 -4 M-8 -18 L-5 -10 M0 -21 V-12 M8 -18 L5 -10 M17 -10 L12 -4" stroke-width="2.6"/><circle cx="0" cy="6" r="7" stroke-width="2.6"/>',
+  taste: '<path d="M-25 3 Q-15 -13 -5 -10 Q0 -7 5 -10 Q15 -13 25 3 Q15 17 0 17 Q-15 17 -25 3 Z M-24 3 Q-12 -2 -4 2 Q0 4 4 2 Q12 -2 24 3" stroke-width="2.6"/>',
 };
 const factIcon = (path) => `<svg class="fact-icon" viewBox="-30 -40 60 70" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${path}</g></svg>`;
+// `**bold**` in content strings becomes <strong>; the text is escaped first, so only that marker produces markup.
+const richText = (text) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+// The bitterness bar: a track and a fill, as SVG so no inline style is needed. 70 IBU fills it.
+const ibuBar = (ibu) => `<svg class="fact-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="fact-bar-track" width="100" height="6" rx="3"/><rect class="fact-bar-fill" width="${Math.round(Math.min(ibu / 70, 1) * 100)}" height="6" rx="3"/></svg>`;
 const chevron = (direction) => `<svg viewBox="-12 -20 24 40" aria-hidden="true" focusable="false"><path d="${direction < 0 ? 'M7 -16 L-9 0 L7 16' : 'M-7 -16 L9 0 L-7 16'}" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const arrowNE = '<svg class="cta-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 15 15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const state = (index, active) => (index === active ? 'active' : index < active ? 'before' : 'after');
@@ -69,13 +76,14 @@ const state = (index, active) => (index === active ? 'active' : index < active ?
 // a chevron on each side and the info tabs. site.js only changes data-state / data-beer / aria-*; the stacking keeps the layout fixed.
 function beerSelector(lang, t) {
   const first = 0;
-  const startTab = 1;
+  const startTab = 0;
   const factRows = (beer) => [
-    ['abv', factIcon(iconPaths.abv), localize(beer.abv, lang)],
-    ['aroma', factIcon(beer.theme === 'gold' ? iconPaths.aromaFruit : iconPaths.aromaCitrus), localize(beer.aroma, lang)],
-    ['bitterness', factIcon(iconPaths.bitterness), localize(beer.bitterness, lang)],
-    ['finish', factIcon(iconPaths.finish), localize(beer.finish, lang)],
+    ['days', localize(beer.days, lang), ''],
+    ['ibu', `${beer.ibu} IBU`, ibuBar(beer.ibu)],
+    ['abv', localize(beer.abv, lang), ''],
+    ['plato', localize(beer.plato, lang), ''],
   ];
+  const traitRows = (beer) => ['quality', 'aroma', 'color', 'taste'].filter((key) => beer[key]);
 
   const products = beers.map((beer, index) => `
             <div class="beer-product" id="beer-${escapeHtml(beer.id)}" data-beer-product="${escapeHtml(beer.id)}" data-state="${state(index, first)}">
@@ -92,18 +100,18 @@ function beerSelector(lang, t) {
             </div>`).join('');
 
   const panel = (key, content) => `
-            <div class="info-panel" id="info-panel-${key}" role="tabpanel" aria-labelledby="info-tab-${key}" data-info-panel="${key}" data-state="${key === 'facts' ? 'active' : 'inactive'}">${beers.map((beer, index) => `
+            <div class="info-panel" id="info-panel-${key}" role="tabpanel" aria-labelledby="info-tab-${key}" data-info-panel="${key}" data-state="${key === 'basic' ? 'active' : 'inactive'}">${beers.map((beer, index) => `
               <div class="info-beer" data-info-beer="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}" data-state="${state(index, first)}">${content(beer)}
               </div>`).join('')}
             </div>`;
 
-  const panels = panel('info', (beer) => `
-                <p class="info-text">${escapeHtml(localize(beer.description, lang))}</p>
-                <hr class="info-rule">
-                <p class="info-pairing">${escapeHtml(localize(beer.pairing, lang))}</p>`)
-    + panel('facts', (beer) => `
-                <dl class="facts">${factRows(beer).map(([key, icon, value]) => `
-                  <div class="fact">${icon}<dt>${t.factLabels[key]}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}
+  const panels = panel('basic', (beer) => `
+                <dl class="facts">${factRows(beer).map(([key, value, bar]) => `
+                  <div class="fact">${factIcon(iconPaths[key])}<dt>${t.factLabels[key]}</dt><dd>${escapeHtml(value)}</dd>${bar}</div>`).join('')}
+                </dl>`)
+    + panel('traits', (beer) => `
+                <dl class="facts">${traitRows(beer).map((key) => `
+                  <div class="fact trait">${factIcon(iconPaths[key])}<dt>${t.traitLabels[key]}</dt><dd>${richText(localize(beer[key], lang))}</dd></div>`).join('')}
                 </dl>`);
 
   return `
@@ -122,7 +130,7 @@ function beerSelector(lang, t) {
       <div class="beer-info">
         <div class="beer-headings">${headings}
         </div>
-        <div class="info-tabs" role="tablist" aria-label="${t.infoTabs}" data-info-tabs data-selected="facts" hidden>${['info', 'facts'].map((key, index) => `
+        <div class="info-tabs" role="tablist" aria-label="${t.infoTabs}" data-info-tabs data-selected="basic" hidden>${['basic', 'traits'].map((key, index) => `
           <button type="button" class="info-tab" id="info-tab-${key}" role="tab" data-info-tab="${key}" aria-controls="info-panel-${key}" aria-selected="${index === startTab}" tabindex="${index === startTab ? 0 : -1}">${t.infoTabNames[index]}</button>`).join('')}
         </div>
         <div class="info-panels">${panels}
@@ -208,9 +216,9 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="${identity.logo}">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=141">
+  <link rel="stylesheet" href="/site.css?v=142">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=27" defer></script>
+  <script src="/site.js?v=28" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>

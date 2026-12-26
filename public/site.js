@@ -187,7 +187,7 @@ function setupBeers(section) {
 
   // The first state is set with transitions off, so the page never opens mid-switch.
   section.classList.add('no-motion');
-  selectTab('facts');
+  selectTab('basic');
   const requested = ids.indexOf(new URLSearchParams(location.search).get('beer'));
   selectBeer(requested >= 0 ? requested : 0, false);
   fromHash();
