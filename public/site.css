@@ -329,28 +329,6 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .find-section { background: var(--sheet); color: var(--ink); }
 .find-head, .contact-head { display: flex; align-items: center; justify-content: flex-start; gap: clamp(14px, 1.8vw, 22px); }
 .find-mark, .contact-mark { color: #000; }
-.place { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 38px) 0 clamp(8px, 1.4vw, 16px); border-top: 2px solid var(--ink); color: var(--ink); }
-.place h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.16; }
-.place p { margin-block: 10px 17px; color: var(--muted); font-size: .93rem; }
-.place .text-link { margin-top: auto; color: var(--ink); }
-.place .text-link:hover { color: var(--orange-deep); }
-.place-icon { position: relative; display: block; width: 23px; height: 23px; margin: 4px 0 21px 2px; color: var(--orange-deep); }
-.place-icon::before, .place-icon::after { position: absolute; content: ''; }
-.pin { transform: rotate(-45deg); border: 2px solid; border-radius: 50% 50% 50% 3px; }
-.pin::before { inset: 5px; border: 1.5px solid; border-radius: 50%; }
-.bag { height: 19px; margin-top: 8px; border: 2px solid; border-radius: 3px; }
-.bag::before { inset: -7px 4px auto; height: 10px; border: 2px solid; border-bottom: 0; border-radius: 7px 7px 0 0; }
-.social-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(24px, 4vw, 56px) 0 0; border-top: 2px solid var(--ink); color: var(--ink); }
-.soon-badge { display: inline-flex; align-items: center; gap: 9px; padding: 6px 13px; border-radius: 999px; background: var(--ink); color: var(--cream); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.soon-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--orange-deep); }
-.social-card h3 { max-width: 16ch; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1.06; }
-.social-card > p:not(.soon-badge) { max-width: 38ch; font-size: 1rem; line-height: 1.6; }
-.social-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: auto; padding-top: 12px; }
-.social-handle { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .8rem; }
-.instagram-icon { width: 16px; height: 16px; display: inline-block; flex: none; border: 1.5px solid currentColor; border-radius: 4px; position: relative; vertical-align: middle; }
-.instagram-icon::before, .instagram-icon::after { position: absolute; content: ''; border-radius: 50%; }
-.instagram-icon::before { inset: 3px; border: 1px solid; }
-.instagram-icon::after { inset: 2px 2px auto auto; width: 2px; height: 2px; background: currentColor; }
 
 .contact-copy { display: grid; justify-items: start; text-align: left; }
 .contact-section { background: var(--peach); color: var(--ink); }
@@ -458,20 +436,16 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 }
 
 @media (max-width: 700px) {
+  .find-map { border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); }
+  .find-map iframe { height: 420px; }
   .button { min-height: 47px; padding: 9px 13px; gap: 10px; font-size: .79rem; }
   .text-link { font-size: .79rem; }
   .section { padding-block: 58px; }
   .gift-mark { top: 58px; }
   .find-mark, .contact-mark { top: 70px; }
   .section-heading { margin-bottom: 23px; gap: 14px; }
-  .find-grid { grid-template-columns: 1fr; }
-  .place-icon { margin-bottom: 15px; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
   .footer-links { justify-content: flex-start; gap: 4px 18px; }
-}
-
-@media (max-width: 350px) {
-  .social-card { padding: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

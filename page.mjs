@@ -259,25 +259,8 @@ export function renderPage({ lang, origin }) {
           </div>
           <p>${t.findText}</p>
         </div>
-        <div class="find-grid">
-          <aside class="social-card" aria-labelledby="social-title">
-            <p class="soon-badge">${t.findSoon}</p>
-            <h3 id="social-title">${t.socialTitle}</h3>
-            <p>${t.socialText}</p>
-            <div class="social-foot">
-              <a class="button button-dark" href="${identity.instagram}" ${instagramLink}>${t.socialAction} ${arrow()}</a>
-              <p class="social-handle"><span class="instagram-icon" aria-hidden="true"></span>${identity.handle}</p>
-            </div>
-          </aside>
-          <div class="places-grid">
-            ${t.places.map(([title, detail, action], index) => `
-              <article class="place">
-                <span class="place-icon ${['pin', 'bag'][index]}" aria-hidden="true"></span>
-                <h3>${title}</h3>
-                <p>${detail}</p>
-                <a class="text-link" href="#contact">${action} ${arrowChip('right')}</a>
-              </article>`).join('')}
-          </div>
+        <div class="find-map">
+          <iframe src="${escapeHtml(identity.mapEmbed)}" title="${escapeHtml(t.mapTitle)}" loading="lazy" allowfullscreen></iframe>
         </div>
       </div>
     </section>
