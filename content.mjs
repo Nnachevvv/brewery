@@ -4,7 +4,7 @@ export const identity = {
   instagram: 'https://www.instagram.com/bravehops.brewing/',
   facebook: 'https://www.facebook.com/profile.php?id=61579075600374',
   untappd: 'https://untappd.com/w/brave-hops/580264',
-  mapEmbed: 'https://www.google.com/maps/d/embed?mid=11mpwz_mDSmIcOiX7scU-W2u9QOd6-OE&noprof=1',
+  mapEmbed: 'https://www.google.com/maps/d/embed?mid=1zu1b9pAVdS7nJZLHRSRUGACEC1h6iec&noprof=1&ll=43.1738264874483%2C26.896368212294995&z=7',
   logo: '/images/bravehops-icon.png',
   heroLogo: '/images/bravehops-outline.webp',
 };
