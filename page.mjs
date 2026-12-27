@@ -205,7 +205,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=152">
+  <link rel="stylesheet" href="/site.css?v=153">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=28" defer></script>
 </head>
@@ -247,9 +247,10 @@ export function renderPage({ lang, origin }) {
       <div class="container">
         <div class="section-heading">
           <div class="find-head">
-            <h2 id="find-title">${t.findTitle}</h2>
+            <h2 id="find-title"><span>${t.findTitle[0]}</span> <span class="find-accent">${t.findTitle[1]}</span></h2>
           </div>
           <p>${t.findText}</p>
+          <p class="find-ask">${t.findAsk[0]} <a href="mailto:${identity.email}">${t.findAsk[1]}</a></p>
         </div>
         <div class="find-map">
           <iframe src="${escapeHtml(identity.mapEmbed)}" title="${escapeHtml(t.mapTitle)}" loading="lazy" allowfullscreen></iframe>
