@@ -283,7 +283,7 @@ html:not(.js) .info-panels { display: block; }
 html:not(.js) .info-panel { display: block; opacity: 1; visibility: visible; margin-bottom: 20px; }
 html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 
-/* Gift Box: eyebrow and headline, one product picture, the description, the three contents and the contact link (a centred column under 900px). */
+/* Gift Box: headline, one product picture, the description, the three contents and the contact link (a centred column under 900px). */
 .gift-section { position: relative; background: var(--peach); }
 /* The logo with a bow on top stands in the white strip, like the beer stickers do (also on phones, where the strip is 48px wide). */
 .gift-mark, .find-mark, .contact-mark { position: absolute; z-index: 2; top: clamp(70px, 8vw, 116px); right: 100%; width: var(--strip); display: grid; place-items: center; }
@@ -298,12 +298,6 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .gift-body { grid-column: 1; grid-row: 3; align-self: start; }
 .gift-art { grid-column: 2; grid-row: 1 / 5; justify-self: center; width: min(100%, 768px); }
 .gift-art img { display: block; width: 100%; height: auto; }
-.gift-eyebrow { display: flex; align-items: center; gap: 22px; margin: 0 0 clamp(18px, 2.2vw, 30px); color: #9e3c20; font: 700 clamp(12px, 1vw, 14.5px)/1 var(--body); letter-spacing: .17em; text-transform: uppercase; }
-.gift-eyebrow::before, .gift-eyebrow::after { width: 34px; height: 2px; background: currentColor; content: ''; }
-.gift-eyebrow::after { display: none; }
-.section-eyebrow { margin-bottom: 0; }
-.section-heading > p.section-eyebrow { max-width: none; margin: 0; color: #9e3c20; font: 700 clamp(12px, 1vw, 14.5px)/1 var(--body); }
-.contact-copy > p.section-eyebrow { max-width: none; margin: 0 0 10px; color: #9e3c20; }
 .gift-head h2 { margin: 0; font: 700 clamp(2.4rem, 5.28vw, 4.75rem)/1.066 Lora, Georgia, serif; letter-spacing: -.02em; text-transform: none; font-synthesis: none; }
 .gift-line { display: block; }
 .gift-line-em { color: #9e3c20; font-style: italic; }
@@ -317,13 +311,11 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .gift-cta:hover { background: #3a2119; }
 .gift-cta:focus-visible { outline: 3px solid #9e3c20; outline-offset: 4px; }
 .gift-cta:hover .cta-arrow, .gift-cta:focus-visible .cta-arrow { transform: translate(2px, -2px); }
-/* Under 900px the section is one centred column: eyebrow and headline, the picture, the description, what the box holds and the link. */
+/* Under 900px the section is one centred column: headline, the picture, the description, what the box holds and the link. */
 @media (max-width: 900px) {
   .gift-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; justify-items: center; text-align: center; }
   .gift-head, .gift-art, .gift-body { grid-column: 1; grid-row: auto; align-self: auto; }
   .gift-head { display: grid; justify-items: center; }
-  .gift-eyebrow { justify-content: center; gap: 18px; margin-bottom: 14px; }
-  .gift-eyebrow::after { display: block; }
   .gift-head h2 { font-size: min(10vw, 3.6rem); line-height: 1.05; }
   .gift-art { width: min(100%, 640px); margin-top: 14px; }
   .gift-body { display: grid; justify-items: center; width: 100%; }
