@@ -5,7 +5,7 @@ export const identity = {
   handle: '@bravehops.brewing',
   facebook: 'https://www.facebook.com/profile.php?id=61579075600374',
   untappd: 'https://untappd.com/w/brave-hops/580264',
-  logo: '/images/favicon.png',
+  logo: '/images/bravehops-icon.png',
   heroLogo: '/images/bravehops-outline.webp',
 };
 
