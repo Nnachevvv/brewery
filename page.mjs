@@ -52,16 +52,8 @@ const heroCans = (lang) => heroBeers.map((beer, index) => `
             <img src="${escapeHtml(beer.image)}" width="${index ? 693 : 672}" height="1300" alt="${escapeHtml(localize(beer.imageAlt, lang) || localize(beer.name, lang) || '')}" decoding="async" fetchpriority="high">
           </span>`).join('');
 
-// The line icons of the facts (drawn in a 60 x 70 box, stroked in the beer's accent colour).
-const iconPaths = {
-  days: '<path d="M-11 -22 Q-11 -28 0 -28 Q11 -28 11 -22 V-4 L5 5 H-5 L-11 -4 Z M-11 -17 H11 M-5 5 L-9 24 M5 5 L9 24 M-8 11 L9 23 M8 11 L-9 23 M-12 24 H-6 M6 24 H12" stroke-width="2.4"/>',
-  ibu: '<path d="M0 -26 Q-17 -21 -16 -5 Q-14 9 0 24 Q14 9 16 -5 Q17 -21 0 -26 Z M-16 -5 Q-7 -3 0 -13 Q7 -3 16 -5 M-11 7 Q-5 8 0 -1 Q5 8 11 7 M-5 16 Q-2 17 0 11 Q2 17 5 16 M0 -26 V-13 M0 -26 Q1 -32 8 -31" stroke-width="2.4"/>',
-  abv: '<path d="M-14 1 H14" stroke-width="2.4"/><text x="-14" y="-5" textLength="28" lengthAdjust="spacing" fill="currentColor" stroke="none">ALC</text><text x="-14" y="19" textLength="28" lengthAdjust="spacing" fill="currentColor" stroke="none">VOL</text>',
-  plato: '<path d="M0 -30 Q-5 -25 0 -19 Q5 -25 0 -30 M0 -8 Q-12 -9 -11 -20 Q-1 -19 0 -8 M0 -8 Q12 -9 11 -20 Q1 -19 0 -8 M0 3 Q-12 2 -11 -9 Q-1 -8 0 3 M0 3 Q12 2 11 -9 Q1 -8 0 3 M0 14 Q-12 13 -11 2 Q-1 3 0 14 M0 14 Q12 13 11 2 Q1 3 0 14 M0 -19 V28" stroke-width="2.4"/>',
-};
-// The characteristics icons are masks (`/images/trait-*.webp`, painted in `.trait-icon-*` rules of site.css) so they take the beer's accent colour.
-const traitIcon = (key) => `<span class="fact-icon trait-icon trait-icon-${key}" aria-hidden="true"></span>`;
-const factIcon = (path) => `<svg class="fact-icon" viewBox="-30 -40 60 70" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${path}</g></svg>`;
+// The fact and characteristics icons are masks (`/images/fact-*.webp` and `/images/trait-*.webp`, painted in the `.trait-icon-*` rules of site.css) so they take the beer's accent colour.
+const maskIcon = (key) => `<span class="fact-icon trait-icon trait-icon-${key}" aria-hidden="true"></span>`;
 // `**bold**` in content strings becomes <strong>; the text is escaped first, so only that marker produces markup.
 const richText = (text) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 // The bitterness bar: a track and a fill, as SVG so no inline style is needed. 70 IBU fills it.
@@ -105,11 +97,11 @@ function beerSelector(lang, t) {
 
   const panels = panel('basic', (beer) => `
                 <dl class="facts">${factRows(beer).map(([key, value, bar]) => `
-                  <div class="fact">${factIcon(iconPaths[key])}<dt>${t.factLabels[key]}</dt><dd>${escapeHtml(value)}</dd>${bar}</div>`).join('')}
+                  <div class="fact">${maskIcon(key)}<dt>${t.factLabels[key]}</dt><dd>${escapeHtml(value)}</dd>${bar}</div>`).join('')}
                 </dl>`)
     + panel('traits', (beer) => `
                 <dl class="facts">${traitRows(beer).map((key) => `
-                  <div class="fact trait">${traitIcon(key)}<dt>${t.traitLabels[key]}</dt><dd>${richText(localize(beer[key], lang))}</dd></div>`).join('')}
+                  <div class="fact trait">${maskIcon(key)}<dt>${t.traitLabels[key]}</dt><dd>${richText(localize(beer[key], lang))}</dd></div>`).join('')}
                 </dl>`);
 
   return `
@@ -213,7 +205,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=151">
+  <link rel="stylesheet" href="/site.css?v=152">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=28" defer></script>
 </head>
