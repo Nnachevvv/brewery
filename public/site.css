@@ -180,12 +180,12 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .contact-section { --notch: var(--sheet); }
 .site-footer { --notch: var(--peach); }
 .site-footer::before { left: calc(50% + var(--strip) / 2); }
-.section-heading { display: grid; justify-items: start; text-align: left; gap: 18px; margin-bottom: clamp(26px, 3.2vw, 40px); }
+.section-heading { display: grid; justify-items: center; text-align: center; gap: 18px; margin-bottom: clamp(30px, 3.8vw, 52px); }
 .section-heading .eyebrow { justify-content: center; }
 .section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: .99; letter-spacing: -.029em; }
 .contact-copy h2 em { color: var(--orange-deep); }
 /* Lead text sits directly under the title, tied to it by a rule in the theme colour on a white plate, instead of floating in a side column. */
-.section-heading > p { max-width: 60ch; color: var(--ink); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
+.section-heading > p { max-width: 62ch; color: var(--ink); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; text-wrap: balance; }
 /* "Нашите бири": one plain pastel circle behind a can and its glass on the left, the beer's name, style, info tabs and button on the right.
    The beer pair, the heading and each info text are stacked in single grid cells (data-state: active / before / after), so the section
    keeps one size and a switch is only an opacity and offset change that site.js sets from the selected beer. Sizes are in px at the
@@ -327,20 +327,15 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .find-map { min-width: 0; width: 100%; max-width: 1120px; margin-inline: auto; overflow: hidden; border: 2px solid var(--ink); border-radius: 22px; background: var(--cream); box-shadow: 8px 8px 0 var(--ink); }
 .find-map iframe { display: block; width: 100%; height: clamp(420px, 52vw, 700px); border: 0; }
 .find-section { background: var(--sheet); color: var(--ink); }
-.find-head, .contact-head { display: flex; align-items: center; justify-content: flex-start; gap: clamp(14px, 1.8vw, 22px); }
+.find-head, .contact-head { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 22px); }
 .find-mark, .contact-mark { color: #000; }
 
-.contact-copy { display: grid; justify-items: start; text-align: left; }
+.contact-copy { display: grid; justify-items: center; text-align: center; }
 .contact-section { background: var(--peach); color: var(--ink); }
-.contact-copy p:not(.eyebrow) { margin-top: 21px; max-width: 370px; color: var(--ink); }
-.email-link { margin-top: 18px; color: var(--ink); overflow-wrap: anywhere; }
-/* Like Gift Box, Locations and Contact are left-aligned with one dash on wide screens and centred (dash on both sides) under 900px. */
-@media (max-width: 900px) {
-  .section-heading { justify-items: center; text-align: center; }
-  .find-head, .contact-head { justify-content: center; }
-  .contact-copy { justify-items: center; text-align: center; }
-}
-.email-link:hover { color: var(--orange-deep); }
+.contact-copy p:not(.eyebrow) { margin-top: 22px; max-width: 52ch; color: var(--ink); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; text-wrap: balance; }
+/* The email is one espresso pill button. */
+.email-link { margin-top: 32px; min-height: 58px; padding: 0 30px; border-radius: 999px; font-size: clamp(.92rem, 1.2vw, 1.05rem); white-space: normal; overflow-wrap: anywhere; box-shadow: 0 6px 0 #5b2b1d33; }
+.email-link:hover { box-shadow: 0 3px 0 #5b2b1d33; transform: translateY(3px); }
 .site-footer { position: relative; padding-block: calc(clamp(20px, 2.6vw, 34px) + 14px) 18px; background: var(--ink); color: var(--cream); }
 .footer-inner, .footer-links { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .footer-brand { display: flex; align-items: center; gap: 14px; }

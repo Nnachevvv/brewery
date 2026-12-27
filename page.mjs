@@ -271,7 +271,7 @@ export function renderPage({ lang, origin }) {
           <h2 id="contact-title">${splitHeading(t.contactTitle)}</h2>
         </div>
         <p>${t.contactText}</p>
-        <a class="text-link email-link" href="mailto:${identity.email}">${identity.email} ${arrowChip('diagonal')}</a>
+        <a class="button button-dark email-link" href="mailto:${identity.email}"><span>${identity.email}</span>${arrow()}</a>
       </div>
     </section>
     </div>
