@@ -235,7 +235,7 @@ async function setupLocations(section) {
     return;
   }
   const cityName = (place) => text.cities[place.city] ?? place.city;
-  const lookup = places.map((place) => fold([place.name, place.district, place.address, place.city, cityName(place), text.latin[place.city], text.types[place.category]].filter(Boolean).join(' ')));
+  const lookup = places.map((place) => fold([place.name, place.shortName, place.district, place.address, place.city, cityName(place), text.latin[place.city], text.types[place.category]].filter(Boolean).join(' ')));
   let group = 'all';
   let started = false;
   let matches = [];
@@ -272,9 +272,12 @@ async function setupLocations(section) {
     link.dataset.category = place.category;
     link.querySelector('use').setAttribute('href', `#loc-${place.category}`);
     item.querySelector('.loc-type').textContent = text.types[place.category];
-    name.textContent = name.title = place.name;
-    // The city is added when every city is listed, or when a venue has neither an address nor a district.
-    item.querySelector('.loc-address').textContent = citySelect.value && street ? street : [street, cityName(place)].filter(Boolean).join(', ');
+    name.textContent = place.shortName || place.name;
+    name.title = place.name;
+    // The city is added when every city is listed, or when a venue has neither an address nor a district; with one city chosen the district leads the street.
+    item.querySelector('.loc-address').textContent = citySelect.value && street
+      ? [place.address && place.district, street].filter(Boolean).join(' · ')
+      : [street, cityName(place)].filter(Boolean).join(', ');
     const km = distances?.get(place);
     item.querySelector('.loc-distance').textContent = km === undefined ? '' : away(km);
     return item;

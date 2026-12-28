@@ -170,7 +170,7 @@ function giftSection(lang, t) {
 // reads it only to build the city list and the first cards (what a visitor without JS sees), so a new city or venue shows up after a restart.
 // `category` is bar, restaurant, cafe or shop; everything but a shop is a "venue" in the filter tabs.
 const locations = JSON.parse(readFileSync(new URL('./public/locations.json', import.meta.url), 'utf8'));
-const locationsUrl = '/locations.json?v=2';
+const locationsUrl = '/locations.json?v=3';
 const firstPage = 6;
 
 // Line icons for the four kinds of place, referenced from the cards with <use>. Bars, restaurants and cafés are orange, shops olive (site.css).
@@ -186,11 +186,13 @@ const locateIcon = '<svg class="find-icon" viewBox="0 0 24 24" aria-hidden="true
 const caretIcon = '<svg class="find-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6"/></svg>';
 const clearIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg>';
 
-// The grey line under a venue's name: its street address, else its district, else its city; every city is named when all cities are listed.
+// The grey line under a venue's name: its street address, else its district, else its city; every city is named when all cities are listed,
+// and the district leads the street once a single city is chosen.
 const placeLine = (place, t, showCity) => {
   const city = t.cityNames?.[place.city] ?? place.city;
   const street = place.address || place.district;
-  return showCity || !street ? [street, city].filter(Boolean).join(', ') : street;
+  if (showCity || !street) return [street, city].filter(Boolean).join(', ');
+  return [place.address && place.district, street].filter(Boolean).join(' · ');
 };
 
 // One card, a single link to the venue in Google Maps. site.js clones the empty one in <template> for every card it adds.
@@ -199,7 +201,7 @@ const locationCard = (place, t, line) => `
             <span class="loc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#loc-${place.category}"/></svg></span>
             <span class="loc-text">
               <span class="loc-type">${t.findTypes[place.category]}</span>
-              <span class="loc-name" title="${escapeHtml(place.name)}">${escapeHtml(place.name)}</span>
+              <span class="loc-name" title="${escapeHtml(place.name)}">${escapeHtml(place.shortName || place.name)}</span>
               <span class="loc-address">${escapeHtml(line)}</span>
               <span class="loc-distance"></span>
             </span>
@@ -299,7 +301,7 @@ export function renderPage({ lang, origin }) {
   <link rel="stylesheet" href="/fonts.css?v=7">
   <link rel="stylesheet" href="/site.css?v=160">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=34" defer></script>
+  <script src="/site.js?v=35" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>
