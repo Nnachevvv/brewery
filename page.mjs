@@ -238,7 +238,7 @@ const locationCard = (place, t, line) => `
               <span class="loc-distance"></span>
             </span>
             <a class="loc-go" href="${escapeHtml(place.googleMapsUrl)}" target="_blank" rel="noopener noreferrer">
-              <img class="loc-badge" src="/images/open-in-maps.svg" alt="" width="48" height="48">
+              <img class="loc-badge" src="/images/open-in-maps.webp" alt="" width="48" height="48">
               <span class="loc-tip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#loc-pin"/></svg>${t.findOpenMaps}</span>
               <span class="sr-only"> — <span class="loc-sr-name">${escapeHtml(place.shortName || place.name)}</span> (${t.findOpens})</span>
             </a>
