@@ -18,7 +18,6 @@ const logo = (home) => `
   </a>`;
 const homeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M3.5 11.2 12 4l8.5 7.2V20h-5.6v-5.4H9.1V20H3.5z"/></svg>';
 const heroArrow = '<svg class="hero-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3V20M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const splitHeading = ([first, second]) => `<span>${first}</span><em>${second}</em>`;
 const localize = (value, lang) => (typeof value === 'object' && value !== null ? value[lang] : value);
 
 const heroBeers = beers.slice(0, 2);
@@ -138,7 +137,7 @@ function beerSelector(lang, t) {
 
   return `
       <div class="beer-picker" role="group" aria-label="${t.beersTabs}" data-beer-picker hidden>${beers.map((beer, index) => `
-        <button type="button" class="beer-pick" data-beer-pick="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}" aria-pressed="${index === first}" lang="en" aria-label="${escapeHtml(beer.tagline)}">
+        <button type="button" class="beer-pick" data-beer-pick="${escapeHtml(beer.id)}" data-theme="${escapeHtml(beer.theme)}" data-beer-name="${escapeHtml(beer.tagline)}" data-beer-topic="${escapeHtml(beer.topic)}" aria-pressed="${index === first}" lang="en" aria-label="${escapeHtml(beer.tagline)}">
           <img src="${escapeHtml(beer.sticker)}" width="240" height="477" alt="" decoding="async">
         </button>`).join('')}
       </div>
@@ -157,7 +156,7 @@ function beerSelector(lang, t) {
         </div>
         <div class="info-panels">${panels}
         </div>
-        <a class="beer-cta" href="#contact"><span>${t.askBeer}</span>${arrowNE}</a>
+        <a class="beer-cta" href="#contact" data-contact-context="beer"><span>${t.askBeer}</span>${arrowNE}</a>
       </div>
       <p class="sr-only" role="status" aria-live="polite" data-beer-status></p>`;
 }
@@ -191,7 +190,75 @@ function giftSection(lang, t) {
           <p class="gift-desc"><span>${t.giftDescription[0]}</span> <span>${t.giftDescription[1]}</span></p>
           <ul class="gift-items">${items}
           </ul>
-          <a class="gift-cta" href="#contact"><span>${t.askBeer}</span>${arrowNE}</a>
+          <a class="gift-cta" href="#contact" data-contact-context="gift"><span>${t.askBeer}</span>${arrowNE}</a>
+        </div>
+      </div>
+    </section>`;
+}
+
+// Contact: the intro (heading, text, the public address, two clinking cans) beside one cream postcard holding the form. site.js sends it to
+// POST /api/contact as JSON; the CTAs elsewhere on the page carry data-contact-context and give the message a starting text. Everything
+// decorative (cans, stamp, stripe) is aria-hidden. The visible texts are all in `copy`; the page hands the drafts to site.js in data-drafts.
+const lineIcon = (paths, className) => `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths}</svg>`;
+const envelopeIcon = lineIcon('<rect x="2.25" y="4.25" width="19.5" height="15.5" rx="2.5"/><path d="m3.3 5.7 7.3 6.05a2.18 2.18 0 0 0 2.8 0l7.3-6.05"/>', 'contact-envelope');
+const planeIcon = lineIcon('<path d="m21 3-6.4 18-4.1-7.5L3 9.4 21 3Z M10.5 13.5 21 3"/>', 'contact-plane');
+const checkIcon = lineIcon('<path d="m5 12 4 4L19 6"/>', 'contact-check');
+const brushUnderline = '<svg class="contact-brush" viewBox="0 0 140 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 14C28 3 98 -4 136 5Q143 8 136 9C83 9 44 14 8 17Q1 18 2 14Z"/></svg>';
+const clinkMarks = '<svg class="contact-clink" viewBox="0 0 92 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44 41q-2-2-4-28-1-8 5-9 5 0 4 9l-1 26q0 6-4 2M29 51 9 35q-8-7-3-11 4-4 10 3l16 21q2 5-3 3m31-3 15-24q5-7 10-3 5 4-2 11L63 51q-5 3-3-3"/></svg>';
+const cancelMarks = '<svg class="contact-cancel" viewBox="0 0 112 56" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M3 14c33-23 51 20 104-3M3 25c33-23 51 20 104-3M3 36c33-23 51 20 104-3M3 47c33-23 51 20 104-3"/></svg>';
+const mailLink = `<a href="mailto:${identity.email}">${identity.email}</a>`;
+
+function contactSection(lang, t) {
+  const [name, email, message] = ['name', 'email', 'message'].map((key) => [key, ...t.contactFields[key]]);
+  const field = ([key, label, hint], control) => `
+            <div class="contact-field">
+              <label for="contact-${key}">${label}</label>${control(key, hint)}
+              <span class="contact-error" id="contact-${key}-error" data-contact-error="${key}" hidden>${t.contactErrors[key]}</span>
+            </div>`;
+  const input = (attributes) => (key, hint) => `
+              <input id="contact-${key}" name="${key}" placeholder="${escapeHtml(hint)}" aria-describedby="contact-${key}-error" required ${attributes}>`;
+  const drafts = escapeHtml(JSON.stringify(t.contactDrafts));
+
+  return `
+    <section id="contact" class="section contact-section" aria-labelledby="contact-title">
+      <div class="contact-mark" aria-hidden="true">${contactLogo}</div>
+      <div class="contact-layout">
+        <div class="contact-intro">
+          <h2 id="contact-title"><span>${t.contactTitle[0]}</span> <em>${t.contactTitle[1]}${brushUnderline}</em></h2>
+          <p>${t.contactIntro}</p>
+          <a class="contact-mail" href="mailto:${identity.email}">${envelopeIcon}<span>${identity.email}</span></a>
+        </div>
+        <div class="contact-toast" aria-hidden="true">
+          <div class="contact-pair">
+            <img class="contact-can-green" src="${escapeHtml(heroBeers[0].image)}" width="672" height="1300" alt="" loading="lazy" decoding="async">
+            <img class="contact-can-gold" src="${escapeHtml(heroBeers[1].image)}" width="693" height="1300" alt="" loading="lazy" decoding="async">${clinkMarks}
+          </div>
+        </div>
+        <div class="contact-letter" data-contact data-drafts="${drafts}" data-sending="${escapeHtml(t.contactSending)}" aria-labelledby="contact-to" role="group">
+          <div class="letter-address">
+            <h3 id="contact-to"><span>${t.contactTo[0]}</span> <em>${t.contactTo[1]}</em></h3>
+            <div class="letter-post" aria-hidden="true">
+              <div class="letter-stamp"><div><img src="${identity.heroLogo}" width="512" height="1020" alt="" loading="lazy" decoding="async"></div></div>${cancelMarks}
+            </div>
+          </div>
+          <form class="letter-form" method="post" action="/api/contact" novalidate data-contact-form>${field(name, input('type="text" maxlength="80" autocomplete="name"'))}${field(email, input('type="email" inputmode="email" maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false"'))}${field(message, (key, hint) => `
+              <textarea id="contact-${key}" name="${key}" rows="3" maxlength="2000" placeholder="${escapeHtml(hint)}" aria-describedby="contact-${key}-error" required></textarea>`)}
+            <div class="contact-trap" aria-hidden="true"><label>${t.trap}<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="letter-actions">
+              <button class="letter-send" type="submit" data-contact-send><span data-contact-send-label>${t.contactSend}</span>${planeIcon}</button>
+            </div>
+            <div class="letter-failed" role="alert" data-contact-failed hidden>
+              <p data-contact-failure="failed" hidden>${t.contactFailed.replace('{email}', mailLink)}</p>
+              <p data-contact-failure="slow" hidden>${t.contactSlow.replace('{email}', mailLink)}</p>
+            </div>
+          </form>
+          <div class="letter-done" role="group" aria-labelledby="contact-done-title" tabindex="-1" data-contact-done hidden>
+            <span class="letter-check" aria-hidden="true">${checkIcon}</span>
+            <h3 id="contact-done-title">${t.contactDone[0]}</h3>
+            <p>${t.contactDone[1]}</p>
+            <button class="letter-send" type="button" data-contact-again>${t.contactAgain}</button>
+          </div>
+          <p class="sr-only" role="status" aria-live="polite" data-contact-status></p>
         </div>
       </div>
     </section>`;
@@ -287,7 +354,7 @@ function locationsSection(t) {
           <button type="button" class="loc-button" data-find-reset>${t.findReset}</button>
         </div>
         <button type="button" class="loc-button loc-more" data-find-more hidden><span>${t.findMore}</span>${arrow('down')}</button>
-        <p class="find-ask"><span>${t.findAsk[0]}</span> <a href="#contact">${t.findAsk[1]}</a></p>
+        <p class="find-ask"><span>${t.findAsk[0]}</span> <a href="#contact" data-contact-context="venue">${t.findAsk[1]}</a></p>
         <template data-find-template>${locationCard({ name: '', category: 'bar', googleMapsUrl: '#' }, t, '')}
         </template>
       </div>
@@ -334,11 +401,11 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=170">
+  <link rel="stylesheet" href="/site.css?v=171">
   <link rel="stylesheet" href="/bubbles.css?v=1">
   <script type="application/ld+json">${schema}</script>
   <script src="/age-gate.js?v=3"></script>
-  <script src="/site.js?v=37" defer></script>
+  <script src="/site.js?v=38" defer></script>
 </head>
 <body id="top">${ageGate(lang, t, alternate)}
   <a class="skip-link" href="#main">${t.skip}</a>
@@ -374,16 +441,7 @@ export function renderPage({ lang, origin }) {
       <h2 id="beers-title" class="sr-only">${t.beersTitle}</h2>${beerSelector(lang, t)}
     </section>${giftSection(lang, t)}
     ${locationsSection(t)}
-    <section id="contact" class="section contact-section" aria-labelledby="contact-title">
-      <div class="contact-mark" aria-hidden="true">${contactLogo}</div>
-      <div class="container contact-copy">
-        <div class="contact-head">
-          <h2 id="contact-title">${splitHeading(t.contactTitle)}</h2>
-        </div>
-        <p>${t.contactText}</p>
-        <a class="button button-dark email-link" href="mailto:${identity.email}"><span>${identity.email}</span>${arrow()}</a>
-      </div>
-    </section>
+    ${contactSection(lang, t)}
     </div>
   </main>
   <footer class="site-footer">

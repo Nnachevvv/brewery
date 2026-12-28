@@ -401,6 +401,186 @@ async function setupLocations(section) {
 
 for (const section of document.querySelectorAll('[data-locations]')) setupLocations(section);
 
+// "Пиши ни": the postcard form. Details are checked here for the visitor's sake and again by POST /api/contact, which owns the sender, recipient and
+// subject. Links to #contact give the message a starting text in the current language (only into an empty or still untouched message), and a language
+// switch carries the form over to the other page. One submission id per logical send: it is kept for a retry of the same data and renewed when it changes.
+function setupContact(section) {
+  const form = section.querySelector('[data-contact-form]');
+  const done = section.querySelector('[data-contact-done]');
+  const status = section.querySelector('[data-contact-status]');
+  const failed = section.querySelector('[data-contact-failed]');
+  const send = section.querySelector('[data-contact-send]');
+  const sendLabel = send.querySelector('[data-contact-send-label]');
+  const trap = form.elements.website;
+  const fields = ['name', 'email', 'message'].map((key) => section.querySelector(`#contact-${key}`));
+  const [nameField, emailField, messageField] = fields;
+  const errors = Object.fromEntries(fields.map((field) => [field.name, section.querySelector(`[data-contact-error="${field.name}"]`)]));
+  const drafts = JSON.parse(section.dataset.drafts);
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'bg';
+  const idleLabel = sendLabel.textContent;
+  const sendingLabel = section.dataset.sending || '';
+  const emailPattern = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+  const valid = {
+    name: (value) => value.length > 0 && value.length <= 80,
+    email: (value) => value.length <= 254 && emailPattern.test(value),
+    message: (value) => value.length > 0 && value.length <= 2000,
+  };
+  const draftKey = 'bravehopsDraft';
+  const uuid = () => crypto.randomUUID?.() ?? '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (digit) => (digit ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> digit / 4).toString(16));
+
+  let busy = false;
+  let attempt = null;
+  // `generated` is the last starting text put into the message; while the message still equals it (or is empty), the next link may replace it.
+  let generated = '';
+  let draft = null;
+  let context = 'general';
+
+  const value = (field) => (field === messageField ? field.value.replace(/\r\n?/g, '\n') : field.value).trim();
+  function check(field) {
+    const ok = valid[field.name](value(field));
+    if (ok) field.removeAttribute('aria-invalid');
+    else field.setAttribute('aria-invalid', 'true');
+    errors[field.name].hidden = ok;
+    return ok;
+  }
+  function showFailure(kind) {
+    for (const message of failed.children) message.hidden = message.dataset.contactFailure !== kind;
+    failed.hidden = !kind;
+  }
+  function clearProblems() {
+    for (const field of fields) {
+      field.removeAttribute('aria-invalid');
+      errors[field.name].hidden = true;
+    }
+    showFailure('');
+  }
+  function reset() {
+    form.reset();
+    clearProblems();
+    generated = '';
+    draft = null;
+    context = 'general';
+    attempt = null;
+    done.hidden = true;
+    form.hidden = false;
+    status.textContent = '';
+  }
+
+  fields.forEach((field) => field.addEventListener('input', () => {
+    if (field.hasAttribute('aria-invalid')) check(field);
+  }));
+
+  // Starting texts from the links elsewhere on the page. Typed text is never replaced; the name and email are never touched.
+  function offer(kind, topic, beer) {
+    if (messageField.value.trim() && messageField.value !== generated) return;
+    context = topic;
+    draft = kind === 'general' ? null : { kind, topic, beer };
+    generated = kind === 'general' ? '' : drafts[kind].replace('{beer}', beer || '');
+    messageField.value = generated;
+    if (messageField.hasAttribute('aria-invalid')) check(messageField);
+  }
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href="#contact"]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!done.hidden) reset();
+    const kind = link.dataset.contactContext || 'general';
+    if (kind === 'beer') {
+      const pick = document.querySelector('[data-beer-pick][aria-pressed="true"]');
+      if (pick) offer('beer', pick.dataset.beerTopic, pick.dataset.beerName);
+    } else {
+      offer(kind, kind, '');
+    }
+  });
+
+  // A language switch reloads the page; keep what was typed (and the untouched starting text, translated) for the next page for a few seconds.
+  for (const link of document.querySelectorAll('[data-language], .age-lang')) {
+    link.addEventListener('click', () => {
+      const typed = messageField.value === generated ? '' : messageField.value;
+      if (!nameField.value && !emailField.value && !typed && !draft) return;
+      try { sessionStorage.setItem(draftKey, JSON.stringify({ name: nameField.value, email: emailField.value, message: typed, draft, context, at: Date.now() })); } catch {}
+    });
+  }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(draftKey));
+    sessionStorage.removeItem(draftKey);
+    if (saved && Date.now() - saved.at <= 15000) {
+      nameField.value = saved.name || '';
+      emailField.value = saved.email || '';
+      if (saved.draft) offer(saved.draft.kind, saved.draft.topic, saved.draft.beer);
+      else if (saved.message) messageField.value = saved.message;
+      if (saved.context) context = saved.context;
+    }
+  } catch {}
+
+  function finish() {
+    busy = false;
+    form.removeAttribute('aria-busy');
+    send.disabled = false;
+    sendLabel.textContent = idleLabel;
+    for (const field of fields) field.readOnly = false;
+    status.textContent = '';
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (busy) return;
+    showFailure('');
+    const invalid = fields.filter((field) => !check(field));
+    if (invalid.length) {
+      invalid[0].focus();
+      return;
+    }
+    const data = { name: value(nameField), email: value(emailField), message: value(messageField), locale: lang, context, website: trap.value };
+    const signature = JSON.stringify([data.name, data.email, data.message, data.context, data.locale]);
+    if (!attempt || attempt.signature !== signature) attempt = { signature, id: uuid() };
+
+    busy = true;
+    form.setAttribute('aria-busy', 'true');
+    send.disabled = true;
+    for (const field of fields) field.readOnly = true;
+    status.textContent = sendLabel.textContent = sendingLabel;
+
+    let response = null;
+    let body = null;
+    try {
+      response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, submissionId: attempt.id }),
+        signal: AbortSignal.timeout?.(15000),
+      });
+      body = await response.json();
+    } catch {}
+    finish();
+
+    if (response?.ok && body?.code === 'sent') {
+      reset();
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+      return;
+    }
+    const wrong = response?.status === 400 && Array.isArray(body?.fields) ? fields.filter((field) => body.fields.includes(field.name)) : [];
+    if (wrong.length) {
+      for (const field of wrong) {
+        field.setAttribute('aria-invalid', 'true');
+        errors[field.name].hidden = false;
+      }
+      wrong[0].focus();
+      return;
+    }
+    showFailure(response?.status === 429 ? 'slow' : 'failed');
+    if (document.activeElement === document.body) send.focus();
+  });
+
+  section.querySelector('[data-contact-again]').addEventListener('click', () => {
+    reset();
+    nameField.focus();
+  });
+}
+
+for (const section of document.querySelectorAll('[data-contact]')) setupContact(section);
+
 // The header is transparent over the hero and turns solid once the hero has scrolled away.
 const hero = document.querySelector('.hero');
 if (hero && 'IntersectionObserver' in window) {

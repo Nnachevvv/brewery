@@ -138,16 +138,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; }
 h1, h2 { text-transform: uppercase; }
 h2 span, h2 em { display: block; }
 h2 em, h2 i { color: var(--amber); font-style: normal; }
-.button { display: inline-flex; min-height: 53px; gap: 18px; align-items: center; justify-content: space-between; padding: 11px 20px; font-size: .87rem; font-weight: 800; white-space: nowrap; border: 1px solid transparent; cursor: pointer; transition: background .2s ease, color .2s ease, box-shadow .2s ease; }
-.button-primary { background: var(--lime); color: var(--ink); border-color: #839337; }
-.button-primary:hover { background: #c9dc71; box-shadow: 0 4px 18px #666f192b; }
-.button-dark { background: var(--ink); color: var(--cream); }
-.button-dark:hover { background: #5b2b1d; }
-.button-light { background: transparent; color: #fff; border-color: #fff; }
-.button-light:hover { background: #fff; color: #131313; }
-.button:disabled { opacity: .7; cursor: wait; }
-.button[aria-busy="true"] .arrow { display: none; }
-.button[aria-busy="true"]::after { content: ''; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; }
 /* One arrow for the whole site: a drawn line with a head (18 x 14, 2px stroke). Text links ring it (.arrow-chip).
    Arrows nudge forward on hover and focus, sink on press, and always follow the text colour. */
 .arrow { position: relative; display: inline-block; width: 18px; height: 14px; flex: none; transition: transform .22s var(--glide); }
@@ -184,8 +174,6 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .contact-section { --notch: var(--sheet); }
 .site-footer { --notch: var(--peach); }
 .site-footer::before { left: calc(50% + var(--strip) / 2); }
-.contact-copy h2 { margin-top: 12px; font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: .99; letter-spacing: -.029em; }
-.contact-copy h2 em { color: var(--orange-deep); }
 /* "Нашите бири": one plain pastel circle behind a can and its glass on the left, the beer's name, style, info tabs and button on the right.
    The beer pair, the heading and each info text are stacked in single grid cells (data-state: active / before / after), so the section
    keeps one size and a switch is only an opacity and offset change that site.js sets from the selected beer. Sizes are in px at the
@@ -332,7 +320,7 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .find-section { background: var(--sheet); color: var(--ink); }
 .find-mark, .contact-mark { color: #000; }
 .find-wrap { --pad: 48px; --gap: 24px; width: min(100% - var(--pad) * 2, 1200px); margin-inline: auto; }
-.find-head, .contact-head { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 22px); }
+.find-head { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 22px); }
 .find-head { margin-bottom: clamp(28px, 3.4vw, 44px); }
 .find-head h2 { font-size: clamp(2.2rem, 3.9vw, 3.9rem); line-height: 1; letter-spacing: -.029em; }
 .find-head h2 span { display: inline; white-space: nowrap; }
@@ -442,12 +430,129 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   .loc-grid[data-first] .loc-item:nth-child(n+5) { display: none; }
 }
 
-.contact-copy { display: grid; justify-items: center; text-align: center; }
-.contact-section { background: var(--peach); color: var(--ink); }
-.contact-copy p:not(.eyebrow) { margin-top: 22px; max-width: 52ch; color: var(--ink); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; text-wrap: balance; }
-/* The email is one espresso pill button. */
-.email-link { margin-top: 32px; min-height: 58px; padding: 0 30px; border-radius: 999px; font-size: clamp(.92rem, 1.2vw, 1.05rem); white-space: normal; overflow-wrap: anywhere; box-shadow: 0 6px 0 #5b2b1d33; }
-.email-link:hover { box-shadow: 0 3px 0 #5b2b1d33; transform: translateY(3px); }
+/* Contact: the intro (heading with a brush underline, text, the public address, two clinking cans) beside one cream postcard that holds the form.
+   Sizes follow the section's own width (cqw); under 920px the postcard stacks below the intro and the cans shrink to a pair beside the title. */
+.contact-section { --postcard: #fff6e4; --line-warm: #b8a78d; --green-ink: #225240; --error: #982409; container-type: inline-size; background: var(--peach); color: var(--ink); }
+.contact-layout { width: min(85%, 1190px); margin-inline: auto; display: grid; grid-template-columns: 42% 51%; grid-template-rows: auto auto; justify-content: space-between; }
+.contact-intro { grid-area: 1 / 1; align-self: end; position: relative; z-index: 1; }
+.contact-intro h2 { margin: 0; font: 700 clamp(3.6rem, 6.8cqw, 6.4rem)/1.08 Lora, Georgia, serif; letter-spacing: -.043em; text-transform: none; font-synthesis: none; }
+.contact-intro:lang(en) h2 { font-size: clamp(3.2rem, 5.4cqw, 5.2rem); }
+.contact-intro h2 span, .contact-intro h2 em { display: inline; }
+.contact-intro h2 em { position: relative; color: inherit; font-style: italic; }
+.contact-brush { position: absolute; left: -4%; bottom: -.022em; width: 111%; height: .16em; color: var(--orange-deep); }
+.contact-intro p { max-width: 24em; margin: 1.6em 0 1.15em; font: 400 clamp(1rem, 1.39vw, 1.25rem)/1.58 var(--body); text-wrap: pretty; }
+.contact-mail { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: clamp(1.05rem, 1.39vw, 1.25rem); font-weight: 700; overflow-wrap: anywhere; transition: color .2s ease; }
+.contact-mail span { border-bottom: 1.4px solid currentColor; line-height: 1.45; }
+.contact-mail:hover { color: var(--green-ink); }
+.contact-envelope { flex: none; width: 1.32em; height: 1.32em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The cans touch rims at their tilted tops; decorative, so they never take pointer events or space for text. */
+.contact-toast { grid-area: 2 / 1; display: grid; align-items: start; justify-items: center; pointer-events: none; }
+.contact-pair { position: relative; width: min(84%, 396px); aspect-ratio: 1.16; margin: clamp(16px, 2.4vw, 30px) 0 16px -6%; }
+.contact-pair img { position: absolute; display: block; height: auto; max-width: none; transform-origin: 50% 10%; filter: drop-shadow(3px 12px 10px #48260729); }
+.contact-can-green { top: 22%; left: 12.45%; width: 39.6%; transform: rotate(16deg); }
+.contact-can-gold { top: 25%; right: 11.35%; width: 40.7%; transform: rotate(-16deg); }
+.contact-clink { position: absolute; top: 1.2%; left: 40.5%; width: 19%; height: auto; transform: rotate(6deg); }
+
+/* The postcard: an airmail stripe along the top, a perforated lime stamp with the logo opposite the addressee, then the form. */
+.contact-letter { grid-area: 1 / 2 / 3 / 3; align-self: center; position: relative; min-width: 0; padding: clamp(33px, 3.55cqw, 56px); overflow: clip; border-radius: 15px; background: var(--postcard); box-shadow: 0 18px 34px -15px #70411f38, 0 2px 6px #70411f13; }
+.contact-letter::before { position: absolute; top: 0; left: 0; right: 0; height: 9px; background: repeating-linear-gradient(-55deg, #d86535 0 13px, transparent 13px 22px, #739448 22px 35px, transparent 35px 44px); content: ''; }
+.letter-address { position: relative; display: flex; align-items: center; height: clamp(62px, 5.2cqw, 80px); margin-bottom: clamp(30px, 3.2cqw, 48px); }
+.letter-address h3 { margin: 0; font: 700 clamp(1.8rem, 2.52cqw, 2.45rem)/1.08 Lora, Georgia, serif; letter-spacing: -.035em; font-synthesis: none; }
+.letter-post { position: absolute; inset: 0 -1% 0 auto; width: 30%; display: flex; align-items: center; justify-content: end; pointer-events: none; }
+.letter-stamp { width: 52%; aspect-ratio: .816; display: flex; padding: 7%; background: #d3df82; transform: rotate(9deg); -webkit-mask: radial-gradient(circle at 50% 0, transparent 2.2px, #000 2.6px) center top / 12.5% 52% repeat-x, radial-gradient(circle at 50% 100%, transparent 2.2px, #000 2.6px) center bottom / 12.5% 52% repeat-x; mask: radial-gradient(circle at 50% 0, transparent 2.2px, #000 2.6px) center top / 12.5% 52% repeat-x, radial-gradient(circle at 50% 100%, transparent 2.2px, #000 2.6px) center bottom / 12.5% 52% repeat-x; }
+.letter-stamp div { position: relative; flex: 1; display: grid; place-items: center; box-shadow: 0 0 0 1.4px var(--green-ink); }
+.letter-stamp img { position: absolute; width: auto; height: 83%; mix-blend-mode: multiply; }
+.contact-cancel { position: absolute; top: 34%; left: 0; width: 67%; height: auto; transform: rotate(-8deg); opacity: .72; }
+
+.letter-form { display: flex; flex-direction: column; gap: clamp(23px, 2.05cqw, 32px); }
+.contact-field { --space: 40px; position: relative; display: flex; flex-direction: column; min-width: 0; }
+.contact-field label { font-weight: 700; font-size: 1rem; line-height: 1.5; }
+.contact-field:focus-within label { color: var(--green-ink); }
+.contact-field input, .contact-field textarea { display: block; width: 100%; min-width: 0; padding: 0; border: 0; border-radius: 0; outline: 2px solid transparent; outline-offset: 2px; background: transparent; color: var(--ink); font-size: 1.0625rem; font-weight: 500; line-height: var(--space); caret-color: var(--green-ink); }
+.contact-field input { min-height: 44px; border-bottom: 1px solid var(--line-warm); }
+.contact-field textarea { height: calc(3 * var(--space)); min-height: calc(3 * var(--space)); max-height: 400px; resize: vertical; background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--space) - 1px), var(--line-warm) calc(var(--space) - 1px) var(--space)); background-attachment: local; }
+.contact-field input::placeholder, .contact-field textarea::placeholder { color: #796c5b; opacity: 1; }
+.contact-field input:focus, .contact-field textarea:focus { box-shadow: inset 0 -2px var(--green-ink); }
+.contact-field [aria-invalid="true"], .contact-field [aria-invalid="true"]:focus { box-shadow: inset 0 -2px var(--error); }
+.contact-error, .letter-failed { margin-top: 6px; color: var(--error); font-size: .875rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.letter-failed { margin: 0; }
+.letter-failed a { text-decoration: underline; text-underline-offset: 2px; }
+.contact-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.letter-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 5px; }
+.letter-send { display: inline-flex; align-items: center; justify-content: center; gap: 15px; min-height: 56px; padding: 12px 32px; border: 0; border-radius: 100px; background: var(--ink); color: var(--cream); font-size: 1.0625rem; font-weight: 700; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
+.letter-send:hover { background: var(--green-ink); transform: translateY(-2px); }
+.letter-send:active { transform: translateY(1px); }
+.letter-send:disabled { opacity: .8; cursor: progress; transform: none; }
+.contact-plane { flex: none; width: 21px; height: 21px; fill: none; stroke: #d4e184; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.letter-done { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 399px; outline: 0; }
+.letter-check { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 20px; border-radius: 100%; background: #d3df82; }
+.contact-check { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.letter-done h3 { margin: 0; font: 700 clamp(2rem, 3cqw, 3rem)/1.08 Lora, Georgia, serif; letter-spacing: -.043em; font-synthesis: none; }
+.letter-done p { margin: 18px 0 27px; font-size: 1.1rem; overflow-wrap: anywhere; }
+html:not(.js) .contact-letter { display: none; }
+html:not(.js) .contact-layout { grid-template-columns: minmax(0, 1fr); }
+
+@container (max-width: 1150px) {
+  .contact-layout { width: 89%; grid-template-columns: 43% 52%; }
+  .contact-letter { padding: 34px; }
+  .contact-intro p { max-width: 21em; }
+  .letter-address { margin-bottom: 26px; }
+  .letter-address h3 { font-size: clamp(1.4rem, 2.6cqw, 1.9rem); }
+  .letter-actions { gap: 12px; }
+  .letter-send { padding-inline: 26px; }
+}
+@container (min-width: 921px) and (max-width: 1070px) {
+  .contact-intro h2 { font-size: 7.25cqw; }
+  .contact-intro:lang(en) h2 { font-size: 5.7cqw; }
+}
+@container (max-width: 920px) {
+  .contact-layout { width: min(86%, 590px); grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .contact-intro p { max-width: 25em; margin: 1.45em 0 .65em; font-size: 1.08rem; line-height: 1.5; }
+  .contact-intro h2 { width: 74%; font-size: clamp(2.6rem, 12.4cqw, 4rem); }
+  .contact-intro:lang(en) h2 { font-size: clamp(2rem, 9.1cqw, 3.8rem); }
+  .contact-toast { grid-area: 1 / 1; position: relative; display: block; justify-self: end; align-self: start; width: min(21%, 83px); margin-right: 2%; }
+  .contact-pair { width: 100%; margin: 0; top: -.68rem; }
+  .contact-pair img { filter: drop-shadow(0 2px 2px #48260729); }
+  .contact-letter { grid-area: 2 / 1; padding: 40px; }
+  .letter-address { margin-bottom: 32px; }
+  .letter-address h3 { font-size: 2rem; }
+  .letter-actions { gap: 20px; }
+}
+@container (max-width: 620px) {
+  .contact-layout { width: calc(100% - 34px); gap: 19px; }
+  .contact-intro { padding-inline: 2px; }
+  .contact-intro p { margin: 1.25em 0 .42em; font-size: 1rem; }
+  .contact-mail { gap: 10px; font-size: 1rem; }
+  .contact-letter { padding: 26px clamp(19px, 5.4cqw, 32px) 20px; border-radius: 12px; }
+  .contact-letter::before { height: 7px; }
+  .letter-address { height: 50px; margin-bottom: 23px; }
+  .letter-address h3 { font-size: clamp(1.3rem, 5.95cqw, 1.85rem); }
+  .letter-post { width: 30%; }
+  .letter-stamp { width: 57%; padding: 8%; }
+  .contact-cancel { width: 63%; }
+  .letter-form { gap: 19px; }
+  .contact-field { --space: 34px; }
+  .contact-field label { font-size: .9375rem; }
+  .contact-field input, .contact-field textarea { font-size: 1rem; }
+  .contact-field input { height: 42px; min-height: 44px; }
+  .letter-actions { margin-top: 3px; gap: 10px; justify-content: center; }
+  .letter-actions .letter-send { width: 100%; min-height: 52px; font-size: 1rem; }
+  .letter-done { min-height: 363px; align-items: center; text-align: center; }
+  .letter-done h3 { font-size: 1.75rem; }
+}
+@container (max-width: 310px) {
+  .contact-layout { width: calc(100% - 26px); }
+  .contact-toast { display: none; }
+  .contact-intro h2 { width: auto; }
+  .contact-mail { gap: 6px; font-size: .94rem; }
+  .contact-letter { padding: 23px 16px 18px; }
+  .letter-post { width: 27%; }
+  .contact-cancel { display: none; }
+  .letter-stamp { width: 74%; }
+  .letter-address h3 { font-size: 1.2rem; }
+  .letter-address { margin-bottom: 16px; }
+}
 .site-footer { position: relative; padding-block: calc(clamp(20px, 2.6vw, 34px) + 14px) 18px; background: var(--ink); color: var(--cream); }
 .footer-inner, .footer-links { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .footer-brand { display: flex; align-items: center; gap: 14px; }
@@ -539,11 +644,9 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   .find-mark, .contact-mark { top: 82px; }
   .gift-mark .mark-logo, .find-mark .mark-logo { width: 32px; }
   .contact-mark .mark-logo { width: 36px; }
-  .contact-head h2 { font-size: clamp(1.7rem, 8.4vw, 2.4rem); white-space: normal; text-align: center; }
 }
 
 @media (max-width: 700px) {
-  .button { min-height: 47px; padding: 9px 13px; gap: 10px; font-size: .79rem; }
   .text-link { font-size: .79rem; }
   .section { padding-block: 58px; }
   .gift-mark { top: 58px; }
@@ -557,7 +660,6 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .button[aria-busy="true"]::after { animation: button-spin .8s linear infinite; }
   .bubble { will-change: transform; animation: bubble-float 11s ease-in-out infinite both; animation-delay: -4s; --rise: 90px; --sway: 8px; }
   .hero-bubbles > .bubble:nth-child(6n+1) { animation-duration: 9s; animation-delay: -1s; --rise: 70px; --sway: 6px; }
   .hero-bubbles > .bubble:nth-child(6n+2) { animation-duration: 13s; animation-delay: -8s; --rise: 120px; --sway: -9px; }
@@ -572,7 +674,6 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   85% { opacity: var(--o); }
   100% { transform: translate(calc(var(--sway) * -.6), calc(var(--rise) * -1)); opacity: 0; }
 }
-@keyframes button-spin { to { transform: rotate(360deg); } }
 
 .no-motion, .no-motion *, .no-motion *::before, .no-motion *::after { transition: none !important; }
 

@@ -4,7 +4,7 @@ import { extname, resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { bubbleStyles, escapeHtml, renderPage } from './page.mjs';
-import { formToken, receiveContact } from './contact.mjs';
+import { createContact } from './contact.mjs';
 
 const port = Number(process.env.PORT || 3000);
 const host = process.env.HOST || '0.0.0.0';
@@ -45,30 +45,22 @@ function reply(res, status, type, content, extra = {}) {
   res.end(content);
 }
 
-function siteOrigin(req) {
-  if (configuredOrigin) return configuredOrigin;
+function requestOrigin(req) {
   const proto = req.headers['x-forwarded-proto'] === 'https' || req.socket.encrypted ? 'https' : 'http';
   const authority = req.headers['x-forwarded-host'] || req.headers.host;
   if (!authority || !/^[A-Za-z0-9.:[\]-]+$/.test(authority)) return `http://localhost:${port}`;
   return `${proto}://${authority}`;
 }
 
-function html(res, req, lang, status = 200, feedback) {
-  reply(res, status, 'text/html; charset=utf-8', renderPage({
+const siteOrigin = (req) => configuredOrigin || requestOrigin(req);
+
+// The enquiry form may be submitted from the canonical origin and from whichever host served the page (previews, the platform domain).
+const receiveContact = createContact({ origins: (req) => [configuredOrigin, requestOrigin(req)].filter(Boolean) });
+
+function html(res, req, lang) {
+  reply(res, 200, 'text/html; charset=utf-8', renderPage({
     lang, origin: siteOrigin(req),
   }), { 'Cache-Control': 'no-store', 'Content-Language': lang });
-}
-
-async function parseBody(req) {
-  if (!req.headers['content-type']?.startsWith('application/x-www-form-urlencoded')) return null;
-  let length = 0;
-  const chunks = [];
-  for await (const chunk of req) {
-    length += chunk.length;
-    if (length > 42000) return null;
-    chunks.push(chunk);
-  }
-  return new URLSearchParams(Buffer.concat(chunks).toString('utf8'));
 }
 
 const server = createServer(async (req, res) => {
@@ -79,16 +71,8 @@ const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname;
     if (path === '/api/contact' && req.method === 'POST') {
-      const params = await parseBody(req);
-      const result = params ? await receiveContact(req, params) : { status: 400, code: 'invalid', lang: 'bg' };
-      if (req.headers.accept?.includes('application/json')) {
-        const refresh = result.code === 'sent' || result.code === 'expired';
-        return reply(res, result.status, 'application/json; charset=utf-8', JSON.stringify({
-          code: result.code,
-          ...(refresh && { token: formToken() }),
-        }), { 'Cache-Control': 'no-store' });
-      }
-      return html(res, req, result.lang, result.status, result);
+      const { status, body, headers } = await receiveContact(req);
+      return reply(res, status, 'application/json; charset=utf-8', JSON.stringify(body), { 'Cache-Control': 'no-store', ...headers });
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return reply(res, 405, 'text/plain', 'Method not allowed');
     if (path === '/' || path === '/en/') return html(res, req, path === '/' ? 'bg' : 'en');
