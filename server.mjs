@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { escapeHtml, renderPage } from './page.mjs';
+import { bubbleStyles, escapeHtml, renderPage } from './page.mjs';
 import { formToken, receiveContact } from './contact.mjs';
 
 const port = Number(process.env.PORT || 3000);
@@ -93,6 +93,7 @@ const server = createServer(async (req, res) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return reply(res, 405, 'text/plain', 'Method not allowed');
     if (path === '/' || path === '/en/') return html(res, req, path === '/' ? 'bg' : 'en');
     if (path === '/en') return reply(res, 308, 'text/plain', '', { Location: '/en/' });
+    if (path === '/bubbles.css') return reply(res, 200, mime['.css'], bubbleStyles, { 'Cache-Control': 'public, max-age=3600' });
     if (path === '/robots.txt') return reply(res, 200, mime['.txt'], `User-agent: *\nAllow: /\nSitemap: ${siteOrigin(req)}/sitemap.xml\n`);
     if (path === '/sitemap.xml') {
       const root = escapeHtml(siteOrigin(req));

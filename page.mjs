@@ -23,10 +23,13 @@ const localize = (value, lang) => (typeof value === 'object' && value !== null ?
 
 const heroBeers = beers.slice(0, 2);
 
-// Hero bubbles: translucent rings scattered over the peach area, drawn in an SVG whose sizes are fixed px and positions are percentages,
-// so the sizes stay the same on every screen. The generator is seeded (same page every time) and keeps clear of the `quiet` boxes
-// ([x1, y1, x2, y2] in %) where the headline, sub-headline and button sit. Wide screens and phones get their own set. Each bubble sits in a
-// `.bubble` group that site.css floats upward (six speed/sway variants chosen by position in the set).
+// Hero bubbles: translucent rings scattered over the peach area, plain absolutely positioned elements whose sizes are fixed px and
+// positions are percentages, so the sizes stay the same on every screen. (Not SVG: WebKit animates transforms inside SVG on the main
+// thread, which made the page scroll drift by itself on iPhones.) The generator is seeded (same page every time) and keeps clear of the
+// `quiet` boxes ([x1, y1, x2, y2] in %) where the headline, sub-headline and button sit. Wide screens and phones get their own set. Each
+// `.bubble` is floated upward by site.css (six speed/sway variants chosen by position in the set). The CSP forbids style attributes, so
+// each bubble's size, opacity and position is a generated rule in `bubbleStyles`, which server.mjs serves as /bubbles.css.
+const bubbleRules = [];
 function bubbles(id, count, quiet, seed) {
   let state = seed;
   const random = () => {
@@ -44,9 +47,13 @@ function bubbles(id, count, quiet, seed) {
     if (circles.some((c) => Math.hypot((c.x - x) * 14, (c.y - y) * 9) < 46)) continue;
     circles.push({ x, y, r, opacity });
   }
-  return `<svg class="hero-bubbles hero-bubbles-${id}" aria-hidden="true" focusable="false"><defs><radialGradient id="bubble-${id}" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></radialGradient></defs>${circles.map(({ x, y, r, opacity }) => `<svg x="${x.toFixed(1)}%" y="${y.toFixed(1)}%" width="1" height="1" overflow="visible" opacity="${opacity}"><g class="bubble"><circle r="${r}" fill="url(#bubble-${id})" stroke="#fff" stroke-opacity=".85"/>${r >= 8 ? `<circle cx="${(-r * 0.38).toFixed(1)}" cy="${(-r * 0.4).toFixed(1)}" r="${(r * 0.14).toFixed(1)}" fill="#fff" fill-opacity=".8"/>` : ''}</g></svg>`).join('')}</svg>`;
+  circles.forEach(({ x, y, r, opacity }, index) => {
+    bubbleRules.push(`.hero-bubbles-${id} > .bubble:nth-child(${index + 1}){--r:${r}px;--o:${opacity};left:${x.toFixed(1)}%;top:${y.toFixed(1)}%}`);
+  });
+  return `<div class="hero-bubbles hero-bubbles-${id}" aria-hidden="true">${circles.map(({ r }) => `<span class="bubble${r >= 8 ? ' bubble-shine' : ''}"></span>`).join('')}</div>`;
 }
 const heroBubbles = bubbles('wide', 80, [[3, 26, 58, 80]], 7) + bubbles('tall', 60, [[0, 12, 100, 36], [10, 80, 90, 94]], 11);
+export const bubbleStyles = bubbleRules.join('\n');
 
 const heroCans = (lang) => heroBeers.map((beer, index) => `
           <span class="hero-can hero-can-${index ? 'right' : 'left'}">
@@ -299,7 +306,8 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=162">
+  <link rel="stylesheet" href="/site.css?v=163">
+  <link rel="stylesheet" href="/bubbles.css?v=1">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=36" defer></script>
 </head>
