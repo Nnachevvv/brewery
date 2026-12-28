@@ -371,12 +371,35 @@ export function renderPage({ lang, origin }) {
   const links = `<a class="nav-home" href="#top">${homeIcon}<span>${t.home}</span></a>` + sectionIds.map((id, index) => `<a href="#${id}">${t.nav[index]}</a>`).join('');
   const schema = JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: identity.name,
-    url: origin,
-    email: identity.email,
-    sameAs: [identity.instagram],
-    logo: origin + identity.logo,
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${origin}/#organization`,
+        name: identity.name,
+        url: `${origin}/`,
+        email: identity.email,
+        sameAs: [identity.instagram, identity.facebook, identity.untappd],
+        logo: origin + identity.logo,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${origin}/#website`,
+        name: identity.name,
+        url: `${origin}/`,
+        inLanguage: ['bg', 'en'],
+        publisher: { '@id': `${origin}/#organization` },
+      },
+      {
+        '@type': 'WebPage',
+        url: origin + home,
+        name: t.title,
+        description: t.description,
+        inLanguage: lang,
+        isPartOf: { '@id': `${origin}/#website` },
+        about: { '@id': `${origin}/#organization` },
+        primaryImageOfPage: { '@type': 'ImageObject', url: `${origin}/images/og-logo-1200.png`, width: 1200, height: 630 },
+      },
+    ],
   }).replace(/</g, '\\u003c');
 
   return `<!doctype html>
@@ -387,18 +410,22 @@ export function renderPage({ lang, origin }) {
   <meta name="theme-color" content="#fff6e2">
   <title>${title}</title>
   <meta name="description" content="${description}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="${base}${home}">
   <link rel="alternate" hreflang="bg" href="${base}/">
   <link rel="alternate" hreflang="en" href="${base}/en/">
   <link rel="alternate" hreflang="x-default" href="${base}/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${escapeHtml(identity.name)}">
   <meta property="og:locale" content="${lang === 'bg' ? 'bg_BG' : 'en_GB'}">
+  <meta property="og:locale:alternate" content="${lang === 'bg' ? 'en_GB' : 'bg_BG'}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${base}${home}">
   <meta property="og:image" content="${base}/images/og-logo-1200.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeHtml(identity.name)}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">

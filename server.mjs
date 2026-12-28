@@ -81,8 +81,9 @@ const server = createServer(async (req, res) => {
     if (path === '/robots.txt') return reply(res, 200, mime['.txt'], `User-agent: *\nAllow: /\nSitemap: ${siteOrigin(req)}/sitemap.xml\n`);
     if (path === '/sitemap.xml') {
       const root = escapeHtml(siteOrigin(req));
-      const urls = ['/', '/en/'].map((route) => `<url><loc>${root}${route}</loc></url>`).join('');
-      return reply(res, 200, 'application/xml; charset=utf-8', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
+      const alternates = [['bg', '/'], ['en', '/en/'], ['x-default', '/']].map(([lang, route]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${root}${route}"/>`).join('');
+      const urls = ['/', '/en/'].map((route) => `<url><loc>${root}${route}</loc>${alternates}</url>`).join('');
+      return reply(res, 200, 'application/xml; charset=utf-8', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`);
     }
     const asset = resolve(publicDir, `.${path}`);
     const type = mime[extname(asset)];
