@@ -389,13 +389,8 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .loc-distance { display: block; margin-top: 4px; color: var(--orange-deep); font-size: .85rem; font-weight: 800; }
 .loc-distance:empty { display: none; }
 .loc-go { position: relative; display: grid; place-items: center; width: 58px; height: 58px; color: var(--ink); }
-.loc-badge { display: block; width: 100%; height: 100%; overflow: visible; }
-.loc-wave { fill: transparent; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; transition: fill .2s ease; }
-.loc-disc { fill: transparent; stroke: var(--ink); stroke-width: 1.3; transition: fill .2s ease, stroke .2s ease; }
-.loc-arrow { fill: var(--ink); transition: fill .2s ease; }
-.loc-card:hover .loc-wave, .loc-go:focus-visible .loc-wave { fill: var(--orange-deep); }
-.loc-card:hover .loc-disc, .loc-go:focus-visible .loc-disc { stroke: #fff; stroke-width: 1.6; }
-.loc-card:hover .loc-arrow, .loc-go:focus-visible .loc-arrow { fill: #fff; }
+.loc-badge { display: block; width: 100%; height: 100%; transition: transform .22s var(--glide); }
+.loc-card:hover .loc-badge, .loc-go:focus-visible .loc-badge { transform: translateY(-4px); }
 .loc-tip { position: absolute; right: -6px; bottom: calc(100% + 6px); z-index: 2; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-size: .82rem; font-weight: 800; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .18s ease, transform .18s ease; }
 .loc-tip::after { content: ""; position: absolute; top: 100%; right: 26px; border: 6px solid transparent; border-top-color: var(--ink); border-bottom-width: 0; }
 .loc-tip svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

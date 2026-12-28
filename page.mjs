@@ -204,20 +204,12 @@ const locations = JSON.parse(readFileSync(new URL('./public/locations.json', imp
 const locationsUrl = '/locations.json?v=3';
 const firstPage = 6;
 
-// The scalloped edge of the open-in-maps badge on every card: a circle whose radius ripples 14 times, drawn once in the sprite and reused with <use>.
-const badgeWave = `M${Array.from({ length: 168 }, (_, i) => {
-  const angle = (i / 168) * 2 * Math.PI;
-  const radius = 27 + 1.8 * Math.cos(14 * angle);
-  return `${(32 + radius * Math.cos(angle)).toFixed(1)} ${(32 + radius * Math.sin(angle)).toFixed(1)}`;
-}).join('L')}Z`;
-
 // Line icons for the four kinds of place, referenced from the cards with <use>. Bars, restaurants and cafés are orange, shops olive (site.css).
 const locationSprite = `<svg class="loc-sprite" aria-hidden="true" focusable="false">
         <symbol id="loc-bar" viewBox="0 0 24 24"><path d="M6 9.5h9V19a1.2 1.2 0 0 1-1.2 1.2H7.2A1.2 1.2 0 0 1 6 19zM15 11h2.2a1.8 1.8 0 0 1 1.8 1.8v2.4a1.8 1.8 0 0 1-1.8 1.8H15M9.2 12.5v4.5M11.8 12.5v4.5M6 9.5a2.3 2.3 0 0 1 .6-4.4 2.9 2.9 0 0 1 5-.9 2.5 2.5 0 0 1 3.4 2.4v2.9"/></symbol>
         <symbol id="loc-restaurant" viewBox="0 0 24 24"><path d="M6 3.5v5.2a2.6 2.6 0 0 0 5.2 0V3.5M8.6 3.5v17M17.5 20.5v-17c-2.4 1.5-3.4 4.1-3.4 7.3 0 1.9 1 3.2 3.4 3.2"/></symbol>
         <symbol id="loc-cafe" viewBox="0 0 24 24"><path d="M4.5 9.5h11.2v4.8a5.4 5.4 0 0 1-5.4 5.4h-.4a5.4 5.4 0 0 1-5.4-5.4zM15.7 11h1.6a2.5 2.5 0 0 1 0 5h-2M8 3.6c-.9 1 .9 1.7 0 3M11.6 3.6c-.9 1 .9 1.7 0 3M3.5 21.2h13.2"/></symbol>
         <symbol id="loc-shop" viewBox="0 0 24 24"><path d="M5.2 8.2h13.6l-1 12H6.2zM8.8 8.2V7a3.2 3.2 0 0 1 6.4 0v1.2"/></symbol>
-        <path id="loc-wave" d="${badgeWave}"/>
         <symbol id="loc-pin" viewBox="0 0 24 24"><path d="M12 21.2c-3.7-3.9-6.2-7-6.2-10.3a6.2 6.2 0 0 1 12.4 0c0 3.3-2.5 6.4-6.2 10.3z"/><circle cx="12" cy="10.8" r="2.3"/></symbol>
       </svg>`;
 const searchIcon = '<svg class="find-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
@@ -246,7 +238,7 @@ const locationCard = (place, t, line) => `
               <span class="loc-distance"></span>
             </span>
             <a class="loc-go" href="${escapeHtml(place.googleMapsUrl)}" target="_blank" rel="noopener noreferrer">
-              <svg class="loc-badge" viewBox="0 0 64 64" focusable="false"><use class="loc-wave" href="#loc-wave"/><circle class="loc-disc" cx="32" cy="32" r="20.5"/><path class="loc-arrow" d="M18.4 31 44.3 20 31.7 46.1 29.6 33.6z"/></svg>
+              <img class="loc-badge" src="/images/open-in-maps.svg" alt="" width="48" height="48">
               <span class="loc-tip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#loc-pin"/></svg>${t.findOpenMaps}</span>
               <span class="sr-only"> — <span class="loc-sr-name">${escapeHtml(place.shortName || place.name)}</span> (${t.findOpens})</span>
             </a>
@@ -342,7 +334,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=169">
+  <link rel="stylesheet" href="/site.css?v=170">
   <link rel="stylesheet" href="/bubbles.css?v=1">
   <script type="application/ld+json">${schema}</script>
   <script src="/age-gate.js?v=3"></script>

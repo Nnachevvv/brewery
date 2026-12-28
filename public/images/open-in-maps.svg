@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="bravehops-maps-title">
+  <title id="bravehops-maps-title">Отвори в Google Maps</title>
+  <ellipse cx="24" cy="45.9" rx="5.25" ry="1.02" fill="#33190F"/>
+  <g stroke="#33190F" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#D44C20" d="M11.5 15.1C10.3 17.2 9.7 19.4 9.7 21.8c0 7.3 5.2 12.7 13.15 20.86a1.61 1.61 0 0 0 2.3 0C33.1 34.5 38.3 29.1 38.3 21.8c0-2.6-.7-5-2-7.15L24 9.3Z"/>
+    <g fill="#FFF8E9">
+      <path d="M11.15 15.35C10.68 15.19 10.46 14.56 10.46 13.82c0-3.77 4.42-6.64 8.92-4.91 2.32-3.9 8.04-3.57 10.37.39 3.34-1.42 7.83.57 7.83 3.51 0 1.92-1.56 2.77-4.28 2.77-1.87 0-3.36-.61-4.42-1.8-2.35 2.47-6.15 2.67-8.62.16-1.33 1.54-3.14 2.24-5.22 2.24l.34 1.53c.36 1.47-.43 2.36-1.61 2.36-1.24 0-1.99-1.07-1.66-2.51l.42-1.78Z"/>
+      <g stroke-width="1.05">
+        <circle cx="13.8" cy="3.1" r="1.46"/>
+        <circle cx="17.75" cy="5.2" r="1.19"/>
+      </g>
+    </g>
+    <path fill="none" stroke="#FFFCF5" stroke-width="3" transform="translate(24.75 25.75) scale(.75) translate(-24.75 -25.75)" d="M18.8 31.7 30.7 19.8m-7.2 0h7.2V27"/>
+  </g>
+</svg>
