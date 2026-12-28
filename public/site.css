@@ -1,5 +1,6 @@
 :root {
   color-scheme: light;
+  --sh: 1vh;
   --ink: #21130f;
   --menu: #211713;
   --ink-deep: #160c09;
@@ -26,6 +27,7 @@
   /* Width of the white strip on the left of the hero and of every section below it. */
   --strip: clamp(68px, 5.6vw, 92px);
 }
+@supports (height: 1svh) { :root { --sh: 1svh; } }
 /* site.js sets data-theme on <html> (lime or gold) from the selected beer. --theme is the soft accent (selection, hovers on black),
    --theme-deep the darker accent; the section backgrounds do not follow it. */
 :root { --theme: var(--mint); --theme-deep: var(--green-deep); }
@@ -103,7 +105,7 @@ html:not(.js) .site-header { position: absolute; }
 /* Hero: one composition on warm peach - headline and button on the left, the two tilted cans on the right, translucent bubbles
    scattered over the peach (page.mjs) that slowly float upward (animation in the no-preference motion block at the end). The section
    only grows when the screen is too short for the content. */
-.hero { --title: clamp(2.2rem, min(6.53vw, 10.4svh), 7rem); --can: clamp(220px, min(35vw, 56svh), 640px); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 100vh; min-height: max(100svh, 540px); padding: var(--header-h) calc(var(--edge) * 1.1) 36px calc(var(--strip) + var(--edge)); overflow: hidden; background: var(--peach); color: var(--ink); }
+.hero { --title: clamp(2.2rem, min(6.53vw, calc(var(--sh) * 10.4)), 7rem); --can: clamp(220px, min(35vw, calc(var(--sh) * 56)), 640px); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 100vh; min-height: max(calc(var(--sh) * 100), 540px); padding: var(--header-h) calc(var(--edge) * 1.1) 36px calc(var(--strip) + var(--edge)); overflow: hidden; background: var(--peach); color: var(--ink); }
 .hero-bubbles { position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--strip); width: calc(100% - var(--strip)); height: 100%; pointer-events: none; }
 .hero-bubbles-tall { display: none; }
 .hero-strip { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: var(--strip); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-block: clamp(20px, 2.6vw, 34px) clamp(14px, 2vw, 24px); background: #fff; color: var(--ink); }
@@ -491,8 +493,8 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
    sit in the usual header across the top of the peach. */
 @media (max-width: 760px) {
   .gift-layout { width: calc(100% - 16px); }
-  :root { --strip: 48px; --bar: 56px; --m-top: clamp(14px, 2.5svh, 22px); --m-logo: clamp(60px, 8.4svh, 71px); }
-  .hero { --title: clamp(1.9rem, 11.5vw, 3.4rem); --can: clamp(150px, min(64vw, 30svh), 340px); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; min-height: max(100svh, 640px); padding: 84px 20px 72px calc(var(--strip) + 20px); text-align: center; }
+  :root { --strip: 48px; --bar: 56px; --m-top: clamp(14px, calc(var(--sh) * 2.5), 22px); --m-logo: clamp(60px, calc(var(--sh) * 8.4), 71px); }
+  .hero { --title: clamp(1.9rem, 11.5vw, 3.4rem); --can: clamp(150px, min(64vw, calc(var(--sh) * 30)), 340px); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; min-height: max(calc(var(--sh) * 100), 640px); padding: 84px 20px 72px calc(var(--strip) + 20px); text-align: center; }
   .hero-bubbles-wide { display: none; }
   .hero-bubbles-tall { display: block; }
   .hero-strip { padding-block: var(--m-top) calc(env(safe-area-inset-bottom, 0px) + 16px); }
@@ -501,8 +503,8 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   .hero-copy { display: contents; }
   .hero-title { order: 1; }
   .hero-sub { order: 2; margin-top: 18px; font-size: clamp(.68rem, 3.1vw, .9rem); letter-spacing: .15em; }
-  .hero-cans { order: 3; margin-top: clamp(40px, 11svh, 96px); padding-top: 0; }
-  .hero-link { order: 4; margin-top: clamp(40px, 9svh, 76px); min-height: 49px; }
+  .hero-cans { order: 3; margin-top: clamp(40px, calc(var(--sh) * 11), 96px); padding-top: 0; }
+  .hero-link { order: 4; margin-top: clamp(40px, calc(var(--sh) * 9), 76px); min-height: 49px; }
   .site-header:not(.is-solid) { position: absolute; left: var(--strip); }
   .site-header:not(.is-solid) .header-inner { min-height: 68px; gap: 10px; padding-inline: 14px; padding-top: env(safe-area-inset-top, 0px); }
   .site-header.is-solid .header-inner { min-height: 56px; padding-top: env(safe-area-inset-top, 0px); }

@@ -1,5 +1,18 @@
 document.documentElement.classList.add('js');
 
+// Touch browsers resize the viewport as their toolbars slide in and out, and in-app browsers apply that to svh too, so the hero
+// would rescale while scrolling. Fix the height unit (--sh) at load and re-measure only when the width changes (rotation).
+if (matchMedia('(pointer: coarse)').matches) {
+  let sizedWidth = 0;
+  const fixHeight = () => {
+    if (innerWidth === sizedWidth) return;
+    sizedWidth = innerWidth;
+    document.documentElement.style.setProperty('--sh', `${innerHeight / 100}px`);
+  };
+  fixHeight();
+  addEventListener('resize', fixHeight);
+}
+
 const header = document.querySelector('.site-header');
 const navMenu = header.querySelector('.nav-menu');
 const menu = navMenu.querySelector('.menu-toggle');
