@@ -180,22 +180,6 @@ const locationSprite = `<svg class="loc-sprite" aria-hidden="true" focusable="fa
         <symbol id="loc-cafe" viewBox="0 0 24 24"><path d="M4.5 9.5h11.2v4.8a5.4 5.4 0 0 1-5.4 5.4h-.4a5.4 5.4 0 0 1-5.4-5.4zM15.7 11h1.6a2.5 2.5 0 0 1 0 5h-2M8 3.6c-.9 1 .9 1.7 0 3M11.6 3.6c-.9 1 .9 1.7 0 3M3.5 21.2h13.2"/></symbol>
         <symbol id="loc-shop" viewBox="0 0 24 24"><path d="M5.2 8.2h13.6l-1 12H6.2zM8.8 8.2V7a3.2 3.2 0 0 1 6.4 0v1.2"/></symbol>
       </svg>`;
-// A small vintage shopfront with a striped awning and a location pin, drawn beside the heading.
-const shopfront = `<svg class="find-art" viewBox="0 0 100 96" aria-hidden="true" focusable="false">
-            <g stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M8 90.5h84" fill="none"/>
-              <path d="M17 45h66v45.5H17z" fill="var(--paper)"/>
-              <path d="M25 62h15v28.5H25z" fill="var(--peach)"/>
-              <circle cx="36.5" cy="77" r="1.1" fill="currentColor"/>
-              <path d="M49 61h27v17H49zM62.5 61v17M49 69.5h27" fill="var(--paper)"/>
-              <path d="M20 30h15l-4 14a9.5 9.5 0 0 1-19 0z" fill="var(--orange-deep)"/>
-              <path d="M35 30h15v14a9.5 9.5 0 0 1-19 0z" fill="var(--paper)"/>
-              <path d="M50 30h15l4 14a9.5 9.5 0 0 1-19 0z" fill="var(--orange-deep)"/>
-              <path d="M65 30h15l8 14a9.5 9.5 0 0 1-19 0z" fill="var(--paper)"/>
-              <path d="M50 27.5C40.5 19 36.5 14 36.5 9.5a13.5 13.5 0 0 1 27 0c0 4.5-4 9.5-13.5 18z" fill="var(--orange-deep)"/>
-              <circle cx="50" cy="9.8" r="4.6" fill="var(--paper)"/>
-            </g>
-          </svg>`;
 const searchIcon = '<svg class="find-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
 const pinIcon = '<svg class="find-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.2c-3.7-3.9-6.2-7-6.2-10.3a6.2 6.2 0 0 1 12.4 0c0 3.3-2.5 6.4-6.2 10.3z"/><circle cx="12" cy="10.8" r="2.3"/></svg>';
 const locateIcon = '<svg class="find-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.5v3.3M12 18.2v3.3M2.5 12h3.3M18.2 12h3.3"/></svg>';
@@ -238,7 +222,7 @@ function locationsSection(t) {
       <div class="find-mark" aria-hidden="true">${locationPinLogo}</div>
       ${locationSprite}
       <div class="find-wrap">
-        <div class="find-head">${shopfront}
+        <div class="find-head">
           <h2 id="find-title"><span>${t.findTitle[0]}</span> <span class="find-accent">${t.findTitle[1]}</span></h2>
         </div>
         <div class="find-tools" data-find-tools hidden>
@@ -313,7 +297,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=159">
+  <link rel="stylesheet" href="/site.css?v=160">
   <script type="application/ld+json">${schema}</script>
   <script src="/site.js?v=32" defer></script>
 </head>

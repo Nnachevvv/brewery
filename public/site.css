@@ -323,7 +323,7 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   .gift-cta { width: min(100%, 284px); min-height: 54px; margin-top: 34px; padding: 0 26px; font-size: 16px; }
 }
 
-/* Locations: a centred heading with a small shopfront, then a toolbar (city, search, type tabs) over a grid of cards that site.js filters from
+/* Locations: a centred heading, then a toolbar (city, search, type tabs) over a grid of cards that site.js filters from
    /locations.json and reveals a page at a time. --pad is the side padding and --gap the card gap; both shrink with the screen. */
 .find-section { background: var(--sheet); color: var(--ink); }
 .find-mark, .contact-mark { color: #000; }
@@ -333,7 +333,6 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .find-head h2 { font-size: clamp(2.2rem, 3.9vw, 3.9rem); line-height: 1; letter-spacing: -.029em; }
 .find-head h2 span { display: inline; white-space: nowrap; }
 .find-accent { color: var(--orange-deep); }
-.find-art { flex: none; width: clamp(64px, 6.4vw, 92px); height: auto; color: var(--ink); }
 .loc-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 .find-tools { display: grid; grid-template-columns: minmax(190px, 220px) auto minmax(0, 1fr) auto; align-items: center; gap: 12px 20px; }
@@ -414,10 +413,9 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 }
 @media (max-width: 700px) {
   .find-wrap { --pad: 16px; --gap: 16px; }
-  .find-head { justify-content: flex-start; gap: 14px; margin-bottom: 24px; }
-  .find-head h2 { font-size: clamp(1.9rem, 8.6vw, 2.5rem); }
+  .find-head { margin-bottom: 24px; }
+  .find-head h2 { font-size: clamp(1.9rem, 8.6vw, 2.5rem); text-align: center; }
   .find-head h2 span { display: block; }
-  .find-art { width: 58px; }
   .find-tools { gap: 12px; }
   /* On phones the button is the locate icon alone (its label stays for screen readers), next to the city. */
   .find-near { width: 52px; padding: 0; }
