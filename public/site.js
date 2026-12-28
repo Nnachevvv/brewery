@@ -278,14 +278,15 @@ async function setupLocations(section) {
 
   function card(place) {
     const item = template.content.firstElementChild.cloneNode(true);
-    const link = item.querySelector('.loc-card');
+    const link = item.querySelector('.loc-go');
     const name = item.querySelector('.loc-name');
     const street = place.address || place.district;
     link.href = place.googleMapsUrl;
-    link.dataset.category = place.category;
-    link.querySelector('use').setAttribute('href', `#loc-${place.category}`);
+    item.querySelector('.loc-card').dataset.category = place.category;
+    item.querySelector('.loc-icon use').setAttribute('href', `#loc-${place.category}`);
     item.querySelector('.loc-type').textContent = text.types[place.category];
     name.textContent = place.shortName || place.name;
+    item.querySelector('.loc-sr-name').textContent = name.textContent;
     name.title = place.name;
     // The city is added when every city is listed, or when a venue has neither an address nor a district; with one city chosen the district leads the street.
     item.querySelector('.loc-address').textContent = citySelect.value && street

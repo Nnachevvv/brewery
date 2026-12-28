@@ -235,9 +235,9 @@ const placeLine = (place, t, showCity) => {
   return [place.address && place.district, street].filter(Boolean).join(' · ');
 };
 
-// One card, a single link to the venue in Google Maps. site.js clones the empty one in <template> for every card it adds.
+// One card; only its badge links to the venue in Google Maps. site.js clones the empty one in <template> for every card it adds.
 const locationCard = (place, t, line) => `
-          <li class="loc-item"><a class="loc-card" data-category="${place.category}" href="${escapeHtml(place.googleMapsUrl)}" target="_blank" rel="noopener noreferrer">
+          <li class="loc-item"><div class="loc-card" data-category="${place.category}">
             <span class="loc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#loc-${place.category}"/></svg></span>
             <span class="loc-text">
               <span class="loc-type">${t.findTypes[place.category]}</span>
@@ -245,12 +245,12 @@ const locationCard = (place, t, line) => `
               <span class="loc-address">${escapeHtml(line)}</span>
               <span class="loc-distance"></span>
             </span>
-            <span class="loc-go" aria-hidden="true">
+            <a class="loc-go" href="${escapeHtml(place.googleMapsUrl)}" target="_blank" rel="noopener noreferrer">
               <svg class="loc-badge" viewBox="0 0 64 64" focusable="false"><use class="loc-wave" href="#loc-wave"/><circle class="loc-disc" cx="32" cy="32" r="20.5"/><path class="loc-arrow" d="M18.4 31 44.3 20 31.7 46.1 29.6 33.6z"/></svg>
-              <span class="loc-tip"><svg viewBox="0 0 24 24" focusable="false"><use href="#loc-pin"/></svg>${t.findOpenMaps}</span>
-            </span>
-            <span class="sr-only"> (${t.findOpens})</span>
-          </a></li>`;
+              <span class="loc-tip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#loc-pin"/></svg>${t.findOpenMaps}</span>
+              <span class="sr-only"> — <span class="loc-sr-name">${escapeHtml(place.shortName || place.name)}</span> (${t.findOpens})</span>
+            </a>
+          </div></li>`;
 
 function locationsSection(t) {
   const cityList = [...new Set(locations.map((place) => place.city))];
@@ -342,11 +342,11 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=167">
+  <link rel="stylesheet" href="/site.css?v=168">
   <link rel="stylesheet" href="/bubbles.css?v=1">
   <script type="application/ld+json">${schema}</script>
   <script src="/age-gate.js?v=3"></script>
-  <script src="/site.js?v=36" defer></script>
+  <script src="/site.js?v=37" defer></script>
 </head>
 <body id="top">${ageGate(lang, t, alternate)}
   <a class="skip-link" href="#main">${t.skip}</a>

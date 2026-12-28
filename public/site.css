@@ -376,9 +376,8 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 
 .loc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
 .loc-item { display: flex; min-width: 0; }
-.loc-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; min-height: 126px; padding: 20px 20px 20px 22px; border: 1.5px solid var(--ink); border-radius: 16px; background: var(--paper); box-shadow: 5px 5px 0 var(--peach); transition: transform .22s var(--glide), box-shadow .22s var(--glide); }
-.loc-card:hover, .loc-card:focus-visible { transform: translateY(-3px); box-shadow: 7px 8px 0 var(--peach); }
-.loc-card:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 4px; }
+.loc-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; min-height: 126px; padding: 20px 20px 20px 22px; border: 1.5px solid var(--ink); border-radius: 16px; background: var(--paper); box-shadow: 5px 5px 0 var(--peach); }
+.loc-go:focus-visible { border-radius: 50%; outline: 3px solid var(--orange-deep); outline-offset: 3px; }
 .loc-icon { color: var(--orange-deep); }
 .loc-card[data-category="shop"] .loc-icon { color: var(--olive); }
 .loc-icon svg { display: block; width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -394,13 +393,13 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .loc-wave { fill: transparent; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; transition: fill .2s ease; }
 .loc-disc { fill: transparent; stroke: var(--ink); stroke-width: 1.3; transition: fill .2s ease, stroke .2s ease; }
 .loc-arrow { fill: var(--ink); transition: fill .2s ease; }
-.loc-card:hover .loc-wave, .loc-card:focus-visible .loc-wave { fill: var(--orange-deep); }
-.loc-card:hover .loc-disc, .loc-card:focus-visible .loc-disc { stroke: #fff; stroke-width: 1.6; }
-.loc-card:hover .loc-arrow, .loc-card:focus-visible .loc-arrow { fill: #fff; }
+.loc-go:hover .loc-wave, .loc-go:focus-visible .loc-wave { fill: var(--orange-deep); }
+.loc-go:hover .loc-disc, .loc-go:focus-visible .loc-disc { stroke: #fff; stroke-width: 1.6; }
+.loc-go:hover .loc-arrow, .loc-go:focus-visible .loc-arrow { fill: #fff; }
 .loc-tip { position: absolute; right: -6px; bottom: calc(100% + 6px); z-index: 2; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-size: .82rem; font-weight: 800; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .18s ease, transform .18s ease; }
 .loc-tip::after { content: ""; position: absolute; top: 100%; right: 26px; border: 6px solid transparent; border-top-color: var(--ink); border-bottom-width: 0; }
 .loc-tip svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.loc-card:hover .loc-tip, .loc-card:focus-visible .loc-tip { opacity: 1; transform: none; }
+.loc-go:hover .loc-tip, .loc-go:focus-visible .loc-tip { opacity: 1; transform: none; }
 .loc-empty { display: grid; justify-items: center; gap: 6px; padding: 44px 16px 12px; text-align: center; }
 .loc-empty-title { font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 800; line-height: 1.3; }
 .loc-empty .loc-button { margin-top: 18px; }
