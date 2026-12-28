@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { beers, copy, identity, sectionIds } from './content.mjs';
 import { socialIcon } from './social-icons.mjs';
 
@@ -165,6 +166,108 @@ function giftSection(lang, t) {
     </section>`;
 }
 
+// Locations: the dataset is public/locations.json, one object per venue, and the same file is what site.js filters in the browser. The server
+// reads it only to build the city list and the first cards (what a visitor without JS sees), so a new city or venue shows up after a restart.
+// `category` is bar, restaurant, cafe or shop; everything but a shop is a "venue" in the filter tabs.
+const locations = JSON.parse(readFileSync(new URL('./public/locations.json', import.meta.url), 'utf8'));
+const locationsUrl = '/locations.json?v=1';
+const firstPage = 6;
+
+// Line icons for the four kinds of place, referenced from the cards with <use>. Bars, restaurants and cafés are orange, shops olive (site.css).
+const locationSprite = `<svg class="loc-sprite" aria-hidden="true" focusable="false">
+        <symbol id="loc-bar" viewBox="0 0 24 24"><path d="M6 9.5h9V19a1.2 1.2 0 0 1-1.2 1.2H7.2A1.2 1.2 0 0 1 6 19zM15 11h2.2a1.8 1.8 0 0 1 1.8 1.8v2.4a1.8 1.8 0 0 1-1.8 1.8H15M9.2 12.5v4.5M11.8 12.5v4.5M6 9.5a2.3 2.3 0 0 1 .6-4.4 2.9 2.9 0 0 1 5-.9 2.5 2.5 0 0 1 3.4 2.4v2.9"/></symbol>
+        <symbol id="loc-restaurant" viewBox="0 0 24 24"><path d="M6 3.5v5.2a2.6 2.6 0 0 0 5.2 0V3.5M8.6 3.5v17M17.5 20.5v-17c-2.4 1.5-3.4 4.1-3.4 7.3 0 1.9 1 3.2 3.4 3.2"/></symbol>
+        <symbol id="loc-cafe" viewBox="0 0 24 24"><path d="M4.5 9.5h11.2v4.8a5.4 5.4 0 0 1-5.4 5.4h-.4a5.4 5.4 0 0 1-5.4-5.4zM15.7 11h1.6a2.5 2.5 0 0 1 0 5h-2M8 3.6c-.9 1 .9 1.7 0 3M11.6 3.6c-.9 1 .9 1.7 0 3M3.5 21.2h13.2"/></symbol>
+        <symbol id="loc-shop" viewBox="0 0 24 24"><path d="M5.2 8.2h13.6l-1 12H6.2zM8.8 8.2V7a3.2 3.2 0 0 1 6.4 0v1.2"/></symbol>
+      </svg>`;
+// A small vintage shopfront with a striped awning and a location pin, drawn beside the heading.
+const shopfront = `<svg class="find-art" viewBox="0 0 100 96" aria-hidden="true" focusable="false">
+            <g stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M8 90.5h84" fill="none"/>
+              <path d="M17 45h66v45.5H17z" fill="var(--paper)"/>
+              <path d="M25 62h15v28.5H25z" fill="var(--peach)"/>
+              <circle cx="36.5" cy="77" r="1.1" fill="currentColor"/>
+              <path d="M49 61h27v17H49zM62.5 61v17M49 69.5h27" fill="var(--paper)"/>
+              <path d="M20 30h15l-4 14a9.5 9.5 0 0 1-19 0z" fill="var(--orange-deep)"/>
+              <path d="M35 30h15v14a9.5 9.5 0 0 1-19 0z" fill="var(--paper)"/>
+              <path d="M50 30h15l4 14a9.5 9.5 0 0 1-19 0z" fill="var(--orange-deep)"/>
+              <path d="M65 30h15l8 14a9.5 9.5 0 0 1-19 0z" fill="var(--paper)"/>
+              <path d="M50 27.5C40.5 19 36.5 14 36.5 9.5a13.5 13.5 0 0 1 27 0c0 4.5-4 9.5-13.5 18z" fill="var(--orange-deep)"/>
+              <circle cx="50" cy="9.8" r="4.6" fill="var(--paper)"/>
+            </g>
+          </svg>`;
+const searchIcon = '<svg class="find-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+const pinIcon = '<svg class="find-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.2c-3.7-3.9-6.2-7-6.2-10.3a6.2 6.2 0 0 1 12.4 0c0 3.3-2.5 6.4-6.2 10.3z"/><circle cx="12" cy="10.8" r="2.3"/></svg>';
+const caretIcon = '<svg class="find-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6"/></svg>';
+const clearIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg>';
+
+// The grey line under a venue's name: its street address, else its district, else its city; every city is named when all cities are listed.
+const placeLine = (place, t, showCity) => {
+  const city = t.cityNames?.[place.city] ?? place.city;
+  const street = place.address || place.district;
+  return showCity || !street ? [street, city].filter(Boolean).join(', ') : street;
+};
+
+// One card, a single link to the venue in Google Maps. site.js clones the empty one in <template> for every card it adds.
+const locationCard = (place, t, line) => `
+          <li class="loc-item"><a class="loc-card" data-category="${place.category}" href="${escapeHtml(place.googleMapsUrl)}" target="_blank" rel="noopener noreferrer">
+            <span class="loc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#loc-${place.category}"/></svg></span>
+            <span class="loc-text">
+              <span class="loc-type">${t.findTypes[place.category]}</span>
+              <span class="loc-name" title="${escapeHtml(place.name)}">${escapeHtml(place.name)}</span>
+              <span class="loc-address">${escapeHtml(line)}</span>
+            </span>
+            <span class="loc-go" aria-hidden="true"><span class="arrow arrow-diagonal"></span></span>
+            <span class="sr-only"> (${t.findOpens})</span>
+          </a></li>`;
+
+function locationsSection(t) {
+  const cityList = [...new Set(locations.map((place) => place.city))];
+  const cityLabel = (city) => t.cityNames?.[city] ?? city;
+  cityList.sort((a, b) => cityLabel(a).localeCompare(cityLabel(b), t === copy.bg ? 'bg' : 'en'));
+  const options = [['', t.findAllCities], ...cityList.map((name) => [name, cityLabel(name)])]
+    .map(([value, label]) => `<option value="${escapeHtml(value)}"${value ? '' : ' selected'}>${escapeHtml(label)}</option>`).join('');
+  const cards = locations.slice(0, firstPage).map((place) => locationCard(place, t, placeLine(place, t, true))).join('');
+  const text = escapeHtml(JSON.stringify({ count: t.findCount, types: t.findTypes, cities: Object.fromEntries(cityList.map((name) => [name, cityLabel(name)])) }));
+
+  return `
+    <section id="find-us" class="section find-section" aria-labelledby="find-title" data-locations data-src="${locationsUrl}" data-text="${text}">
+      <div class="find-mark" aria-hidden="true">${locationPinLogo}</div>
+      ${locationSprite}
+      <div class="find-wrap">
+        <div class="find-head">${shopfront}
+          <h2 id="find-title"><span>${t.findTitle[0]}</span> <span class="find-accent">${t.findTitle[1]}</span></h2>
+        </div>
+        <div class="find-tools" data-find-tools hidden>
+          <label class="find-field find-city">
+            <span class="sr-only">${t.findCity}</span>${pinIcon}
+            <select data-find-city autocomplete="off">${options}</select>${caretIcon}
+          </label>
+          <div class="find-field find-search">
+            ${searchIcon}
+            <input type="search" data-find-search placeholder="${escapeHtml(t.findSearch)}" aria-label="${escapeHtml(t.findSearchLabel)}" autocomplete="off" spellcheck="false" enterkeyhint="search">
+            <button type="button" class="find-clear" data-find-clear aria-label="${escapeHtml(t.findClear)}" hidden>${clearIcon}</button>
+          </div>
+          <div class="find-tabs" role="group" aria-label="${escapeHtml(t.findTypeLabel)}">${['all', 'venues', 'shops'].map((key, index) => `
+            <button type="button" class="find-tab" data-find-tab="${key}" aria-pressed="${index === 0}">${t.findTabs[index]}</button>`).join('')}
+          </div>
+        </div>
+        <p class="find-count" data-find-count role="status" hidden></p>
+        <ul class="loc-grid" data-find-grid data-first>${cards}
+        </ul>
+        <div class="loc-empty" data-find-empty hidden>
+          <p class="loc-empty-title">${t.findEmpty}</p>
+          <p>${t.findEmptyHint}</p>
+          <button type="button" class="loc-button" data-find-reset>${t.findReset}</button>
+        </div>
+        <button type="button" class="loc-button loc-more" data-find-more hidden><span>${t.findMore}</span>${arrow('down')}</button>
+        <p class="find-ask"><span>${t.findAsk[0]}</span> <a href="#contact">${t.findAsk[1]}</a></p>
+        <template data-find-template>${locationCard({ name: '', category: 'bar', googleMapsUrl: '#' }, t, '')}
+        </template>
+      </div>
+    </section>`;
+}
+
 export function renderPage({ lang, origin }) {
   const t = copy[lang];
   const home = lang === 'bg' ? '/' : '/en/';
@@ -205,9 +308,9 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=153">
+  <link rel="stylesheet" href="/site.css?v=156">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=28" defer></script>
+  <script src="/site.js?v=31" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>
@@ -242,21 +345,7 @@ export function renderPage({ lang, origin }) {
     <section id="beers" class="section beers-section" aria-labelledby="beers-title" data-beers data-theme="${escapeHtml(beers[0].theme)}">
       <h2 id="beers-title" class="sr-only">${t.beersTitle}</h2>${beerSelector(lang, t)}
     </section>${giftSection(lang, t)}
-    <section id="find-us" class="section find-section" aria-labelledby="find-title">
-      <div class="find-mark" aria-hidden="true">${locationPinLogo}</div>
-      <div class="container">
-        <div class="section-heading">
-          <div class="find-head">
-            <h2 id="find-title"><span>${t.findTitle[0]}</span> <span class="find-accent">${t.findTitle[1]}</span></h2>
-          </div>
-          <p>${t.findText}</p>
-          <p class="find-ask">${t.findAsk[0]} <a href="mailto:${identity.email}">${t.findAsk[1]}</a></p>
-        </div>
-        <div class="find-map">
-          <iframe src="${escapeHtml(identity.mapEmbed)}" title="${escapeHtml(t.mapTitle)}" loading="lazy" allowfullscreen></iframe>
-        </div>
-      </div>
-    </section>
+    ${locationsSection(t)}
     <section id="contact" class="section contact-section" aria-labelledby="contact-title">
       <div class="contact-mark" aria-hidden="true">${contactLogo}</div>
       <div class="container contact-copy">

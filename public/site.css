@@ -180,12 +180,8 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .contact-section { --notch: var(--sheet); }
 .site-footer { --notch: var(--peach); }
 .site-footer::before { left: calc(50% + var(--strip) / 2); }
-.section-heading { display: grid; justify-items: center; text-align: center; gap: 18px; margin-bottom: clamp(30px, 3.8vw, 52px); }
-.section-heading .eyebrow { justify-content: center; }
-.section-heading h2, .contact-copy h2 { margin-top: 12px; font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: .99; letter-spacing: -.029em; }
+.contact-copy h2 { margin-top: 12px; font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: .99; letter-spacing: -.029em; }
 .contact-copy h2 em { color: var(--orange-deep); }
-/* Lead text sits directly under the title, tied to it by a rule in the theme colour on a white plate, instead of floating in a side column. */
-.section-heading > p { max-width: 62ch; color: var(--ink); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; text-wrap: balance; }
 /* "Нашите бири": one plain pastel circle behind a can and its glass on the left, the beer's name, style, info tabs and button on the right.
    The beer pair, the heading and each info text are stacked in single grid cells (data-state: active / before / after), so the section
    keeps one size and a switch is only an opacity and offset change that site.js sets from the selected beer. Sizes are in px at the
@@ -327,15 +323,98 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   .gift-cta { width: min(100%, 284px); min-height: 54px; margin-top: 34px; padding: 0 26px; font-size: 16px; }
 }
 
-.find-map { min-width: 0; width: 100%; max-width: 1120px; margin-inline: auto; overflow: hidden; border: 2px solid var(--ink); border-radius: 22px; background: var(--cream); box-shadow: 8px 8px 0 var(--orange-deep); }
-.find-accent { color: var(--orange-deep); }
-.section-heading > .find-ask { margin-top: -4px; color: var(--orange-deep); font-weight: 600; }
-.find-ask a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color .2s ease; }
-.find-ask a:hover, .find-ask a:focus-visible { color: var(--ink); }
-.find-map iframe { display: block; width: 100%; height: clamp(420px, 52vw, 700px); border: 0; }
+/* Locations: a centred heading with a small shopfront, then a toolbar (city, search, type tabs) over a grid of cards that site.js filters from
+   /locations.json and reveals a page at a time. --pad is the side padding and --gap the card gap; both shrink with the screen. */
 .find-section { background: var(--sheet); color: var(--ink); }
-.find-head, .contact-head { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 22px); }
 .find-mark, .contact-mark { color: #000; }
+.find-wrap { --pad: 48px; --gap: 24px; width: min(100% - var(--pad) * 2, 1200px); margin-inline: auto; }
+.find-head, .contact-head { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 22px); }
+.find-head { margin-bottom: clamp(28px, 3.4vw, 44px); }
+.find-head h2 { font-size: clamp(2.2rem, 3.9vw, 3.9rem); line-height: 1; letter-spacing: -.029em; }
+.find-head h2 span { display: inline; white-space: nowrap; }
+.find-accent { color: var(--orange-deep); }
+.find-art { flex: none; width: clamp(64px, 6.4vw, 92px); height: auto; color: var(--ink); }
+.loc-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.find-tools { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr) auto; align-items: center; gap: 12px 20px; }
+.find-field { position: relative; display: flex; align-items: center; min-height: 52px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--paper); }
+.find-field:focus-within { outline: 2px solid var(--orange-deep); outline-offset: 3px; }
+.find-icon, .find-caret { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.find-city .find-icon { position: absolute; left: 14px; color: var(--orange-deep); pointer-events: none; }
+.find-city .find-caret { position: absolute; right: 12px; width: 20px; height: 20px; pointer-events: none; }
+.find-city select { width: 100%; min-height: 49px; padding: 0 40px 0 44px; border: 0; border-radius: 12px; background: transparent; color: inherit; font-weight: 700; font-size: 1rem; appearance: none; cursor: pointer; text-overflow: ellipsis; outline: none; }
+.find-search .find-icon { margin-left: 14px; color: var(--muted); }
+/* 16px, so iOS Safari does not zoom the page when the field gets focus. */
+.find-search input { flex: 1; min-width: 0; min-height: 49px; padding: 0 12px; border: 0; background: transparent; color: inherit; font-size: 1rem; text-overflow: ellipsis; appearance: none; outline: none; }
+.find-search input::placeholder { color: var(--muted); opacity: 1; }
+.find-search input::-webkit-search-cancel-button { display: none; }
+.find-clear { display: grid; place-items: center; flex: none; width: 36px; height: 36px; margin-right: 8px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.find-clear svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.find-clear:hover { background: var(--peach); color: var(--ink); }
+.find-clear:focus-visible { outline: 2px solid var(--orange-deep); outline-offset: 0; }
+.find-tabs { display: flex; gap: 4px; }
+.find-tab { position: relative; min-height: 48px; padding: 0 14px; border: 0; background: none; font-weight: 700; font-size: .98rem; cursor: pointer; transition: color .2s ease; }
+.find-tab::after { position: absolute; left: 14px; right: 14px; bottom: 5px; height: 3px; border-radius: 2px; background: var(--orange-deep); transform: scaleX(0); transition: transform .25s var(--glide); content: ''; }
+.find-tab:hover, .find-tab[aria-pressed="true"] { color: var(--orange-deep); }
+.find-tab[aria-pressed="true"]::after { transform: scaleX(1); }
+.find-tab:focus-visible { outline: 2px solid var(--orange-deep); outline-offset: 0; border-radius: 6px; }
+.find-count { margin: 26px 0 14px; color: var(--muted); font-size: .92rem; font-weight: 700; }
+
+.loc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.loc-item { display: flex; min-width: 0; }
+.loc-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; min-height: 126px; padding: 20px 20px 20px 22px; border: 1.5px solid var(--ink); border-radius: 16px; background: var(--paper); box-shadow: 5px 5px 0 var(--peach); transition: transform .22s var(--glide), box-shadow .22s var(--glide); }
+.loc-card:hover, .loc-card:focus-visible { transform: translateY(-3px); box-shadow: 7px 8px 0 var(--peach); }
+.loc-card:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 4px; }
+.loc-icon { color: var(--orange-deep); }
+.loc-card[data-category="shop"] .loc-icon { color: var(--olive); }
+.loc-icon svg { display: block; width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.loc-text { min-width: 0; }
+.loc-type { display: block; color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.loc-name, .loc-address { display: -webkit-box; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.loc-name { margin-top: 5px; font-size: 1.1rem; font-weight: 800; line-height: 1.25; }
+.loc-address { margin-top: 4px; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+.loc-go { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--orange-deep); color: #fff; transition: background-color .2s ease; }
+.loc-go .arrow { width: 16px; }
+.loc-card:hover .loc-go, .loc-card:focus-visible .loc-go { background: var(--ink); }
+.loc-empty { display: grid; justify-items: center; gap: 6px; padding: 44px 16px 12px; text-align: center; }
+.loc-empty-title { font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 800; line-height: 1.3; }
+.loc-empty .loc-button { margin-top: 18px; }
+.loc-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 30px; border: 1.5px solid var(--ink); border-radius: 12px; background: transparent; font-size: .95rem; font-weight: 800; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.loc-button:hover { background: var(--ink); color: var(--cream); }
+.loc-button:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 4px; }
+.loc-more { display: flex; width: fit-content; margin: clamp(30px, 3.4vw, 44px) auto 0; }
+.find-ask { margin-top: clamp(40px, 4.4vw, 60px); text-align: center; font-size: clamp(1rem, 1.3vw, 1.12rem); }
+.find-ask a { color: var(--orange-deep); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color .2s ease; }
+.find-ask a:hover, .find-ask a:focus-visible { color: var(--ink); }
+@media (max-width: 1100px) {
+  .find-wrap { --pad: 32px; --gap: 20px; }
+  .loc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .find-tools { grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); }
+  .find-tabs { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .find-wrap { --pad: 16px; --gap: 16px; }
+  .find-head { justify-content: flex-start; gap: 14px; margin-bottom: 24px; }
+  .find-head h2 { font-size: clamp(1.9rem, 8.6vw, 2.5rem); }
+  .find-head h2 span { display: block; }
+  .find-art { width: 58px; }
+  .find-tools { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .find-search .find-icon { margin-left: 12px; }
+  .find-search input { padding-inline: 9px 6px; }
+  .find-search input::placeholder { font-size: .875rem; }
+  .find-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-bottom: 1.5px solid var(--line); }
+  .find-tab { padding: 0 4px; font-size: .94rem; }
+  .find-tab::after { left: 4px; right: 4px; bottom: -1.5px; }
+  .find-count { margin: 20px 0 12px; }
+  .loc-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .loc-card { gap: 13px; min-height: 104px; padding: 16px 16px 16px 18px; }
+  .loc-icon svg { width: 32px; height: 32px; }
+  .loc-name { font-size: 1.04rem; }
+  .loc-go { width: 38px; height: 38px; }
+  .loc-grid[data-first] .loc-item:nth-child(n+5) { display: none; }
+}
 
 .contact-copy { display: grid; justify-items: center; text-align: center; }
 .contact-section { background: var(--peach); color: var(--ink); }
@@ -434,18 +513,15 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   .find-mark, .contact-mark { top: 82px; }
   .gift-mark .mark-logo, .find-mark .mark-logo { width: 32px; }
   .contact-mark .mark-logo { width: 36px; }
-  .find-head h2, .contact-head h2 { font-size: clamp(1.7rem, 8.4vw, 2.4rem); white-space: normal; text-align: center; }
+  .contact-head h2 { font-size: clamp(1.7rem, 8.4vw, 2.4rem); white-space: normal; text-align: center; }
 }
 
 @media (max-width: 700px) {
-  .find-map { border-radius: 16px; box-shadow: 5px 5px 0 var(--orange-deep); }
-  .find-map iframe { height: 420px; }
   .button { min-height: 47px; padding: 9px 13px; gap: 10px; font-size: .79rem; }
   .text-link { font-size: .79rem; }
   .section { padding-block: 58px; }
   .gift-mark { top: 58px; }
   .find-mark, .contact-mark { top: 70px; }
-  .section-heading { margin-bottom: 23px; gap: 14px; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
   .footer-links { justify-content: flex-start; gap: 4px 18px; }
 }

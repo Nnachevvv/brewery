@@ -198,6 +198,118 @@ function setupBeers(section) {
 
 for (const section of document.querySelectorAll('[data-beers]')) setupBeers(section);
 
+// "Къде да ни намериш": the venues come from /locations.json and are filtered here by city, search text and type; the grid shows one page
+// (6 cards, 4 on phones) and "Покажи още" adds the next. The server already rendered the first cards, so without JS (or if the file does
+// not load) those stay and the controls stay hidden.
+// Search text and query go through the same fold: lower case, Latin diacritics dropped, Cyrillic written in Latin letters (the official
+// Streamlined System) and c read as k, so "craft" finds "крафт" and "pileto" finds "Пилето" from either keyboard.
+const latin = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sht', ъ: 'a', ь: 'y', ю: 'yu', я: 'ya' };
+const fold = (value) => value.toLocaleLowerCase().normalize('NFD').replace(/(?<=[a-z])[\u0300-\u036f]+/g, '').normalize('NFC')
+  .replace(/[а-я]/g, (letter) => latin[letter]).replace(/c/g, 'k');
+
+async function setupLocations(section) {
+  const tools = section.querySelector('[data-find-tools]');
+  const citySelect = section.querySelector('[data-find-city]');
+  const search = section.querySelector('[data-find-search]');
+  const clear = section.querySelector('[data-find-clear]');
+  const tabs = [...section.querySelectorAll('[data-find-tab]')];
+  const count = section.querySelector('[data-find-count]');
+  const grid = section.querySelector('[data-find-grid]');
+  const empty = section.querySelector('[data-find-empty]');
+  const more = section.querySelector('[data-find-more]');
+  const template = section.querySelector('[data-find-template]');
+  const text = JSON.parse(section.dataset.text);
+  const phone = matchMedia('(max-width: 700px)');
+  const pageSize = () => (phone.matches ? 4 : 6);
+
+  let places;
+  try {
+    const response = await fetch(section.dataset.src);
+    if (!response.ok) return;
+    places = await response.json();
+  } catch {
+    return;
+  }
+  const cityName = (place) => text.cities[place.city] ?? place.city;
+  const lookup = places.map((place) => fold([place.name, place.district, place.address, place.city, cityName(place), text.types[place.category]].filter(Boolean).join(' ')));
+  let group = 'all';
+  let matches = [];
+  let shown = 0;
+
+  function card(place) {
+    const item = template.content.firstElementChild.cloneNode(true);
+    const link = item.querySelector('.loc-card');
+    const name = item.querySelector('.loc-name');
+    const street = place.address || place.district;
+    link.href = place.googleMapsUrl;
+    link.dataset.category = place.category;
+    link.querySelector('use').setAttribute('href', `#loc-${place.category}`);
+    item.querySelector('.loc-type').textContent = text.types[place.category];
+    name.textContent = name.title = place.name;
+    // The city is added when every city is listed, or when a venue has neither an address nor a district.
+    item.querySelector('.loc-address').textContent = citySelect.value && street ? street : [street, cityName(place)].filter(Boolean).join(', ');
+    return item;
+  }
+
+  function draw(from) {
+    const fragment = document.createDocumentFragment();
+    for (const place of matches.slice(from, shown)) fragment.append(card(place));
+    if (from) grid.append(fragment);
+    else grid.replaceChildren(fragment);
+    grid.removeAttribute('data-first');
+    grid.hidden = !matches.length;
+    empty.hidden = matches.length > 0;
+    more.hidden = shown >= matches.length;
+    count.textContent = text.count[matches.length === 1 ? 0 : 1].replace('{n}', matches.length);
+  }
+
+  // Every change of a filter starts again from the first page.
+  function update() {
+    const words = fold(search.value).split(/\s+/).filter(Boolean);
+    clear.hidden = !search.value;
+    matches = places.filter((place, index) => (!citySelect.value || place.city === citySelect.value)
+      && (group === 'all' || (group === 'shops') === (place.category === 'shop'))
+      && words.every((word) => lookup[index].includes(word)));
+    shown = pageSize();
+    draw(0);
+  }
+
+  citySelect.addEventListener('change', update);
+  search.addEventListener('input', update);
+  clear.addEventListener('click', () => {
+    search.value = '';
+    update();
+    search.focus();
+  });
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      group = tab.dataset.findTab;
+      for (const other of tabs) other.setAttribute('aria-pressed', String(other === tab));
+      update();
+    });
+  }
+  section.querySelector('[data-find-reset]').addEventListener('click', () => {
+    citySelect.value = '';
+    search.value = '';
+    group = 'all';
+    for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.findTab === 'all'));
+    update();
+    search.focus();
+  });
+  more.addEventListener('click', () => {
+    const from = shown;
+    shown += pageSize();
+    draw(from);
+    grid.children[from]?.querySelector('a').focus();
+  });
+
+  update();
+  tools.hidden = false;
+  count.hidden = false;
+}
+
+for (const section of document.querySelectorAll('[data-locations]')) setupLocations(section);
+
 // The header is transparent over the hero and turns solid once the hero has scrolled away.
 const hero = document.querySelector('.hero');
 if (hero && 'IntersectionObserver' in window) {
