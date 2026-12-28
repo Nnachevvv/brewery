@@ -396,7 +396,9 @@ export function renderPage({ lang, origin }) {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${base}${home}">
-  <meta property="og:image" content="${base}/images/hero-sunlit-1200.webp">
+  <meta property="og:image" content="${base}/images/og-logo-1200.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
