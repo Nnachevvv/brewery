@@ -235,8 +235,9 @@ async function setupLocations(section) {
     return;
   }
   const cityName = (place) => text.cities[place.city] ?? place.city;
-  const lookup = places.map((place) => fold([place.name, place.district, place.address, place.city, cityName(place), text.types[place.category]].filter(Boolean).join(' ')));
+  const lookup = places.map((place) => fold([place.name, place.district, place.address, place.city, cityName(place), text.latin[place.city], text.types[place.category]].filter(Boolean).join(' ')));
   let group = 'all';
+  let started = false;
   let matches = [];
   let shown = 0;
   let distances = null;
@@ -293,6 +294,8 @@ async function setupLocations(section) {
 
   // Every change of a filter starts again from the first page.
   function update() {
+    // A shorter list can pull the page up (browser scroll anchoring, or the document running out); put the field back where the visitor had it.
+    const before = started ? search.getBoundingClientRect().top : 0;
     const words = fold(search.value).split(/\s+/).filter(Boolean);
     clear.hidden = !search.value;
     matches = places.filter((place, index) => (!citySelect.value || place.city === citySelect.value)
@@ -301,6 +304,11 @@ async function setupLocations(section) {
     if (distances) matches.sort((a, b) => (distances.get(a) ?? Infinity) - (distances.get(b) ?? Infinity));
     shown = pageSize();
     draw(0);
+    if (started) {
+      const drift = search.getBoundingClientRect().top - before;
+      if (drift) window.scrollBy({ top: drift, behavior: 'instant' });
+    }
+    started = true;
   }
 
   citySelect.addEventListener('change', update);

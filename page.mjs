@@ -215,7 +215,7 @@ function locationsSection(t) {
     .map(([value, label]) => `<option value="${escapeHtml(value)}"${value ? '' : ' selected'}>${escapeHtml(label)}</option>`).join('');
   const cards = locations.slice(0, firstPage).map((place) => locationCard(place, t, placeLine(place, t, true))).join('');
   const near = { busy: t.findNearBusy, on: t.findNearOn, denied: t.findNearDenied, failed: t.findNearFailed, away: t.findAway, units: t.findUnits };
-  const text = escapeHtml(JSON.stringify({ count: t.findCount, types: t.findTypes, near, cities: Object.fromEntries(cityList.map((name) => [name, cityLabel(name)])) }));
+  const text = escapeHtml(JSON.stringify({ count: t.findCount, types: t.findTypes, latin: copy.en.cityNames, near, cities: Object.fromEntries(cityList.map((name) => [name, cityLabel(name)])) }));
 
   return `
     <section id="find-us" class="section find-section" aria-labelledby="find-title" data-locations data-src="${locationsUrl}" data-text="${text}">
@@ -299,7 +299,7 @@ export function renderPage({ lang, origin }) {
   <link rel="stylesheet" href="/fonts.css?v=7">
   <link rel="stylesheet" href="/site.css?v=160">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=32" defer></script>
+  <script src="/site.js?v=34" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>
