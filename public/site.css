@@ -572,3 +572,46 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 @keyframes button-spin { to { transform: rotate(360deg); } }
 
 .no-motion, .no-motion *, .no-motion *::before, .no-motion *::after { transition: none !important; }
+
+/* Age gate: shown only while age-gate.js has put .age-pending on <html> (no stored answer). */
+.age-gate { display: none; }
+html.age-pending { overflow: hidden; }
+html.age-pending .age-gate { --age-can: clamp(170px, min(30vw, calc(var(--sh) * 52)), 560px); position: fixed; inset: 0; z-index: 100; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(0, 1fr); align-items: center; align-content: center; column-gap: clamp(8px, 2vw, 40px); padding: clamp(20px, 4vh, 48px) clamp(16px, 3vw, 48px); overflow-y: auto; background: var(--peach); color: var(--ink); text-align: center; transition: opacity .35s ease; }
+html.age-pending .age-gate.is-leaving { opacity: 0; pointer-events: none; }
+.age-lang { position: absolute; top: 18px; right: 18px; z-index: 1; min-width: 44px; padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: 999px; font: 800 .85rem/1 var(--body); letter-spacing: .14em; text-align: center; transition: background-color .2s ease, color .2s ease; }
+.age-lang:hover { background: var(--ink); color: var(--cream); }
+.age-lang:focus-visible, .age-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.age-can { position: relative; display: block; }
+.age-can img { width: auto; height: var(--age-can); filter: drop-shadow(calc(var(--age-can) * .014) calc(var(--age-can) * .028) calc(var(--age-can) * .04) rgba(67, 35, 12, .22)); }
+.age-can-left { justify-self: end; }
+.age-can-left img { transform: rotate(-5deg); }
+.age-can-right { justify-self: start; margin-top: calc(var(--age-can) * .09); }
+.age-can-right img { transform: rotate(5deg); }
+.age-can::after { position: absolute; z-index: -1; left: -6%; right: -14%; bottom: -3%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(78, 38, 12, .4), rgba(78, 38, 12, .16) 55%, transparent); filter: blur(5px); content: ''; }
+.age-logo { width: auto; height: clamp(84px, calc(var(--sh) * 13), 130px); margin: 0 auto clamp(18px, calc(var(--sh) * 3.5), 36px); }
+.age-title { margin: 0; font: 700 clamp(1.7rem, min(3.4vw, calc(var(--sh) * 5.6)), 3.2rem)/1.15 Lora, Georgia, serif; letter-spacing: -.02em; text-transform: none; font-synthesis: none; }
+.age-title:focus { outline: none; }
+.age-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: clamp(24px, calc(var(--sh) * 4.5), 40px); }
+.age-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 210px; min-height: 58px; padding: 0 30px; border: 0; border-radius: 999px; font: 700 clamp(.95rem, 1.1vw, 1.08rem)/1.2 var(--body); letter-spacing: -.01em; cursor: pointer; transition: background-color .2s ease, color .2s ease, box-shadow .25s ease, transform .25s var(--glide); }
+.age-btn:hover { transform: translateY(-2px); }
+.age-btn:active { transform: translateY(0); }
+.age-btn-yes { background: var(--ink); color: var(--cream); box-shadow: 0 6px 16px rgba(33, 19, 15, .22); }
+.age-btn-yes:hover { background: #3a2119; box-shadow: 0 10px 22px rgba(33, 19, 15, .28); }
+.age-tick { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--lime); color: var(--ink); }
+.age-tick svg { width: 16px; height: 16px; }
+.age-btn-no { background: rgba(255, 255, 255, .6); color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(33, 19, 15, .35); }
+.age-btn-no:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.age-note { margin: clamp(18px, calc(var(--sh) * 3), 28px) auto 0; max-width: 34em; font: 600 .86rem/1.5 var(--body); }
+@media (max-width: 760px) {
+  html.age-pending .age-gate { --age-can: clamp(130px, min(46vw, calc(var(--sh) * 28)), 300px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; row-gap: clamp(20px, calc(var(--sh) * 4), 36px); padding-top: 64px; }
+  .age-can-left { grid-column: 1; grid-row: 1; }
+  .age-can-right { grid-column: 2; grid-row: 1; }
+  .age-panel { grid-column: 1 / -1; grid-row: 2; }
+  .age-logo { display: none; }
+  .age-title { font-size: clamp(1.55rem, 7.4vw, 2.2rem); }
+  .age-actions { flex-direction: column; align-items: stretch; }
+  .age-btn { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.age-pending .age-gate { transition: none; }
+}

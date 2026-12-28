@@ -60,6 +60,30 @@ const heroCans = (lang) => heroBeers.map((beer, index) => `
             <img src="${escapeHtml(beer.image)}" width="${index ? 693 : 672}" height="1300" alt="${escapeHtml(localize(beer.imageAlt, lang) || localize(beer.name, lang) || '')}" decoding="async" fetchpriority="high">
           </span>`).join('');
 
+// Age gate: a full-screen peach overlay that is only shown when /age-gate.js (loaded in <head>, so there is no flash of the page) finds no
+// stored "of age" answer in this browser. Without JS it never shows. The same two cans as the hero stand on either side of the question.
+const ageGate = (lang, t, alternate) => `
+  <div class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title" data-age-gate>
+    <a class="age-lang" href="${alternate}" hreflang="${lang === 'bg' ? 'en' : 'bg'}" lang="${lang === 'bg' ? 'en' : 'bg'}" aria-label="${t.language}">${lang === 'bg' ? 'EN' : 'BG'}</a>
+    <span class="age-can age-can-left"><img src="${escapeHtml(heroBeers[0].image)}" width="672" height="1300" alt=""></span>
+    <div class="age-panel">
+      <img class="age-logo" src="${identity.heroLogo}" width="512" height="1020" alt="${identity.name}">
+      <div data-age-ask>
+        <h2 class="age-title" id="age-title" lang="${lang}">${t.ageTitle}</h2>
+        <div class="age-actions">
+          <button class="age-btn age-btn-yes" type="button" data-age-yes><span class="age-tick" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${t.ageYes}</button>
+          <button class="age-btn age-btn-no" type="button" data-age-no>${t.ageNo}</button>
+        </div>
+      </div>
+      <div data-age-denied hidden>
+        <p class="age-title" tabindex="-1" role="alert" data-age-denied-title>${t.ageDeniedTitle}</p>
+        <p class="age-note">${t.ageDeniedText}</p>
+        <div class="age-actions"><button class="age-btn age-btn-no" type="button" data-age-back>${t.ageBack}</button></div>
+      </div>
+    </div>
+    <span class="age-can age-can-right"><img src="${escapeHtml(heroBeers[1].image)}" width="693" height="1300" alt=""></span>
+  </div>`;
+
 // The fact and characteristics icons are masks (`/images/fact-*.webp` and `/images/trait-*.webp`, painted in the `.trait-icon-*` rules of site.css) so they take the beer's accent colour.
 const maskIcon = (key) => `<span class="fact-icon trait-icon trait-icon-${key}" aria-hidden="true"></span>`;
 // `**bold**` in content strings becomes <strong>; the text is escaped first, so only that marker produces markup.
@@ -306,12 +330,13 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=163">
+  <link rel="stylesheet" href="/site.css?v=165">
   <link rel="stylesheet" href="/bubbles.css?v=1">
   <script type="application/ld+json">${schema}</script>
+  <script src="/age-gate.js?v=3"></script>
   <script src="/site.js?v=36" defer></script>
 </head>
-<body id="top">
+<body id="top">${ageGate(lang, t, alternate)}
   <a class="skip-link" href="#main">${t.skip}</a>
   <header class="site-header">
     <div class="header-inner">
