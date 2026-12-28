@@ -406,6 +406,7 @@ export function renderPage({ lang, origin }) {
   <script type="application/ld+json">${schema}</script>
   <script src="/age-gate.js?v=3"></script>
   <script src="/site.js?v=38" defer></script>
+  <script src="/_vercel/insights/script.js" defer></script>
 </head>
 <body id="top">${ageGate(lang, t, alternate)}
   <a class="skip-link" href="#main">${t.skip}</a>

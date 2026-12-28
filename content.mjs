@@ -139,7 +139,7 @@ export const copy = {
     findAsk: ['Липсва любимото ти място?', 'Предложи го.'],
     contactTitle: ['Пиши', 'ни.'],
     contactIntro: 'Имаш въпрос за бирите или подаръчните кутии? Искаш да предлагаш Brave Hops в твоя бар, ресторант или магазин?',
-    contactTo: ['До', 'Brave Hops'],
+    contactTo: ['Свържи се', 'с нас'],
     contactFields: {
       name: ['Име', 'Твоето име'],
       email: ['Имейл', 'name@example.com'],
@@ -227,7 +227,7 @@ export const copy = {
     },
     contactTitle: ['Get in', 'touch.'],
     contactIntro: 'Have a question about our beers or gift boxes? Want to stock Brave Hops in your bar, restaurant or shop?',
-    contactTo: ['To', 'Brave Hops'],
+    contactTo: ['Contact', 'us'],
     contactFields: {
       name: ['Name', 'Your name'],
       email: ['Email', 'name@example.com'],
