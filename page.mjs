@@ -170,7 +170,7 @@ function giftSection(lang, t) {
 // reads it only to build the city list and the first cards (what a visitor without JS sees), so a new city or venue shows up after a restart.
 // `category` is bar, restaurant, cafe or shop; everything but a shop is a "venue" in the filter tabs.
 const locations = JSON.parse(readFileSync(new URL('./public/locations.json', import.meta.url), 'utf8'));
-const locationsUrl = '/locations.json?v=1';
+const locationsUrl = '/locations.json?v=2';
 const firstPage = 6;
 
 // Line icons for the four kinds of place, referenced from the cards with <use>. Bars, restaurants and cafés are orange, shops olive (site.css).
@@ -198,6 +198,7 @@ const shopfront = `<svg class="find-art" viewBox="0 0 100 96" aria-hidden="true"
           </svg>`;
 const searchIcon = '<svg class="find-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
 const pinIcon = '<svg class="find-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.2c-3.7-3.9-6.2-7-6.2-10.3a6.2 6.2 0 0 1 12.4 0c0 3.3-2.5 6.4-6.2 10.3z"/><circle cx="12" cy="10.8" r="2.3"/></svg>';
+const locateIcon = '<svg class="find-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.5v3.3M12 18.2v3.3M2.5 12h3.3M18.2 12h3.3"/></svg>';
 const caretIcon = '<svg class="find-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6"/></svg>';
 const clearIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg>';
 
@@ -216,6 +217,7 @@ const locationCard = (place, t, line) => `
               <span class="loc-type">${t.findTypes[place.category]}</span>
               <span class="loc-name" title="${escapeHtml(place.name)}">${escapeHtml(place.name)}</span>
               <span class="loc-address">${escapeHtml(line)}</span>
+              <span class="loc-distance"></span>
             </span>
             <span class="loc-go" aria-hidden="true"><span class="arrow arrow-diagonal"></span></span>
             <span class="sr-only"> (${t.findOpens})</span>
@@ -228,7 +230,8 @@ function locationsSection(t) {
   const options = [['', t.findAllCities], ...cityList.map((name) => [name, cityLabel(name)])]
     .map(([value, label]) => `<option value="${escapeHtml(value)}"${value ? '' : ' selected'}>${escapeHtml(label)}</option>`).join('');
   const cards = locations.slice(0, firstPage).map((place) => locationCard(place, t, placeLine(place, t, true))).join('');
-  const text = escapeHtml(JSON.stringify({ count: t.findCount, types: t.findTypes, cities: Object.fromEntries(cityList.map((name) => [name, cityLabel(name)])) }));
+  const near = { busy: t.findNearBusy, on: t.findNearOn, denied: t.findNearDenied, failed: t.findNearFailed, away: t.findAway, units: t.findUnits };
+  const text = escapeHtml(JSON.stringify({ count: t.findCount, types: t.findTypes, near, cities: Object.fromEntries(cityList.map((name) => [name, cityLabel(name)])) }));
 
   return `
     <section id="find-us" class="section find-section" aria-labelledby="find-title" data-locations data-src="${locationsUrl}" data-text="${text}">
@@ -243,6 +246,7 @@ function locationsSection(t) {
             <span class="sr-only">${t.findCity}</span>${pinIcon}
             <select data-find-city autocomplete="off">${options}</select>${caretIcon}
           </label>
+          <button type="button" class="find-near" data-find-near aria-pressed="false">${locateIcon}<span data-find-near-label>${t.findNear}</span></button>
           <div class="find-field find-search">
             ${searchIcon}
             <input type="search" data-find-search placeholder="${escapeHtml(t.findSearch)}" aria-label="${escapeHtml(t.findSearchLabel)}" autocomplete="off" spellcheck="false" enterkeyhint="search">
@@ -252,6 +256,7 @@ function locationsSection(t) {
             <button type="button" class="find-tab" data-find-tab="${key}" aria-pressed="${index === 0}">${t.findTabs[index]}</button>`).join('')}
           </div>
         </div>
+        <p class="find-note" data-find-note role="status" hidden></p>
         <p class="find-count" data-find-count role="status" hidden></p>
         <ul class="loc-grid" data-find-grid data-first>${cards}
         </ul>
@@ -308,9 +313,9 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=156">
+  <link rel="stylesheet" href="/site.css?v=159">
   <script type="application/ld+json">${schema}</script>
-  <script src="/site.js?v=31" defer></script>
+  <script src="/site.js?v=32" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${t.skip}</a>

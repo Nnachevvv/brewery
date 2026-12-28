@@ -336,7 +336,7 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .find-art { flex: none; width: clamp(64px, 6.4vw, 92px); height: auto; color: var(--ink); }
 .loc-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-.find-tools { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr) auto; align-items: center; gap: 12px 20px; }
+.find-tools { display: grid; grid-template-columns: minmax(190px, 220px) auto minmax(0, 1fr) auto; align-items: center; gap: 12px 20px; }
 .find-field { position: relative; display: flex; align-items: center; min-height: 52px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--paper); }
 .find-field:focus-within { outline: 2px solid var(--orange-deep); outline-offset: 3px; }
 .find-icon, .find-caret { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -344,6 +344,14 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .find-city .find-caret { position: absolute; right: 12px; width: 20px; height: 20px; pointer-events: none; }
 .find-city select { width: 100%; min-height: 49px; padding: 0 40px 0 44px; border: 0; border-radius: 12px; background: transparent; color: inherit; font-weight: 700; font-size: 1rem; appearance: none; cursor: pointer; text-overflow: ellipsis; outline: none; }
 .find-search .find-icon { margin-left: 14px; color: var(--muted); }
+.find-near { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--paper); font-size: .95rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.find-near .find-icon { color: var(--orange-deep); transition: color .2s ease; }
+.find-near:hover { background: var(--ink); color: var(--cream); }
+.find-near:hover .find-icon { color: var(--cream); }
+.find-near:focus-visible { outline: 2px solid var(--orange-deep); outline-offset: 3px; }
+.find-near[aria-pressed="true"] { background: var(--peach); }
+.find-near[aria-pressed="true"]:hover { background: var(--ink); }
+.find-near[aria-busy="true"] { opacity: .7; cursor: progress; }
 /* 16px, so iOS Safari does not zoom the page when the field gets focus. */
 .find-search input { flex: 1; min-width: 0; min-height: 49px; padding: 0 12px; border: 0; background: transparent; color: inherit; font-size: 1rem; text-overflow: ellipsis; appearance: none; outline: none; }
 .find-search input::placeholder { color: var(--muted); opacity: 1; }
@@ -358,6 +366,9 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .find-tab:hover, .find-tab[aria-pressed="true"] { color: var(--orange-deep); }
 .find-tab[aria-pressed="true"]::after { transform: scaleX(1); }
 .find-tab:focus-visible { outline: 2px solid var(--orange-deep); outline-offset: 0; border-radius: 6px; }
+.find-note { margin-top: 14px; color: var(--muted); font-size: .92rem; font-weight: 700; }
+.find-note[data-state="error"] { color: var(--rust); }
+.find-note:not([hidden]) + .find-count { margin-top: 8px; }
 .find-count { margin: 26px 0 14px; color: var(--muted); font-size: .92rem; font-weight: 700; }
 
 .loc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
@@ -373,6 +384,8 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .loc-name, .loc-address { display: -webkit-box; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .loc-name { margin-top: 5px; font-size: 1.1rem; font-weight: 800; line-height: 1.25; }
 .loc-address { margin-top: 4px; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+.loc-distance { display: block; margin-top: 4px; color: var(--orange-deep); font-size: .85rem; font-weight: 800; }
+.loc-distance:empty { display: none; }
 .loc-go { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--orange-deep); color: #fff; transition: background-color .2s ease; }
 .loc-go .arrow { width: 16px; }
 .loc-card:hover .loc-go, .loc-card:focus-visible .loc-go { background: var(--ink); }
@@ -386,13 +399,18 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .find-ask { margin-top: clamp(40px, 4.4vw, 60px); text-align: center; font-size: clamp(1rem, 1.3vw, 1.12rem); }
 .find-ask a { color: var(--orange-deep); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color .2s ease; }
 .find-ask a:hover, .find-ask a:focus-visible { color: var(--ink); }
+/* Below 1320px the type tabs drop to their own row so the search field keeps the most room. */
+@media (max-width: 1320px) {
+  .find-tools { grid-template-columns: minmax(190px, 220px) auto minmax(0, 1fr); }
+  .find-tabs { grid-column: 1 / -1; }
+}
 @media (max-width: 1100px) {
   .find-wrap { --pad: 32px; --gap: 20px; }
   .loc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-  .find-tools { grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); }
-  .find-tabs { grid-column: 1 / -1; }
+  .find-tools { grid-template-columns: minmax(0, 1fr) auto; }
+  .find-search, .find-tabs { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
   .find-wrap { --pad: 16px; --gap: 16px; }
@@ -400,7 +418,10 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
   .find-head h2 { font-size: clamp(1.9rem, 8.6vw, 2.5rem); }
   .find-head h2 span { display: block; }
   .find-art { width: 58px; }
-  .find-tools { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .find-tools { gap: 12px; }
+  /* On phones the button is the locate icon alone (its label stays for screen readers), next to the city. */
+  .find-near { width: 52px; padding: 0; }
+  .find-near span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .find-search .find-icon { margin-left: 12px; }
   .find-search input { padding-inline: 9px 6px; }
   .find-search input::placeholder { font-size: .875rem; }

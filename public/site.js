@@ -218,7 +218,11 @@ async function setupLocations(section) {
   const empty = section.querySelector('[data-find-empty]');
   const more = section.querySelector('[data-find-more]');
   const template = section.querySelector('[data-find-template]');
+  const near = section.querySelector('[data-find-near]');
+  const nearLabel = near.querySelector('[data-find-near-label]');
+  const note = section.querySelector('[data-find-note]');
   const text = JSON.parse(section.dataset.text);
+  const number = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 1 });
   const phone = matchMedia('(max-width: 700px)');
   const pageSize = () => (phone.matches ? 4 : 6);
 
@@ -235,6 +239,28 @@ async function setupLocations(section) {
   let group = 'all';
   let matches = [];
   let shown = 0;
+  let distances = null;
+  const nearText = nearLabel.textContent;
+  let locating = false;
+
+  // "Near me" is opt-in: the browser asks for permission when the button is pressed, the position is only used here to measure and sort,
+  // and it is neither stored nor sent anywhere. Venues without coordinates go last.
+  const rad = Math.PI / 180;
+  function kilometres(from, place) {
+    const a = Math.sin((place.lat - from.lat) * rad / 2) ** 2
+      + Math.cos(from.lat * rad) * Math.cos(place.lat * rad) * Math.sin((place.lng - from.lng) * rad / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(a));
+  }
+  function away(km) {
+    const [m, k] = text.near.units;
+    const distance = km < 1 ? `${Math.max(10, Math.round(km * 100) * 10)} ${m}` : `${number.format(km < 10 ? km : Math.round(km))} ${k}`;
+    return text.near.away.replace('{d}', distance);
+  }
+  function say(message, state = '') {
+    note.hidden = !message;
+    note.textContent = message;
+    note.dataset.state = state;
+  }
 
   function card(place) {
     const item = template.content.firstElementChild.cloneNode(true);
@@ -248,6 +274,8 @@ async function setupLocations(section) {
     name.textContent = name.title = place.name;
     // The city is added when every city is listed, or when a venue has neither an address nor a district.
     item.querySelector('.loc-address').textContent = citySelect.value && street ? street : [street, cityName(place)].filter(Boolean).join(', ');
+    const km = distances?.get(place);
+    item.querySelector('.loc-distance').textContent = km === undefined ? '' : away(km);
     return item;
   }
 
@@ -270,6 +298,7 @@ async function setupLocations(section) {
     matches = places.filter((place, index) => (!citySelect.value || place.city === citySelect.value)
       && (group === 'all' || (group === 'shops') === (place.category === 'shop'))
       && words.every((word) => lookup[index].includes(word)));
+    if (distances) matches.sort((a, b) => (distances.get(a) ?? Infinity) - (distances.get(b) ?? Infinity));
     shown = pageSize();
     draw(0);
   }
@@ -288,7 +317,44 @@ async function setupLocations(section) {
       update();
     });
   }
+  function nearOff() {
+    distances = null;
+    near.setAttribute('aria-pressed', 'false');
+    say('');
+  }
+  function nearDone() {
+    locating = false;
+    near.removeAttribute('aria-busy');
+    nearLabel.textContent = nearText;
+  }
+  near.hidden = !navigator.geolocation;
+  near.addEventListener('click', () => {
+    if (locating) return;
+    if (distances) {
+      nearOff();
+      update();
+      return;
+    }
+    locating = true;
+    near.setAttribute('aria-busy', 'true');
+    nearLabel.textContent = text.near.busy;
+    say('');
+    navigator.geolocation.getCurrentPosition((position) => {
+      const from = { lat: position.coords.latitude, lng: position.coords.longitude };
+      distances = new Map(places.filter((place) => Number.isFinite(place.lat) && Number.isFinite(place.lng)).map((place) => [place, kilometres(from, place)]));
+      // The nearest place is the nearest anywhere, so the city filter is lifted.
+      citySelect.value = '';
+      nearDone();
+      near.setAttribute('aria-pressed', 'true');
+      say(text.near.on);
+      update();
+    }, (error) => {
+      nearDone();
+      say(error.code === error.PERMISSION_DENIED ? text.near.denied : text.near.failed, 'error');
+    }, { timeout: 10000, maximumAge: 300000 });
+  });
   section.querySelector('[data-find-reset]').addEventListener('click', () => {
+    nearOff();
     citySelect.value = '';
     search.value = '';
     group = 'all';
