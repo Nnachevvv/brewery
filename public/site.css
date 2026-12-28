@@ -53,7 +53,7 @@ figure, p, h1, h2, h3, dl, dd { margin: 0; }
 .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: transparent; color: var(--ink); transition: background-color .3s ease, color .1s ease; }
 html:not(.js) .site-header { position: absolute; }
 .site-header.is-solid { background: var(--ink); color: #fff; }
-.header-inner { min-height: var(--header-h); display: flex; align-items: center; gap: 24px; padding-inline: var(--edge); }
+.header-inner { min-height: var(--header-h); display: flex; align-items: center; gap: 24px; padding-inline: max(var(--edge), calc(var(--strip) + (100% - var(--strip) - 1500px) / 2)) max(var(--edge), calc((100% - var(--strip) - 1500px) / 2)); }
 .wordmark { display: inline-flex; gap: 11px; align-items: center; flex: none; }
 .wordmark img { width: auto; height: 56px; filter: invert(1); }
 /* The hero already shows the logo, so the header's own wordmark only appears once the header is solid. */
@@ -105,7 +105,7 @@ html:not(.js) .site-header { position: absolute; }
 /* Hero: one composition on warm peach - headline and button on the left, the two tilted cans on the right, translucent bubbles
    scattered over the peach (page.mjs) that slowly float upward (animation in the no-preference motion block at the end). The section
    only grows when the screen is too short for the content. */
-.hero { --title: clamp(2.2rem, min(6.53vw, calc(var(--sh) * 10.4)), 7rem); --can: clamp(220px, min(35vw, calc(var(--sh) * 56)), 640px); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 100vh; min-height: max(calc(var(--sh) * 100), 540px); padding: var(--header-h) calc(var(--edge) * 1.1) 36px calc(var(--strip) + var(--edge)); overflow: hidden; background: var(--peach); color: var(--ink); }
+.hero { --title: clamp(2.2rem, min(6.53vw, calc(var(--sh) * 10.4)), 7rem); --can: clamp(220px, min(35vw, calc(var(--sh) * 56)), 640px); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 100vh; min-height: max(calc(var(--sh) * 100), 540px); padding: var(--header-h) max(calc(var(--edge) * 1.1), calc((100% - var(--strip) - 1500px) / 2)) 36px calc(var(--strip) + max(var(--edge), calc((100% - var(--strip) - 1500px) / 2))); overflow: hidden; background: var(--peach); color: var(--ink); }
 .hero-bubbles { position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--strip); width: calc(100% - var(--strip)); height: 100%; overflow: hidden; pointer-events: none; }
 .bubble { position: absolute; box-sizing: border-box; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); border: 1px solid rgba(255, 255, 255, .85); border-radius: 50%; background: radial-gradient(circle closest-side, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, .3) 80%, rgba(255, 255, 255, .75)) border-box; opacity: var(--o); }
 .bubble-shine::after { content: ""; position: absolute; left: calc(var(--r) * .48 - 1px); top: calc(var(--r) * .46 - 1px); width: calc(var(--r) * .28); height: calc(var(--r) * .28); border-radius: 50%; background: rgba(255, 255, 255, .8); }
@@ -178,7 +178,7 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
    The beer pair, the heading and each info text are stacked in single grid cells (data-state: active / before / after), so the section
    keeps one size and a switch is only an opacity and offset change that site.js sets from the selected beer. Sizes are in px at the
    1440 x 750 reference and shrink with their container (cqw). */
-.beers-section { --accent: #225240; --disc: #e5eac2; --center: 50%; --pad: clamp(40px, 6.6vw, 95px); --box: min(560px, 41vw); display: grid; grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); align-items: center; padding-block: var(--pad); background: var(--sheet); color: var(--ink); scroll-margin-top: calc(var(--bar) - var(--scroll-pad)); }
+.beers-section { --accent: #225240; --disc: #e5eac2; --center: 50%; --pad: clamp(40px, 6.6vw, 95px); --box: min(560px, 41vw); --bx: max(0px, calc((100% - 1500px) / 2)); display: grid; grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); align-items: center; padding: var(--pad) var(--bx); background: var(--sheet); color: var(--ink); scroll-margin-top: calc(var(--bar) - var(--scroll-pad)); }
 .beers-section[data-theme="gold"], .beers-section [data-theme="gold"] { --accent: #aa401f; --disc: #ffdcb7; }
 .beers-section [data-theme="lime"] { --accent: #225240; --disc: #e5eac2; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -192,8 +192,8 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .beer-pick[aria-pressed="true"]::before { opacity: 1; }
 .beer-pick:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 10px; }
 .beer-step { position: absolute; z-index: 2; top: var(--center); display: grid; place-items: center; width: 74px; height: 80px; padding: 0; border: 0; border-radius: 40px; background: none; color: #755e45; cursor: pointer; transform: translateY(-50%); transition: background-color .2s ease; -webkit-tap-highlight-color: transparent; }
-.beer-step-prev { left: max(0px, calc(3.8vw - 37px)); }
-.beer-step-next { right: max(0px, calc(3.8vw - 37px)); }
+.beer-step-prev { left: calc(var(--bx) + max(0px, 3.8vw - 37px)); }
+.beer-step-next { right: calc(var(--bx) + max(0px, 3.8vw - 37px)); }
 .beer-step svg { width: 24px; height: 40px; }
 .beer-step:hover { background: #21130f0f; }
 .beer-step:active { background: #21130f1c; }
@@ -215,7 +215,7 @@ a:hover .arrow, button:hover .arrow, a:focus-visible .arrow, button:focus-visibl
 .beer-shadow-can { left: 35.36%; top: 92.5%; width: 55.7%; height: 6.1%; background: radial-gradient(closest-side, rgba(61, 29, 4, .47), rgba(73, 34, 10, .13) 63%, transparent); }
 .beer-shadow-glass { left: 71.43%; top: 92.5%; width: 36%; height: 4.3%; background: radial-gradient(closest-side, rgba(61, 29, 4, .46), rgba(73, 34, 10, .13) 63%, transparent); }
 /* Right column: its width is about the 534px tabs of the reference and everything inside scales with it. */
-.beer-info { container-type: inline-size; width: 100%; max-width: 560px; justify-self: center; margin-right: calc((100vw - var(--strip)) * .085); }
+.beer-info { container-type: inline-size; width: 100%; max-width: 560px; justify-self: center; margin-right: calc(min(100vw - var(--strip), 1500px) * .085); }
 .beer-headings, .info-panels, .info-panel { display: grid; }
 .beer-heading, .info-panel, .info-beer { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .29s ease-in, transform .29s ease-in, visibility 0s linear .29s; }
 .beer-heading[data-state="active"], .info-beer[data-state="active"] { opacity: 1; visibility: visible; transition: opacity .44s cubic-bezier(.2, .7, .2, 1) .31s, transform .44s cubic-bezier(.2, .7, .2, 1) .31s, visibility 0s linear .31s; }
