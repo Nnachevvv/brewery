@@ -361,6 +361,11 @@ function locationsSection(t) {
     </section>`;
 }
 
+// Vercel serves these two scripts only on its platform (and only once enabled in the dashboard); elsewhere they would 404.
+const vercelScripts = process.env.VERCEL
+  ? '<script src="/_vercel/insights/script.js" defer></script>\n  <script src="/_vercel/speed-insights/script.js" defer></script>'
+  : '';
+
 export function renderPage({ lang, origin }) {
   const t = copy[lang];
   const home = lang === 'bg' ? '/' : '/en/';
