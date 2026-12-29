@@ -397,7 +397,7 @@ html:not(.js) .info-panel[data-state="inactive"] { display: block; }
 .loc-button:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 4px; }
 .loc-more { display: flex; width: fit-content; margin: clamp(30px, 3.4vw, 44px) auto 0; }
 .find-ask { margin-top: clamp(40px, 4.4vw, 60px); text-align: center; font-size: clamp(1rem, 1.3vw, 1.12rem); }
-.find-ask a { color: var(--orange-deep); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color .2s ease; }
+.find-ask a { color: var(--orange-deep); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-skip-ink: none; text-underline-offset: 6px; transition: color .2s ease; }
 .find-ask a:hover, .find-ask a:focus-visible { color: var(--ink); }
 /* Below 1320px the type tabs drop to their own row so the search field keeps the most room. */
 @media (max-width: 1320px) {

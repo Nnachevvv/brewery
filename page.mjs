@@ -430,7 +430,7 @@ export function renderPage({ lang, origin }) {
   <link rel="icon" href="${identity.logo}" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts.css?v=7">
-  <link rel="stylesheet" href="/site.css?v=174">
+  <link rel="stylesheet" href="/site.css?v=175">
   <link rel="stylesheet" href="/bubbles.css?v=1">
   <script type="application/ld+json">${schema}</script>
   <script src="/age-gate.js?v=3"></script>
